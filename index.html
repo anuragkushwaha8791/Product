@@ -496,26 +496,28 @@
             <div class="flex items-center justify-between gap-2 mb-3">
               <div>
                 <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Top Reported Issues</h3>
-                <p class="text-xs text-slate-500">Active filter ke hisaab se</p>
+                <p class="text-xs text-slate-500" id="chart1Sub">Active filter ke hisaab se</p>
               </div>
               <div class="flex items-center gap-1.5 no-print">
                 <button onclick="downloadChartPNG('dashIssueBarChart', 'dashIssueBarChart')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">PNG</button>
                 <button onclick="printSpecificSection('dashChartCard1')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">Print</button>
               </div>
             </div>
+            <div id="chart1Controls" class="no-print flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-3 pb-3 border-b border-slate-100"></div>
             <div class="relative flex-1 min-h-[270px]"><canvas id="dashIssueBarChart"></canvas></div>
           </div>
           <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-shadow flex flex-col printable-section" id="dashChartCard2">
             <div class="flex items-center justify-between gap-2 mb-3">
               <div>
-                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">OEM Comparison (3-Month)</h3>
-                <p class="text-xs text-slate-500">Inverted vs Livguard vs Trontek</p>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900" id="chart2Title">OEM Comparison (3-Month)</h3>
+                <p class="text-xs text-slate-500" id="chart2Sub">Inverted vs Livguard vs Trontek</p>
               </div>
               <div class="flex items-center gap-1.5 no-print">
                 <button onclick="downloadChartPNG('dashOemBarChart', 'dashOemBarChart')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">PNG</button>
                 <button onclick="printSpecificSection('dashChartCard2')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">Print</button>
               </div>
             </div>
+            <div id="chart2Controls" class="no-print flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-3 pb-3 border-b border-slate-100"></div>
             <div class="relative flex-1 min-h-[270px]"><canvas id="dashOemBarChart"></canvas></div>
           </div>
           <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-shadow flex flex-col printable-section" id="dashChartCard3">
@@ -734,7 +736,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <div>
               <h3 class="text-base font-extrabold text-slate-900">Bulk Import from Excel / CSV</h3>
-              <p class="text-xs text-slate-500">Sirf <strong>Serial No</strong> column zaroori hai. Baaki jo column / cell bhara hoga wahi add hoga; blank cell purana data nahi mitata.</p>
+              <p class="text-xs text-slate-500">Zaroori: <strong>Serial No</strong>. Purana data ke liye <strong>Month</strong> column bhi lagayein (Dec / December / 12 / Dec-2026) — data usi month me save hoga aur date ka format (DD/MM, MM/DD, time ke saath) auto sahi hoga. Sr No aur OEM nahi daalna (auto). Blank cell purana data nahi mitata.</p>
             </div>
             <button type="button" onclick="downloadSampleTemplate()" class="text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg border border-emerald-200 self-start sm:self-auto">Download Excel Template</button>
           </div>
@@ -742,11 +744,11 @@
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <label class="flex flex-col items-center justify-center h-36 border-2 border-dashed border-slate-300 hover:border-indigo-500 rounded-2xl bg-slate-50 cursor-pointer p-4 text-center">
               <p class="text-xs sm:text-sm font-bold text-slate-800">⬆ Click to Upload Excel (.xlsx, .xls) or CSV</p>
-              <p class="text-[11px] text-slate-500 mt-1">Pehli sheet padhi jayegi • Date format: DD/MM/YYYY ya Excel date</p>
+              <p class="text-[11px] text-slate-500 mt-1">Pehli sheet padhi jayegi • Date kisi bhi format me ho, Month column se auto sahi hogi</p>
               <input id="bulkFileInput" type="file" accept=".csv, .xlsx, .xls" class="hidden" onchange="handleBulkFileUpload(event)" />
             </label>
             <div class="flex flex-col gap-2">
-              <textarea id="bulkPasteTextarea" rows="4" placeholder="Ya Excel se header row ke saath paste karein:&#10;Serial No&#9;Mfg Date&#10;INC2611501&#9;15/06/2026" class="w-full flex-1 p-3 rounded-xl border border-slate-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              <textarea id="bulkPasteTextarea" rows="4" placeholder="Ya Excel se header row ke saath paste karein (tab-separated):&#10;Month&#9;Serial No&#9;Date&#10;Dec&#9;INC2611501&#9;1/12/2026" class="w-full flex-1 p-3 rounded-xl border border-slate-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
               <div class="flex justify-end">
                 <button type="button" onclick="parsePastedText()" class="px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Preview Pasted Rows</button>
               </div>
@@ -1252,6 +1254,11 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
       customStartDate: '2026-01-01',
       customEndDate: getLocalDateString(),
       customColFilters: {},
+      matrixEndTouched: false,
+      chartFilters: {
+        c1: { period: 'dash', start: '', end: '', oem: 'dash', type: 'dash', metric: 'units', top: '8' },
+        c2: { range: '3', endMonth: 'dash', from: '', to: '', by: 'month', oem: 'ALL', type: 'dash', issue: 'dash', metric: 'units', stacked: '0' }
+      },
       pendingImport: null,
       charts: {}
     };
@@ -1895,45 +1902,91 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
       return idx + 1;
     }
 
-    // Returns YYYY-MM-DD, or '' when blank / unreadable (never invents a date).
-    // Text dates are read as DD/MM/YYYY; a "Month" column, if present, decides which part is the month.
-    function parseDateValue(raw, monthHint = 0) {
+    function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+
+    // Bulk "Month" cell -> { month: 1-12, year: 0 if not given }, or null when unreadable.
+    // Accepts: 12 | Dec | December | Dec-26 | Dec 2026 | 12/2026 | 12-2026 | 2026-12 | Excel date (1-Dec-2026)
+    function parseMonthCell(raw) {
+      if (raw === null || raw === undefined || String(raw).trim() === '') return null;
+      if (typeof raw === 'number') {
+        if (Number.isInteger(raw) && raw >= 1 && raw <= 12) return { month: raw, year: 0 };
+        if (raw >= 32874 && raw <= 73415) {
+          const dt = new Date(Math.floor(raw - 25569) * 86400000);
+          return { month: dt.getUTCMonth() + 1, year: dt.getUTCFullYear() };
+        }
+        return null;
+      }
+      const s = String(raw).trim();
+      const yr = v => (+v < 100 ? 2000 + +v : +v);
+      let m;
+      if ((m = s.match(/^(\d{1,2})$/))) return +m[1] >= 1 && +m[1] <= 12 ? { month: +m[1], year: 0 } : null;
+      if ((m = s.match(/^(\d{4})\s*[-\/.]\s*(\d{1,2})$/))) return +m[2] >= 1 && +m[2] <= 12 ? { month: +m[2], year: +m[1] } : null;
+      if ((m = s.match(/^(\d{1,2})\s*[-\/.]\s*(\d{4}|\d{2})$/))) return +m[1] >= 1 && +m[1] <= 12 ? { month: +m[1], year: yr(m[2]) } : null;
+      if ((m = s.match(/^([A-Za-z]{3,9})\.?[\s\-\/,.']*(\d{4}|\d{2})?$/))) {
+        const mon = monthNumberFromName(m[1]);
+        return mon ? { month: mon, year: m[2] ? yr(m[2]) : 0 } : null;
+      }
+      return null;
+    }
+
+    // Returns YYYY-MM-DD, or '' when blank / unreadable.
+    // opts.month / opts.year (from the bulk "Month" column) are the BASE: of the possible readings of a
+    // date (DD/MM vs MM/DD, or an Excel-swapped date) the one that falls in that month is chosen.
+    // If no reading falls in that month, the date is moved into that month (opts.report.adjusted = true).
+    // Without a month, text dates are read as DD/MM/YYYY; opts.notAfter helps pick the earlier reading.
+    // Time parts ("10:42:48 AM") are ignored.
+    function parseDateValue(raw, opts = {}) {
+      if (typeof opts === 'number') opts = { month: opts };
+      const { month = 0, year = 0, notAfter = '', report = null } = opts;
       if (raw === null || raw === undefined || raw === '') return '';
       const str = String(raw).trim();
-      let iso = '';
+      const tail = '(?:[,\\sT].*)?$';
+      const cands = []; // [y, m, d] readings, most likely first
+      let m;
       if (typeof raw === 'number' || /^\d{5}(\.\d+)?$/.test(str)) {
         const n = Number(raw);
-        if (n < 32874 || n > 73415) return '';
+        if (!(n >= 32874 && n <= 73415)) return '';
         const dt = new Date(Math.floor(n - 25569) * 86400000);
-        iso = buildIso(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
-      } else {
-        let m;
-        if ((m = str.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[ T].*)?$/))) {
-          iso = buildIso(+m[1], +m[2], +m[3]);
-        } else if ((m = str.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4}|\d{2})(?:\s.*)?$/))) {
-          const a = +m[1], b = +m[2], y = +m[3];
-          const dmy = buildIso(y, b, a);
-          const mdy = buildIso(y, a, b);
-          if (monthHint && a === monthHint && mdy) return mdy;
-          if (monthHint && b === monthHint && dmy) return dmy;
-          return dmy || mdy;
-        } else if ((m = str.match(/^(\d{1,2})[-\s\/.]*([A-Za-z]{3,9})[-\s,\/.']*(\d{4}|\d{2})(?:\s.*)?$/))) {
-          const mon = monthNumberFromName(m[2]);
-          return mon ? buildIso(+m[3], mon, +m[1]) : '';
-        } else if ((m = str.match(/^([A-Za-z]{3,9})[-\s.]*(\d{1,2})(?:,\s*|\s+)(\d{4})$/))) {
-          const mon = monthNumberFromName(m[1]);
-          return mon ? buildIso(+m[3], mon, +m[2]) : '';
-        } else if ((m = str.match(/^([A-Za-z]{3,9})[-\s\/.']*(\d{4}|\d{2})$/))) {
-          const mon = monthNumberFromName(m[1]); // "Nov-26" -> 1st of that month
-          return mon ? buildIso(+m[2], mon, 1) : '';
+        const y = dt.getUTCFullYear(), mo = dt.getUTCMonth() + 1, d = dt.getUTCDate();
+        cands.push([y, mo, d]);
+        if (month) cands.push([y, d, mo]); // Excel may already have swapped day/month
+      } else if ((m = str.match(new RegExp('^(\\d{4})[-\\/.](\\d{1,2})[-\\/.](\\d{1,2})' + tail)))) {
+        cands.push([+m[1], +m[2], +m[3]]);
+        if (month) cands.push([+m[1], +m[3], +m[2]]);
+      } else if ((m = str.match(new RegExp('^(\\d{1,2})[-\\/.](\\d{1,2})[-\\/.](\\d{4}|\\d{2})' + tail)))) {
+        const a = +m[1], b = +m[2], y = +m[3];
+        cands.push([y, b, a]); // DD/MM/YYYY
+        cands.push([y, a, b]); // MM/DD/YYYY
+      } else if ((m = str.match(new RegExp('^(\\d{1,2})[-\\s\\/.]*([A-Za-z]{3,9})[-\\s,\\/.\']*(\\d{4}|\\d{2})' + tail)))) {
+        const mon = monthNumberFromName(m[2]);
+        if (mon) cands.push([+m[3], mon, +m[1]]);
+      } else if ((m = str.match(new RegExp('^([A-Za-z]{3,9})[-\\s.]*(\\d{1,2})(?:,\\s*|\\s+)(\\d{4})' + tail)))) {
+        const mon = monthNumberFromName(m[1]);
+        if (mon) cands.push([+m[3], mon, +m[2]]);
+      } else if ((m = str.match(/^([A-Za-z]{3,9})[-\s\/.']*(\d{4}|\d{2})$/))) {
+        const mon = monthNumberFromName(m[1]); // "Nov-26" -> 1st of that month
+        if (mon) cands.push([+m[2], mon, 1]);
+      }
+
+      const valid = [];
+      cands.forEach(([y, mo, d]) => { const iso = buildIso(y, mo, d); if (iso && !valid.includes(iso)) valid.push(iso); });
+      if (!valid.length) return '';
+
+      if (month) {
+        const ok = valid.find(iso => +iso.slice(5, 7) === month && (!year || +iso.slice(0, 4) === year));
+        if (ok) {
+          if (ok !== valid[0] && report) report.swapped = true;
+          return ok;
         }
+        // Date does not belong to the given month: keep it inside that month (flagged in the preview)
+        const y = year || +valid[0].slice(0, 4);
+        const dim = daysInMonth(y, month);
+        const day = cands.map(c => c[2]).find(d => d >= 1 && d <= dim) || 1;
+        if (report) report.adjusted = true;
+        return buildIso(y, month, day) || valid[0];
       }
-      // Excel may have already swapped day and month; correct it using the Month column
-      if (iso && monthHint) {
-        const [y, mm, dd] = iso.split('-').map(Number);
-        if (mm !== monthHint && dd === monthHint) iso = buildIso(y, dd, mm) || iso;
-      }
-      return iso;
+      if (notAfter) return valid.find(iso => iso <= notAfter) || valid[0];
+      return valid[0];
     }
 
     function parseVoltage(raw) {
@@ -2115,16 +2168,26 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
       setReportMode('3month');
     }
 
-    function getFilteredRecords() {
+    // o.period  = { mode:'all' } | { mode:'months', months:[YYYY-MM,..] } | { mode:'custom', start, end }  (chart-specific period)
+    // o.oem / o.issue / o.comm = override the dashboard filter for that one thing (used by the dashboard charts)
+    function getFilteredRecords(o = {}) {
       const search = document.getElementById('globalSearchInput').value.trim().toLowerCase();
-      const issueFilter = document.getElementById('globalIssueFilter').value;
-      const commFilter = document.getElementById('globalNonCommFilter').value;
+      const issueFilter = o.issue ?? document.getElementById('globalIssueFilter').value;
+      const commFilter = o.comm ?? document.getElementById('globalNonCommFilter').value;
+      const oemFilter = o.oem ?? appState.oemFilter;
       const threeMonths = getRollingThreeMonths(appState.matrixEndMonth);
-      const mode = appState.reportMode;
+      const mode = o.period ? 'chart' : appState.reportMode;
 
       return scopedRecords().filter(r => {
-        if (appState.oemFilter !== 'ALL' && oemOf(r) !== appState.oemFilter) return false;
-        if (mode !== 'all') {
+        if (oemFilter !== 'ALL' && oemOf(r) !== oemFilter) return false;
+        if (o.period && o.period.mode !== 'all') {
+          if (!r.date) return false;
+          if (o.period.mode === 'months' && !o.period.months.includes(getMonthKey(r.date))) return false;
+          if (o.period.mode === 'custom') {
+            if (o.period.start && r.date < o.period.start) return false;
+            if (o.period.end && r.date > o.period.end) return false;
+          }
+        } else if (mode !== 'all' && mode !== 'chart') {
           if (!r.date) return false;
           if (mode === 'weekly' && getWeekStartDate(r.date) !== appState.selectedWeekStart) return false;
           if (mode === 'monthly' && getMonthKey(r.date) !== appState.selectedMonthKey) return false;
@@ -2155,6 +2218,11 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
       scopedRecords().forEach(r => r.date && monthKeys.add(getMonthKey(r.date)));
       const sorted = Array.from(monthKeys).sort((a, b) => b.localeCompare(a));
       if (!sorted.includes(appState.matrixEndMonth)) appState.matrixEndMonth = getMonthKey(getLocalDateString());
+      // Until the user picks a window, end it at the latest month that actually has data
+      if (!appState.matrixEndTouched) {
+        const latest = scopedRecords().filter(r => r.date).map(r => getMonthKey(r.date)).sort().pop();
+        if (latest) appState.matrixEndMonth = latest;
+      }
 
       sel.innerHTML = sorted.map(mKey => {
         const rolling = getRollingThreeMonths(mKey);
@@ -2165,6 +2233,7 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
 
     function onMatrixWindowChange(val) {
       appState.matrixEndMonth = val;
+      appState.matrixEndTouched = true;
       renderActiveWorkspace();
     }
 
@@ -2259,6 +2328,193 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
         : escapeHtml(v);
     }
 
+    /**
+     * Per-chart filters for "Top Reported Issues" and "OEM Comparison".
+     * Each chart can look at its own period / OEM / type / metric, independent of the dashboard timeframe.
+     */
+    function monthsInData() {
+      return Array.from(new Set(scopedRecords().filter(r => r.date).map(r => getMonthKey(r.date)))).sort();
+    }
+
+    function monthRangeKeys(fromKey, toKey, cap = 60) {
+      const out = [];
+      let [y, m] = fromKey.split('-').map(Number);
+      const [ty, tm] = toKey.split('-').map(Number);
+      while ((y < ty || (y === ty && m <= tm)) && out.length < cap) {
+        out.push(`${y}-${String(m).padStart(2, '0')}`);
+        if (++m > 12) { m = 1; y++; }
+      }
+      return out;
+    }
+
+    function rollingMonths(endKey, n) {
+      const [y, m] = endKey.split('-').map(Number);
+      return Array.from({ length: n }, (_, i) => {
+        const dt = new Date(y, m - 1 - (n - 1 - i), 1);
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+      });
+    }
+
+    function monthLabelShort(key) {
+      return `${formatShortMonthOnly(key)} ${key.slice(0, 4)}`;
+    }
+
+    function chartSelect(chart, key, label, options) {
+      const cur = String(appState.chartFilters[chart][key]);
+      return `<label class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500">${label}
+        <select data-chart="${chart}" data-key="${key}" onchange="window.setChartFilter(this.dataset.chart, this.dataset.key, this.value)" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-slate-800 max-w-[170px]">
+          ${options.map(o => o.group
+            ? `<optgroup label="${escapeHtml(o.group)}">${o.items.map(([v, l]) => `<option value="${escapeHtml(v)}" ${v === cur ? 'selected' : ''}>${escapeHtml(l)}</option>`).join('')}</optgroup>`
+            : `<option value="${escapeHtml(o[0])}" ${o[0] === cur ? 'selected' : ''}>${escapeHtml(o[1])}</option>`).join('')}
+        </select></label>`;
+    }
+
+    function chartInput(chart, key, label, type) {
+      return `<label class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500">${label}
+        <input type="${type}" value="${escapeHtml(appState.chartFilters[chart][key])}" data-chart="${chart}" data-key="${key}" onchange="window.setChartFilter(this.dataset.chart, this.dataset.key, this.value)" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-bold text-slate-800" /></label>`;
+    }
+
+    function setChartFilter(chart, key, value) {
+      appState.chartFilters[chart][key] = value;
+      renderActiveWorkspace();
+    }
+
+    function resetChartFilters(chart) {
+      const fresh = { c1: { period: 'dash', start: '', end: '', oem: 'dash', type: 'dash', metric: 'units', top: '8' },
+        c2: { range: '3', endMonth: 'dash', from: '', to: '', by: 'month', oem: 'ALL', type: 'dash', issue: 'dash', metric: 'units', stacked: '0' } };
+      appState.chartFilters[chart] = fresh[chart];
+      renderActiveWorkspace();
+    }
+
+    function setControls(id, html) {
+      const el = document.getElementById(id);
+      if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; }
+    }
+
+    const TYPE_OPTIONS = [['ALL', 'Sab (Non-Comm + Other)'], ['NONCOMM', 'Sirf Non-Comm'], ['OTHER', 'Sirf Other Issues']];
+    const metricLabel = m => (m === 'batteries' ? 'Unique batteries' : 'Units (entries)');
+    const countOf = (list, metric) => (metric === 'batteries' ? new Set(list.map(r => r.batterySrNo)).size : list.length);
+
+    function renderChartOne() {
+      const f = appState.chartFilters.c1;
+      const months = monthsInData().reverse();
+      const reset = `<button type="button" onclick="window.resetChartFilters('c1')" class="text-[11px] font-bold text-indigo-600 hover:underline">Reset</button>`;
+      setControls('chart1Controls', [
+        chartSelect('c1', 'period', 'Kab ka:', [
+          ['dash', 'Dashboard jaisa'], ['all', 'All Time'], ['3m', 'Last 3 months (matrix window)'], ['custom', 'Custom range'],
+          { group: 'Month wise', items: months.map(k => ['m:' + k, formatMonthLabel(k + '-01')]) }
+        ]),
+        f.period === 'custom' ? chartInput('c1', 'start', 'From', 'date') + chartInput('c1', 'end', 'To', 'date') : '',
+        chartSelect('c1', 'oem', 'OEM:', [['dash', 'Dashboard jaisa'], ['ALL', 'All OEMs'], ...OEM_KEYS.map(o => [o, o])]),
+        chartSelect('c1', 'type', 'Type:', [['dash', 'Dashboard jaisa'], ...TYPE_OPTIONS]),
+        chartSelect('c1', 'metric', 'Kya:', [['units', 'Units (entries)'], ['batteries', 'Unique batteries']]),
+        chartSelect('c1', 'top', 'Show:', [['5', 'Top 5'], ['8', 'Top 8'], ['10', 'Top 10'], ['15', 'Top 15'], ['all', 'Sab issues']]),
+        reset
+      ].join(''));
+
+      let period, periodText;
+      if (f.period === 'dash') { period = undefined; periodText = 'Dashboard filter'; }
+      else if (f.period === 'all') { period = { mode: 'all' }; periodText = 'All Time'; }
+      else if (f.period === '3m') {
+        const ms = getRollingThreeMonths(appState.matrixEndMonth);
+        period = { mode: 'months', months: ms }; periodText = `${monthLabelShort(ms[0])} – ${monthLabelShort(ms[2])}`;
+      } else if (f.period === 'custom') {
+        period = { mode: 'custom', start: f.start, end: f.end };
+        periodText = `${f.start ? formatDate(f.start) : '…'} to ${f.end ? formatDate(f.end) : '…'}`;
+      } else {
+        const key = f.period.slice(2);
+        period = { mode: 'months', months: [key] }; periodText = formatMonthLabel(key + '-01');
+      }
+      const recs = getFilteredRecords({
+        period,
+        oem: f.oem === 'dash' ? undefined : f.oem,
+        comm: f.type === 'dash' ? undefined : f.type
+      });
+      const groups = {};
+      recs.filter(r => r.issue).forEach(r => { (groups[r.issue] = groups[r.issue] || []).push(r); });
+      let rows = Object.entries(groups).map(([name, list]) => [name, countOf(list, f.metric)]).sort((a, b) => b[1] - a[1]);
+      const shownAll = rows.length;
+      if (f.top !== 'all') rows = rows.slice(0, Number(f.top));
+
+      const oemText = f.oem === 'dash' ? (appState.oemFilter === 'ALL' ? 'All OEMs' : appState.oemFilter) : (f.oem === 'ALL' ? 'All OEMs' : f.oem);
+      document.getElementById('chart1Sub').textContent =
+        `${periodText} • ${oemText} • ${metricLabel(f.metric)} • ${recs.length} entries, ${shownAll} issue types`;
+      drawChart('dashIssueBarChart', barConfig(
+        rows.map(r => r[0]),
+        [{ label: metricLabel(f.metric), data: rows.map(r => r[1]), backgroundColor: '#4f46e5' }],
+        { horizontal: true, legend: false }
+      ));
+    }
+
+    function renderChartTwo() {
+      const f = appState.chartFilters.c2;
+      const dataMonths = monthsInData();
+      const monthOptions = dataMonths.slice().reverse().map(k => [k, formatMonthLabel(k + '-01')]);
+      const issueOptions = [['dash', 'Dashboard jaisa'], ['ALL', 'All issues'], ...store.categories.map(c => [c, c])];
+      const reset = `<button type="button" onclick="window.resetChartFilters('c2')" class="text-[11px] font-bold text-indigo-600 hover:underline">Reset</button>`;
+      const rolling = ['3', '6', '12'].includes(f.range);
+      setControls('chart2Controls', [
+        chartSelect('c2', 'range', 'Kab ka:', [['3', 'Last 3 months'], ['6', 'Last 6 months'], ['12', 'Last 12 months'], ['all', 'All months'], ['custom', 'Custom months']]),
+        rolling ? chartSelect('c2', 'endMonth', 'Ending:', [['dash', 'Dashboard window'], ...monthOptions]) : '',
+        f.range === 'custom' ? chartInput('c2', 'from', 'From', 'month') + chartInput('c2', 'to', 'To', 'month') : '',
+        chartSelect('c2', 'by', 'Group:', [['month', 'Month wise'], ['week', 'Week wise']]),
+        chartSelect('c2', 'oem', 'OEM:', [['ALL', 'Teeno OEM'], ...OEM_KEYS.map(o => [o, o])]),
+        chartSelect('c2', 'type', 'Type:', [['dash', 'Dashboard jaisa'], ...TYPE_OPTIONS]),
+        chartSelect('c2', 'issue', 'Issue:', issueOptions),
+        chartSelect('c2', 'metric', 'Kya:', [['units', 'Units (entries)'], ['batteries', 'Unique batteries']]),
+        chartSelect('c2', 'stacked', 'Bars:', [['0', 'Side by side'], ['1', 'Stacked']]),
+        reset
+      ].join(''));
+
+      // Which months does the chart cover
+      const nowKey = getMonthKey(getLocalDateString());
+      const first = dataMonths[0] || nowKey, last = dataMonths[dataMonths.length - 1] || nowKey;
+      let months;
+      if (rolling) months = rollingMonths(f.endMonth === 'dash' ? appState.matrixEndMonth : f.endMonth, Number(f.range));
+      else if (f.range === 'all') months = monthRangeKeys(first, last);
+      else {
+        const from = f.from || first, to = f.to || last;
+        months = from <= to ? monthRangeKeys(from, to) : monthRangeKeys(to, from);
+      }
+      const period = { mode: 'custom', start: months[0] + '-01', end: months[months.length - 1] + '-31' };
+      const recs = getFilteredRecords({
+        period, oem: 'ALL',
+        issue: f.issue === 'dash' ? undefined : f.issue,
+        comm: f.type === 'dash' ? undefined : f.type
+      });
+
+      let keys, bucketOf, labels;
+      const multiYear = months[0].slice(0, 4) !== months[months.length - 1].slice(0, 4);
+      if (f.by === 'week') {
+        keys = [];
+        let cur = getWeekStartDate(period.start);
+        const endWeek = getWeekStartDate(months[months.length - 1] + '-' + String(daysInMonth(+months[months.length - 1].slice(0, 4), +months[months.length - 1].slice(5, 7))).padStart(2, '0'));
+        while (cur <= endWeek && keys.length < 120) {
+          keys.push(cur);
+          const [y, m, d] = cur.split('-').map(Number);
+          cur = getLocalDateString(new Date(y, m - 1, d + 7));
+        }
+        bucketOf = r => getWeekStartDate(r.date);
+        labels = keys.map(k => formatDate(k).slice(0, 6));
+      } else {
+        keys = months;
+        bucketOf = r => getMonthKey(r.date);
+        labels = keys.map(k => multiYear || keys.length > 12 ? monthLabelShort(k) : formatShortMonthOnly(k));
+      }
+
+      const oems = f.oem === 'ALL' ? OEM_KEYS : [f.oem];
+      const datasets = oems.map(o => ({
+        label: o, backgroundColor: OEM_COLORS[o],
+        data: keys.map(k => countOf(recs.filter(r => oemOf(r) === o && bucketOf(r) === k), f.metric))
+      }));
+
+      const rangeText = f.range === 'all' ? 'All months' : f.range === 'custom' ? 'Custom' : `${f.range}-Month`;
+      document.getElementById('chart2Title').textContent = `OEM Comparison (${rangeText})`;
+      document.getElementById('chart2Sub').textContent =
+        `${monthLabelShort(months[0])} – ${monthLabelShort(months[months.length - 1])} • ${f.by === 'week' ? 'Week wise' : 'Month wise'} • ${metricLabel(f.metric)} • ${recs.length} entries`;
+      drawChart('dashOemBarChart', barConfig(labels, datasets, { stacked: f.stacked === '1' }));
+    }
+
     function renderExecutiveDashboard() {
       const records = getFilteredRecords();
       const threeMonths = getRollingThreeMonths(appState.matrixEndMonth);
@@ -2293,18 +2549,9 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
       const oemFiltered = scopedRecords().filter(r => appState.oemFilter === 'ALL' || oemOf(r) === appState.oemFilter);
       renderExecutiveMatrixTable(oemFiltered, threeMonths);
 
-      // Charts
-      drawChart('dashIssueBarChart', barConfig(
-        issues.slice(0, 8).map(s => s[0]),
-        [{ label: 'Reported Units', data: issues.slice(0, 8).map(s => s[1]), backgroundColor: '#4f46e5' }],
-        { horizontal: true, legend: false }
-      ));
-
-      const oemScope = scopedRecords();
-      drawChart('dashOemBarChart', barConfig(
-        threeMonths.map(m => formatShortMonthOnly(m)),
-        OEM_KEYS.map(o => ({ label: o, backgroundColor: OEM_COLORS[o], data: threeMonths.map(m => oemScope.filter(r => oemOf(r) === o && getMonthKey(r.date) === m).length) }))
-      ));
+      // Charts 1 & 2 have their own filters (period / OEM / type / metric ...)
+      renderChartOne();
+      renderChartTwo();
 
       const bins = voltageBins(records);
       drawChart('dashVoltageChart', barConfig(bins.labels, bins.datasets, { stacked: true }));
@@ -2894,6 +3141,7 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
      * 11. BULK IMPORT (partial columns allowed; blank cells never overwrite data)
      * ============================================================================
      */
+    const MONTH_HEADERS = ['month', 'months', 'issuemonth', 'monthofissue', 'reportmonth', 'reportingmonth', 'formonth', 'targetmonth', 'monthyear'];
     const normalizeHeader = h => String(h ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
     function mapHeaders(headerRow) {
@@ -2902,6 +3150,8 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
       const used = new Set();
       const headers = headerRow.map(normalizeHeader);
       const assign = (i, key) => { if (map[i] === undefined && !used.has(key)) { map[i] = key; used.add(key); } };
+      // 0) the Month column (base for fixing dates) is picked first
+      headers.forEach((h, i) => { if (h && MONTH_HEADERS.includes(h)) assign(i, '_month'); });
       // 1) current column names, 2) common alternative names
       headers.forEach((h, i) => { const c = cols.find(x => h && normalizeHeader(x.label) === h); if (c) assign(i, c.key); });
       headers.forEach((h, i) => {
@@ -2910,7 +3160,6 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
       });
       headers.forEach((h, i) => {
         if (map[i] === undefined && ['oem', 'oemmake', 'make'].includes(h)) assign(i, 'oem');
-        if (map[i] === undefined && ['month', 'months'].includes(h)) assign(i, '_month');
       });
       return map;
     }
@@ -2934,7 +3183,9 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
       const header = table[headerIndex];
       const ignored = header.filter((h, i) => String(h).trim() && map[i] === undefined && !['srno', 'sno', 'slno', normalizeHeader(columnLabel('srNo'))].includes(normalizeHeader(h)));
       const rows = [];
-      let skipped = 0, badDates = 0;
+      const flags = [];
+      let skipped = 0, badDates = 0, badMonths = 0;
+      const today = getLocalDateString();
 
       table.slice(headerIndex + 1).forEach(line => {
         if (!line.some(v => String(v ?? '').trim())) return;
@@ -2946,29 +3197,46 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
         const serial = String(cells.batterySrNo ?? '').trim().toUpperCase();
         if (!serial) { skipped++; return; }
 
-        let monthHint = 0;
-        if (cells._month !== undefined) {
-          const mv = String(cells._month).trim();
-          monthHint = /^\d{1,2}$/.test(mv) ? Number(mv) : monthNumberFromName(mv);
-        }
+        // Month column = base for this row's date
+        const monthInfo = cells._month !== undefined ? parseMonthCell(cells._month) : null;
+        if (cells._month !== undefined && !monthInfo) badMonths++;
+        const rep = { adjusted: false, swapped: false, filled: false };
         const row = { batterySrNo: serial };
+        let dateBad = false;
+
+        // 1) Date first (other dates depend on it)
+        if (cells.date !== undefined) {
+          const iso = parseDateValue(cells.date, monthInfo ? { month: monthInfo.month, year: monthInfo.year, report: rep } : {});
+          if (iso) row.date = iso; else dateBad = true;
+        }
+        // 2) every other column
         Object.entries(cells).forEach(([key, raw]) => {
-          if (key === 'batterySrNo' || key === '_month') return;
+          if (['batterySrNo', '_month', 'date'].includes(key)) return;
           const col = store.columns.find(c => c.key === key);
           if (col?.type === 'date') {
-            const iso = parseDateValue(raw, key === 'date' ? monthHint : 0);
+            const iso = parseDateValue(raw, { notAfter: row.date || today });
             if (iso) row[key] = iso; else badDates++;
           } else if (key === 'voltage') row[key] = parseVoltage(raw);
           else row[key] = String(raw).trim();
         });
+        // 3) Month given but no usable date on an issue row -> 1st of that month, so it still saves in that month
+        const hasEntryData = Object.keys(row).some(k => !['batterySrNo', 'mfgDate', 'oem', 'date'].includes(k));
+        if (!row.date && monthInfo && hasEntryData) {
+          row.date = buildIso(monthInfo.year || new Date().getFullYear(), monthInfo.month, 1);
+          rep.filled = true;
+          dateBad = false;
+        }
+        if (dateBad) badDates++;
+
         if (row.issue) {
           const known = store.categories.find(c => c.toLowerCase() === row.issue.toLowerCase());
           if (known) row.issue = known;
         }
         rows.push(row);
+        flags.push({ ...rep, raw: typeof cells.date === 'string' ? cells.date : '' });
       });
 
-      return { rows, skipped, badDates, ignored, mapped: Object.values(map).filter(k => !k.startsWith('_')) };
+      return { rows, flags, skipped, badDates, badMonths, ignored, hasMonth: Object.values(map).includes('_month'), mapped: Object.values(map).filter(k => !k.startsWith('_')) };
     }
 
     // Works out what the import would do, without changing anything
@@ -3067,6 +3335,20 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
       renderImportPreview();
     }
 
+    function previewFlag(f) {
+      if (!f) return '';
+      if (f.adjusted) return ' <span class="text-amber-600" title="Date Month se match nahi thi, month me adjust ki gayi">⚠</span>';
+      if (f.filled) return ' <span title="Date nahi thi, Month ki 1 tareekh set hui">📅</span>';
+      if (f.swapped) return ' <span class="text-emerald-600" title="Day/Month sahi kiya gaya">↔</span>';
+      return '';
+    }
+
+    // Shows what the file had, under the corrected date, when they differ
+    function previewOriginalDate(row, f) {
+      if (!f || !f.raw || !row.date) return '';
+      return `<div class="text-[10px] font-normal text-slate-400">file: ${escapeHtml(f.raw)}</div>`;
+    }
+
     function renderImportPreview() {
       const parsed = appState.pendingImport;
       if (!parsed) return;
@@ -3078,18 +3360,28 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
       const notes = [`Match hue columns: ${parsed.mapped.map(columnLabel).join(', ')}`];
       if (parsed.ignored.length) notes.push(`Ignore hue columns: ${parsed.ignored.join(', ')} (inhe lena hai to Settings me same naam ka column banayein)`);
       if (parsed.skipped) notes.push(`${parsed.skipped} row bina Serial No — skip`);
+      if (parsed.hasMonth) notes.push('Month column mila — har row ki date usi month ke hisaab se sahi ki gayi (DD/MM ya MM/DD, Excel swap, time sab handle).');
+      else notes.push('⚠ Month column nahi mila — dates DD/MM/YYYY maani gayi. Purana data daal rahe ho to "Month" column zaroor lagayein.');
+      const nSwap = parsed.flags.filter(f => f.swapped).length;
+      const nAdj = parsed.flags.filter(f => f.adjusted).length;
+      const nFill = parsed.flags.filter(f => f.filled).length;
+      if (nSwap) notes.push(`↔ ${nSwap} date ka day/month palat kar Month ke hisaab se sahi kiya gaya`);
+      if (nAdj) notes.push(`⚠ ${nAdj} date us Month se match nahi karti thi — Month column ko sahi maan kar date usi month me daali gayi (row me ⚠ dikhega)`);
+      if (nFill) notes.push(`📅 ${nFill} row me date nahi thi — Month ki 1 tareekh set hui`);
+      if (parsed.badMonths) notes.push(`⚠ ${parsed.badMonths} row ka Month samajh nahi aaya (Dec / December / 12 / Dec-2026 likhein) — un rows ki date jaisi file me thi waisi hi padhi gayi`);
       if (parsed.badDates) notes.push(`⚠ ${parsed.badDates} date samajh nahi aayi — wo cell blank rahega`);
       if (plan.mfgFilled) notes.push(`${plan.mfgFilled} purani entry me Mfg Date update hogi`);
       if (plan.deleteIds.length) notes.push(`⚠ ${plan.deleteIds.length} purani entries DELETE hongi`);
       document.getElementById('bulkPreviewNotes').innerHTML = notes.map(n => `<li>${escapeHtml(n)}</li>`).join('');
 
       const cols = visibleColumns().filter(c => c.key !== 'srNo');
-      document.getElementById('bulkPreviewThead').innerHTML = `<tr><th class="py-2 px-3">#</th><th class="py-2 px-3">Action</th>${cols.map(c => `<th class="py-2 px-3 whitespace-nowrap">${escapeHtml(c.label)}</th>`).join('')}</tr>`;
+      document.getElementById('bulkPreviewThead').innerHTML = `<tr><th class="py-2 px-3">#</th><th class="py-2 px-3">Action</th><th class="py-2 px-3 whitespace-nowrap">Month</th>${cols.map(c => `<th class="py-2 px-3 whitespace-nowrap">${escapeHtml(c.label)}</th>`).join('')}</tr>`;
       document.getElementById('bulkPreviewTbody').innerHTML = parsed.rows.slice(0, 50).map((row, i) => `
         <tr>
           <td class="py-1.5 px-3 text-slate-400">${i + 1}</td>
-          <td class="py-1.5 px-3 font-bold text-indigo-700 whitespace-nowrap">${escapeHtml(plan.actions[i])}</td>
-          ${cols.map(c => `<td class="py-1.5 px-3 whitespace-nowrap">${escapeHtml((c.type === 'date' ? formatDate(row[c.key]) : row[c.key]) || '—')}</td>`).join('')}
+          <td class="py-1.5 px-3 font-bold text-indigo-700 whitespace-nowrap">${escapeHtml(plan.actions[i])}${previewFlag(parsed.flags[i])}</td>
+          <td class="py-1.5 px-3 whitespace-nowrap font-semibold text-slate-800">${escapeHtml(formatMonthLabel(row.date || '') || '—')}</td>
+          ${cols.map(c => `<td class="py-1.5 px-3 whitespace-nowrap">${escapeHtml((c.type === 'date' ? formatDate(row[c.key]) : row[c.key]) || '—')}${c.key === 'date' ? previewOriginalDate(row, parsed.flags[i]) : ''}</td>`).join('')}
         </tr>`).join('');
     }
 
@@ -3176,11 +3468,24 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
     }
 
     function downloadSampleTemplate() {
-      const headers = visibleColumns().filter(c => c.key !== 'srNo').map(c => c.label);
+      // Sr No is auto-generated, OEM is auto-detected from the Serial No -> not in the file.
+      // "Month" is added: it decides which month each row is saved in and fixes the date format.
+      const headers = ['Month', ...visibleColumns().filter(c => c.key !== 'srNo').map(c => c.label)];
       const ws = XLSX.utils.aoa_to_sheet([headers]);
       ws['!cols'] = headers.map(h => ({ wch: Math.max(16, h.length + 4) }));
+      const help = XLSX.utils.aoa_to_sheet([
+        ['Column', 'Kaise bharein'],
+        ['Month', 'ZAROORI (purana data ke liye). Issue kis month ka hai: Dec / December / 12 / Dec-2026. Isi se date sahi hogi aur isi month me save hoga.'],
+        ['Serial No', 'ZAROORI. Battery serial number.'],
+        ['Date', 'Koi bhi format chalega: 1/12/2026, 12/1/2026, 1-12-2026, 10/25/2026, 10/25/2026 10:42:48 AM. Month column ke hisaab se auto sahi hogi. Khali ho to Month ki 1 tareekh lagegi.'],
+        ['Reported Issue / Remark / Voltage / GPS / Battery Type', 'Optional. Khali cell purana data nahi mitata.'],
+        ['Non-Comm Since / Mfg Date', 'Optional. Date format same, Date se pehle ki tareekh maani jati hai.'],
+        ['Sr No, OEM', 'Daalna nahi hai — app khud banata hai.']
+      ]);
+      help['!cols'] = [{ wch: 48 }, { wch: 110 }];
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, 'Battery_Template');
+      XLSX.utils.book_append_sheet(wb, help, 'Instructions');
       XLSX.writeFile(wb, 'Mooving_Battery_Import_Template.xlsx');
     }
 
@@ -4085,7 +4390,7 @@ aoApplyUI();
 
     // Global exports for inline HTML handlers
     Object.assign(window, {
-      appState, logoutUser, switchWorkspaceTab, renderActiveWorkspace, renderDeepAnalytics,
+      appState, setChartFilter, resetChartFilters, logoutUser, switchWorkspaceTab, renderActiveWorkspace, renderDeepAnalytics,
       setGlobalOemFilter, setReportMode, setCustomColFilter, resetAllFilters, onMatrixWindowChange, saveMatrixInlineMeta,
       resetDateToToday, handleBulkFileUpload, parsePastedText, renderImportPreview, confirmBulkImport, downloadSampleTemplate,
       openEditRecordModal, closeEditRecordModal, setInsightMode, toggleInsightChart, deleteRecord, deleteAllRecords, deleteMonthRecords, toggleTheme,
