@@ -1119,7 +1119,7 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
       setDoc,
       deleteDoc,
       onSnapshot,
-      writeBatch
+      writeBatch, query, where, orderBy, limit
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -1366,24 +1366,8 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
     }
 
     function startFirestoreListeners() {
-      // 1. Battery Logs (cache-only snapshots are ignored so partial offline data never replaces the register)
-      onSnapshot(logsColRef, { includeMetadataChanges: true }, (snap) => {
-        if (snap.metadata.fromCache) return;
-        setFirebaseConnectionStatus(true);
-        const list = [];
-        snap.forEach(d => list.push({ ...d.data(), id: d.id }));
-        const ids = new Set(list.map(r => r.id));
-        const unsynced = store.records.filter(r => r._unsynced && !ids.has(r.id));
-        store.records = [...list, ...unsynced];
-        assignMissingSrNos();
-        saveLocalCache();
-        if (store.currentUser) {
-          syncMatrixMonthOptions();
-          buildPeriodSubSelector(true);
-          updateEntrySrNoPreview();
-          renderActiveWorkspace();
-        }
-      }, (err) => setFirebaseConnectionStatus(false, err.code));
+      // 1. Battery Logs: daily cached sync (add-on)
+      dailySync();
 
       // 2. Portal Users
       if (isAdmin()) onSnapshot(usersColRef, (snap) => {
@@ -3753,6 +3737,351 @@ Authentication > Email/Password enable karna zaroori hai.</pre>
         setTimeout(() => el.remove(), 300);
       }, 3200);
     }
+
+    /* ======================= MOOVING ADD-ON v1 =======================
+   Paste this whole block in your HTML, just ABOVE the line:  // Global exports for inline HTML handlers
+   (same <script type="module"> — it uses store, db, doc, setDoc, getDoc, getDocs etc. directly)
+=================================================================== */
+const Q = id => document.getElementById(id);
+const AO = {
+  cfg: Object.assign({ accent: '#4f46e5', head: '#020617', bg: '#f1f5f9', rad: 16, font: 100, anim: 'fade', hover: true, chart: true, photo: true }, readJson('mooving_ui_cfg', {})),
+  photo: null, cnt: {}
+};
+const PRESETS = { Indigo: ['#4f46e5', '#020617', '#f1f5f9'], Ocean: ['#0284c7', '#082f49', '#f0f9ff'], Emerald: ['#059669', '#022c22', '#ecfdf5'], Sunset: ['#ea580c', '#431407', '#fff7ed'], Rose: ['#e11d48', '#4c0519', '#fff1f2'], Mono: ['#111827', '#000000', '#f9fafb'] };
+const aoSave = () => { try { localStorage.setItem('mooving_ui_cfg', JSON.stringify(AO.cfg)); } catch (e) { } };
+const aoCan = k => isAdmin() || store.permissions[k] !== false;
+
+/* ---------- 1. UI THEME / ANIMATION ENGINE ---------- */
+function aoApplyUI() {
+  const c = AO.cfg;
+  let s = Q('aoStyle');
+  if (!s) { s = document.createElement('style'); s.id = 'aoStyle'; document.head.appendChild(s); }
+  const anim = { none: 'none', fade: 'fadeUp .45s ease both', slide: 'aoSlide .5s cubic-bezier(.2,.8,.2,1) both', pop: 'aoPop .4s cubic-bezier(.2,1.4,.4,1) both' }[c.anim];
+  s.textContent = `@keyframes aoSlide{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes aoPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+html{font-size:${c.font}%}body{background:${c.bg}}
+header.bg-slate-950{background:${c.head}!important}
+.bg-indigo-600{background-color:${c.accent}!important}
+.hover\\:bg-indigo-700:hover{background-color:${c.accent}!important;filter:brightness(.88)}
+.text-indigo-600,.text-indigo-700{color:${c.accent}!important}
+.rounded-2xl,.rounded-3xl{border-radius:${c.rad}px!important}
+section,.card-shadow{animation:${anim}!important}
+.aoFab{position:fixed;left:14px;z-index:120;width:40px;height:40px;border-radius:50%;color:#fff;font-size:18px;box-shadow:0 6px 16px rgba(0,0,0,.3);background:${c.accent}}
+${c.hover ? '.card-shadow{transition:transform .2s,box-shadow .2s}.card-shadow:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.12)}' : ''}`;
+}
+
+function aoModal(title, html, wide) {
+  const old = Q('aoModal'); if (old) old.remove();
+  const m = document.createElement('div');
+  m.id = 'aoModal';
+  m.className = 'fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/60 p-3 no-print';
+  m.innerHTML = `<div class="bg-white text-slate-900 rounded-2xl shadow-2xl w-full ${wide ? 'max-w-5xl' : 'max-w-lg'} max-h-[92vh] overflow-y-auto" style="animation:aoPop .3s both"><div class="sticky top-0 z-10 bg-slate-950 text-white px-5 py-3 flex justify-between items-center rounded-t-2xl"><b>${title}</b><button data-x class="text-xl px-2">×</button></div><div class="p-5">${html}</div></div>`;
+  m.addEventListener('click', e => { if (e.target === m || e.target.dataset.x !== undefined) m.remove(); });
+  document.body.appendChild(m);
+  return m;
+}
+
+function aoCustomizer() {
+  const c = AO.cfg, adm = isAdmin(), p = store.permissions;
+  const chk = (k, l) => `<label class="flex items-center justify-between p-2 rounded-xl border border-slate-200 text-sm font-semibold">${l}<input type="checkbox" data-k="${k}" ${c[k] ? 'checked' : ''}></label>`;
+  const pchk = (k, l) => `<label class="flex items-center justify-between p-2 rounded-xl border border-slate-200 text-sm font-semibold">${l}<input type="checkbox" data-p="${k}" ${p[k] !== false ? 'checked' : ''}></label>`;
+  const m = aoModal('🎨 UI & Add-on Settings', `
+    <div class="space-y-4 text-sm">
+      <div><p class="text-xs font-extrabold uppercase text-slate-500 mb-2">Theme presets</p><div class="flex flex-wrap gap-2">
+        ${Object.entries(PRESETS).map(([n, v]) => `<button data-preset="${n}" class="px-3 py-1.5 rounded-xl text-white text-xs font-bold" style="background:${v[0]}">${n}</button>`).join('')}</div></div>
+      <div class="grid grid-cols-3 gap-3 text-xs font-bold">
+        <label>Accent<input type="color" data-k="accent" value="${c.accent}" class="w-full h-9"></label>
+        <label>Header<input type="color" data-k="head" value="${c.head}" class="w-full h-9"></label>
+        <label>Background<input type="color" data-k="bg" value="${c.bg}" class="w-full h-9"></label>
+      </div>
+      <label class="block text-xs font-bold">Card roundness (${c.rad}px)<input type="range" min="0" max="32" data-k="rad" value="${c.rad}" class="w-full"></label>
+      <label class="block text-xs font-bold">Text size (${c.font}%)<input type="range" min="85" max="125" data-k="font" value="${c.font}" class="w-full"></label>
+      <label class="block text-xs font-bold">Animation
+        <select data-k="anim" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${['none', 'fade', 'slide', 'pop'].map(a => `<option ${a === c.anim ? 'selected' : ''}>${a}</option>`).join('')}</select></label>
+      ${chk('hover', 'Card hover lift effect')}${chk('chart', '📊 Chart Builder button dikhao')}${chk('photo', '📷 Photo Issues button dikhao')}
+      ${adm ? `<div class="pt-3 border-t border-slate-200 space-y-2"><p class="text-xs font-extrabold uppercase text-slate-500">User ko kya milega</p>
+        ${pchk('allowUserChart', 'User: Chart Builder')}${pchk('allowUserPhoto', 'User: Photo Issues dashboard')}
+        <button data-sync class="w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">🔄 Abhi sync karo (naye entries — reads kharch hote hain)</button>
+        <p class="text-[11px] text-slate-500">Last daily sync: <span id="aoLastSync">—</span></p></div>` : ''}
+      <button data-reset class="text-xs font-bold text-rose-600">Reset UI to default</button>
+    </div>`);
+  idb.get('meta').then(mt => { const el = Q('aoLastSync'); if (el && mt) el.textContent = `${mt.day}${mt.partial ? ' (partial — baaki kal)' : ''}`; });
+  m.addEventListener('input', e => {
+    const t = e.target, k = t.dataset.k, pk = t.dataset.p;
+    if (k) { c[k] = t.type === 'checkbox' ? t.checked : t.type === 'range' ? +t.value : t.value; aoSave(); aoApplyUI(); aoFabs(); }
+    if (pk && adm) { store.permissions[pk] = t.checked; persistRbacSettingsToCloud(); }
+  });
+  m.addEventListener('click', e => {
+    const t = e.target;
+    if (t.dataset.preset) { [c.accent, c.head, c.bg] = PRESETS[t.dataset.preset]; aoSave(); aoApplyUI(); aoCustomizer(); }
+    if (t.dataset.reset !== undefined) { localStorage.removeItem('mooving_ui_cfg'); location.reload(); }
+    if (t.dataset.sync !== undefined) { showToast('Sync ho raha hai...', 'blue'); dailySync(true); }
+  });
+}
+
+/* ---------- 2. CHART BUILDER (any column, any chart type) ---------- */
+function aoDims() {
+  const mon = v => (v || '').slice(0, 7) || '(blank)';
+  const d = {
+    oem: ['OEM', r => oemOf(r)], month: ['Report Month', r => mon(r.date)],
+    week: ['Report Week', r => r.date ? getWeekStartDate(r.date) : '(blank)'], mfg: ['Mfg Month', r => mon(mfgOf(r))],
+    issue: ['Reported Issue', r => r.issue || BLANK_ISSUE_LABEL], comm: ['Comm Status', r => isNonComm(r) ? 'Non-Comm' : 'Other'],
+    volt: ['Voltage band (5V)', r => { const v = voltageNumber(r); if (v === null) return '(blank)'; const b = Math.floor(v / 5) * 5; return `${b}–${b + 5}V`; }],
+    repeat: ['Repeat battery?', r => AO.cnt[r.batterySrNo] > 1 ? 'Repeat' : 'Single'], photo: ['Photo hai?', r => r.hasPhoto ? 'Yes' : 'No'],
+    ah: ['Battery Type', r => r.ah || '(blank)']
+  };
+  visibleColumns().forEach(c => {
+    if (['srNo', 'batterySrNo', 'gps', 'remarks', 'issue', 'voltage', 'ah', 'date', 'mfgDate'].includes(c.key) || d[c.key]) return;
+    d['c_' + c.key] = [c.label, r => c.type === 'date' ? mon(r[c.key]) : String(r[c.key] || '(blank)')];
+  });
+  return d;
+}
+
+function aoChartBuilder() {
+  const dims = aoDims();
+  const opts = (sel, none) => (none ? '<option value="">— none —</option>' : '') + Object.entries(dims).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${escapeHtml(v[0])}</option>`).join('');
+  const cl = 'px-2 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white w-full';
+  const m = aoModal('📊 Chart Builder', `
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-[11px] font-extrabold uppercase text-slate-500">
+      <label>Chart type<select id="acT" class="${cl}"><option value="bar">Bar</option><option value="hbar">Horizontal bar</option><option value="line">Line</option><option value="pie">Pie</option><option value="doughnut">Donut</option></select></label>
+      <label>X axis (column)<select id="acX" class="${cl}">${opts('issue')}</select></label>
+      <label>Split / stack by<select id="acS" class="${cl}">${opts('', true)}</select></label>
+      <label>Value<select id="acM" class="${cl}"><option value="count">Count</option><option value="avgV">Avg Voltage</option><option value="avgAge">Avg Age (mah)</option><option value="avgNC">Avg Non-Comm din</option></select></label>
+      <label>Top N<input id="acN" type="number" value="15" min="3" max="60" class="${cl}"></label>
+      <label class="flex items-end gap-1.5 normal-case text-xs"><input id="acF" type="checkbox" checked> Dashboard filters lagao</label>
+      <label class="flex items-end gap-1.5 normal-case text-xs"><input id="acK" type="checkbox"> Stacked</label>
+      <button id="acP" class="self-end px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold normal-case">PNG download</button>
+    </div>
+    <div class="relative h-[380px] mt-4"><canvas id="acCanvas"></canvas></div>
+    <p id="acInfo" class="text-xs text-slate-500 mt-2"></p>`, true);
+  m.addEventListener('input', aoRenderChart);
+  Q('acP').onclick = () => downloadChartPNG('acCanvas', 'custom_chart');
+  aoRenderChart();
+}
+
+function aoRenderChart() {
+  const g = id => Q(id).value, type = g('acT'), pie = type === 'pie' || type === 'doughnut';
+  const dims = aoDims(), X = dims[g('acX')][1], S = !pie && g('acS') ? dims[g('acS')][1] : null, metric = g('acM'), top = +g('acN') || 15;
+  const recs = Q('acF').checked ? getFilteredRecords() : scopedRecords();
+  AO.cnt = countBy(store.records, r => r.batterySrNo);
+  const fn = { avgV: voltageNumber, avgAge: ageMonths, avgNC: nonCommDays }[metric];
+  const agg = l => { if (metric === 'count') return l.length; const v = l.map(fn).filter(x => x !== null && x !== undefined); return v.length ? +average(v).toFixed(1) : 0; };
+  const groups = {}; recs.forEach(r => (groups[X(r)] = groups[X(r)] || []).push(r));
+  const timey = ['month', 'week', 'mfg'].includes(g('acX'));
+  const keys = Object.keys(groups).sort(timey ? undefined : (a, b) => groups[b].length - groups[a].length).slice(0, top);
+  let ds;
+  if (S) {
+    const sk = [...new Set(recs.map(S))].slice(0, 10);
+    ds = sk.map((s, i) => ({ label: s, backgroundColor: PALETTE[i % 10], borderColor: PALETTE[i % 10], data: keys.map(k => agg(groups[k].filter(r => S(r) === s))) }));
+  } else ds = [{ label: Q('acM').selectedOptions[0].text, data: keys.map(k => agg(groups[k])), backgroundColor: pie ? keys.map((_, i) => PALETTE[i % 10]) : AO.cfg.accent, borderColor: AO.cfg.accent }];
+  const st = Q('acK').checked && !!S;
+  drawChart('acCanvas', {
+    type: type === 'hbar' ? 'bar' : type,
+    data: { labels: keys.length ? keys : ['No Data'], datasets: ds },
+    options: {
+      indexAxis: type === 'hbar' ? 'y' : 'x', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', display: pie || !!S } },
+      scales: pie ? {} : { x: { stacked: st }, y: { stacked: st, beginAtZero: true } }
+    }
+  });
+  Q('acInfo').textContent = `${recs.length} records • ${Object.keys(groups).length} groups (top ${keys.length} dikh rahe)`;
+}
+
+/* ---------- 3. PHOTO ISSUES (optional photo + professional dashboard) ---------- */
+function aoCompress(file) {
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 720 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = img.width * s; c.height = img.height * s;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      res(c.toDataURL('image/jpeg', 0.6));
+    };
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+function aoInstallPhotoField() {
+  const form = Q('batteryEntryForm');
+  if (!form || Q('aoPhotoBox')) return;
+  const box = document.createElement('div');
+  box.id = 'aoPhotoBox';
+  box.className = 'p-3 rounded-xl border border-dashed border-slate-300 flex flex-wrap items-center gap-3';
+  box.innerHTML = `<label class="text-xs font-bold uppercase text-slate-600">📷 Photo (optional)</label>
+    <input type="file" id="aoPhotoInput" accept="image/*" class="text-xs"><img id="aoPhotoPrev" class="hidden h-14 rounded-lg border">
+    <button type="button" id="aoPhotoClear" class="hidden text-xs font-bold text-rose-600">Hatao</button>`;
+  form.insertBefore(box, form.lastElementChild);
+  Q('aoPhotoInput').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    AO.photo = await aoCompress(f);
+    Q('aoPhotoPrev').src = AO.photo; Q('aoPhotoPrev').classList.remove('hidden'); Q('aoPhotoClear').classList.remove('hidden');
+  };
+  const clear = () => { AO.photo = null; Q('aoPhotoInput').value = ''; Q('aoPhotoPrev').classList.add('hidden'); Q('aoPhotoClear').classList.add('hidden'); };
+  Q('aoPhotoClear').onclick = clear;
+  // Runs before the normal save handler; uploads the photo after the record is created
+  form.addEventListener('submit', () => {
+    const photo = AO.photo; if (!photo) return;
+    const v = readForm(Q('entryFields')), serial = (v.batterySrNo || '').toUpperCase(), id = newRecordId(serial, v.date), t0 = Date.now();
+    clear();
+    let tries = 0;
+    const iv = setInterval(async () => {
+      const rec = store.records.find(r => r.id === id && (r.createdAt || 0) >= t0 - 1500);
+      if (!rec && ++tries < 14) return;
+      clearInterval(iv);
+      if (!rec) return;
+      try {
+        await setDoc(doc(db, 'issue_photos', id), { id, photo, serial, date: rec.date || '', issue: rec.issue || '', ts: Date.now() });
+        rec.hasPhoto = true;
+        await pushToCloud({ records: [rec] });
+        showToast('Photo save ho gayi 📷', 'emerald');
+      } catch (e) { showToast('Photo save fail — Firestore rules me issue_photos allow karein.', 'amber'); }
+    }, 700);
+  }, true);
+}
+
+function aoGallery(month = 'ALL', issue = 'ALL') {
+  const adm = isAdmin();
+  const all = scopedRecords().filter(r => r.hasPhoto);
+  const months = [...new Set(all.map(r => (r.date || '').slice(0, 7)))].sort().reverse();
+  const issues = [...new Set(all.map(r => r.issue || BLANK_ISSUE_LABEL))];
+  const list = all.filter(r => (month === 'ALL' || (r.date || '').startsWith(month)) && (issue === 'ALL' || (r.issue || BLANK_ISSUE_LABEL) === issue))
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const oc = countBy(list, oemOf);
+  const kp = (l, v) => `<div class="rounded-xl border border-slate-200 p-3"><p class="text-[10px] font-bold uppercase text-slate-500">${l}</p><p class="text-xl font-extrabold">${v}</p></div>`;
+  const sel = (id, o, cur) => `<select id="${id}" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white"><option value="ALL">All</option>${o.map(x => `<option ${x === cur ? 'selected' : ''}>${escapeHtml(x)}</option>`).join('')}</select>`;
+  const m = aoModal('📷 Photo Issues Dashboard', `
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">${kp('Photo issues', list.length)}${OEM_KEYS.map(o => kp(o, oc[o] || 0)).join('')}${kp('Issue types', new Set(list.map(r => r.issue)).size)}</div>
+    <div class="flex flex-wrap items-center gap-2 mb-4">${sel('agM', months, month)}${sel('agI', issues, issue)}
+      <button data-exp class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-bold">Export Excel</button>
+      ${adm ? `<button data-bulk="photo" class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">Sirf photo delete (selected month / All)</button>
+      <button data-bulk="both" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Photo + issue entry delete</button>` : ''}</div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${list.slice(0, 60).map(r => `
+      <div class="border border-slate-200 rounded-xl p-3 text-xs space-y-1" style="animation:aoPop .35s both">
+        <div class="flex justify-between items-center"><b class="font-mono">${escapeHtml(r.batterySrNo)}</b>${getOemBadgeHtml(oemOf(r))}</div>
+        <p class="font-semibold">${escapeHtml(r.issue || BLANK_ISSUE_LABEL)}</p>
+        <p>📅 ${escapeHtml(formatDate(r.date))} • ${escapeHtml(r.voltage || '—')} V • ${escapeHtml(r.ah || '')}</p>
+        <p class="text-slate-500">${escapeHtml(r.remarks || '')}</p>
+        <div data-ph="${escapeHtml(r.id)}" class="h-36 rounded-lg bg-slate-100 flex items-center justify-center cursor-pointer text-slate-500 overflow-hidden">📷 Photo dekhne ke liye click</div>
+        ${adm ? `<button data-delph="${escapeHtml(r.id)}" class="text-rose-600 font-bold">Photo delete</button>` : ''}
+      </div>`).join('') || '<p class="text-sm text-slate-500">Koi photo issue nahi mila.</p>'}</div>
+    ${list.length > 60 ? `<p class="text-xs text-slate-500 mt-3">Pehle 60 dikh rahe — filter use karein.</p>` : ''}`, true);
+  const reopen = () => aoGallery(Q('agM').value, Q('agI').value);
+  Q('agM').onchange = reopen; Q('agI').onchange = reopen;
+  m.addEventListener('click', async e => {
+    const t = e.target;
+    if (t.dataset.ph) {
+      t.textContent = 'Loading...';
+      try {
+        const s = await getDoc(doc(db, 'issue_photos', t.dataset.ph));
+        t.innerHTML = s.exists() ? `<img src="${s.data().photo}" class="w-full h-full object-contain">` : 'Photo nahi mili';
+      } catch (err) { t.textContent = 'Load fail'; }
+    }
+    if (t.dataset.delph) {
+      const rec = store.records.find(r => r.id === t.dataset.delph);
+      if (!rec || !confirm('Is entry ki photo delete karein?')) return;
+      await cloudWrite(deleteDoc(doc(db, 'issue_photos', rec.id)));
+      rec.hasPhoto = false; await pushToCloud({ records: [rec] }); reopen();
+    }
+    if (t.dataset.bulk) aoDeletePhotos(Q('agM').value, t.dataset.bulk === 'both');
+    if (t.dataset.exp !== undefined) {
+      const rows = list.map(r => [r.srNo, r.batterySrNo, oemOf(r), r.issue || '', formatDate(r.date), r.voltage || '', r.ah || '', r.remarks || '']);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Sr No', 'Serial No', 'OEM', 'Issue', 'Date', 'Voltage', 'Battery Type', 'Remark'], ...rows]), 'Photo_Issues');
+      XLSX.writeFile(wb, `Mooving_Photo_Issues_${getLocalDateString()}.xlsx`);
+    }
+  });
+}
+
+async function aoDeletePhotos(scope, withEntry) {
+  if (!isAdmin()) return;
+  const list = store.records.filter(r => r.hasPhoto && (scope === 'ALL' || (r.date || '').startsWith(scope)));
+  if (!list.length) return showToast('Kuch nahi mila.', 'slate');
+  if (prompt(`${scope === 'ALL' ? 'Saari' : scope}: ${list.length} photo-issues ${withEntry ? '(photo + entry dono)' : '(sirf photo)'} delete hongi. DELETE likhein:`) !== 'DELETE') return;
+  const ids = list.map(r => r.id);
+  await commitInChunks(ids.map(id => b => b.delete(doc(db, 'issue_photos', id))));
+  if (withEntry) {
+    await commitInChunks(ids.map(id => b => b.delete(doc(db, 'battery_logs', id))));
+    store.records = store.records.filter(r => !ids.includes(r.id));
+  } else { list.forEach(r => { r.hasPhoto = false; }); await pushToCloud({ records: list }); }
+  saveLocalCache(); renderActiveWorkspace(); aoGallery();
+  showToast(`${ids.length} delete ho gayi.`, 'emerald');
+}
+
+/* ---------- 4. DAILY SYNC (1 baar/din, IndexedDB cache — 100k+ rows safe) ---------- */
+const idb = (() => {
+  let p;
+  const open = () => p || (p = new Promise((ok, no) => { const q = indexedDB.open('mooving_qc', 1); q.onupgradeneeded = () => q.result.createObjectStore('kv'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }));
+  return {
+    get: async k => { const d = await open(); return new Promise(ok => { const r = d.transaction('kv').objectStore('kv').get(k); r.onsuccess = () => ok(r.result); r.onerror = () => ok(undefined); }); },
+    set: async (k, v) => { const d = await open(); return new Promise(ok => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => ok(); t.onerror = () => ok(); }); }
+  };
+})();
+
+// localStorage cannot hold 100k rows, so records go to IndexedDB; small settings stay in localStorage
+let aoIdbTimer;
+saveLocalCache = function () {
+  try {
+    localStorage.setItem(LOCAL_KEYS.USERS, JSON.stringify(store.users));
+    localStorage.setItem(LOCAL_KEYS.RBAC_CONFIG, JSON.stringify({ permissions: store.permissions }));
+    localStorage.setItem(LOCAL_KEYS.COLUMNS, JSON.stringify(store.columns));
+    localStorage.setItem(LOCAL_KEYS.ISSUES, JSON.stringify(store.categories));
+    localStorage.setItem(LOCAL_KEYS.MATRIX_META, JSON.stringify(store.matrixMeta));
+  } catch (e) { }
+  clearTimeout(aoIdbTimer);
+  aoIdbTimer = setTimeout(() => { idb.set('records', store.records); idb.set('master', store.master); }, 800);
+};
+
+const DAILY_READ_CAP = 40000; // Firestore free plan: 50,000 reads/day
+async function dailySync(force = false) {
+  const today = getLocalDateString();
+  const meta = (await idb.get('meta')) || {};
+  const cached = await idb.get('records');
+  const master = await idb.get('master');
+  if (cached) store.records = cached;
+  if (master) store.master = { ...master, ...store.master };
+  const done = () => {
+    assignMissingSrNos();
+    setFirebaseConnectionStatus(true);
+    if (store.currentUser) { syncMatrixMonthOptions(); buildPeriodSubSelector(true); updateEntrySrNoPreview(); renderActiveWorkspace(); }
+  };
+  if (!force && meta.day === today && cached) return done();
+  try {
+    let cursor = meta.cursor || 0, reads = 0;
+    const map = new Map(store.records.map(r => [r.id, r]));
+    const s1 = await getDocs(query(logsColRef, where('createdAt', '>', cursor), orderBy('createdAt'), limit(DAILY_READ_CAP)));
+    s1.forEach(d => { const x = d.data(); map.set(d.id, { ...x, id: d.id }); cursor = Math.max(cursor, x.createdAt || 0); });
+    reads += s1.size;
+    if (meta.last && reads < DAILY_READ_CAP) {
+      const s2 = await getDocs(query(logsColRef, where('updatedAt', '>', meta.last), limit(DAILY_READ_CAP - reads)));
+      s2.forEach(d => map.set(d.id, { ...d.data(), id: d.id }));
+      reads += s2.size;
+    }
+    store.records = [...map.values()];
+    const partial = s1.size >= DAILY_READ_CAP;
+    await idb.set('records', store.records);
+    await idb.set('meta', { day: today, cursor, last: partial ? (meta.last || 0) : Date.now(), partial });
+    showToast(`Sync done: ${reads} reads${partial ? ' — baaki data kal load hoga' : ''}`, partial ? 'amber' : 'emerald');
+    done();
+  } catch (e) {
+    setFirebaseConnectionStatus(false, e.code);
+    done();
+  }
+}
+
+/* ---------- 5. BUTTONS + INIT ---------- */
+function aoFabs() {
+  document.querySelectorAll('.aoFab').forEach(b => b.remove());
+  if (!store.currentUser) return;
+  const add = (icon, title, fn, bottom) => { const b = document.createElement('button'); b.className = 'aoFab no-print'; b.style.bottom = bottom + 'px'; b.textContent = icon; b.title = title; b.onclick = fn; document.body.appendChild(b); };
+  add('🎨', 'UI & Settings', aoCustomizer, 62);
+  if (AO.cfg.chart && aoCan('allowUserChart')) add('📊', 'Chart Builder', aoChartBuilder, 110);
+  if (AO.cfg.photo && aoCan('allowUserPhoto')) add('📷', 'Photo Issues', () => aoGallery(), 158);
+}
+
+const _enterPortal = enterAuthenticatedPortal;
+enterAuthenticatedPortal = function () { _enterPortal(); aoFabs(); if (AO.cfg.photo && canAddEntry()) aoInstallPhotoField(); };
+aoApplyUI();
+
 
     // Global exports for inline HTML handlers
     Object.assign(window, {
