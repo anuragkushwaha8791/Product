@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Battery CRM</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://firebasestorage.googleapis.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
-<script>try{var d=document.documentElement;d.dataset.theme=localStorage.getItem("crm_theme")||"auto";d.dataset.accent=localStorage.getItem("crm_accent")||"red"}catch(e){}</script>
+<script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){}document.documentElement.style.display="none"}
+try{var d=document.documentElement;d.dataset.theme=localStorage.getItem("crm_theme")||"auto";d.dataset.accent=localStorage.getItem("crm_accent")||"red"}catch(e){}</script>
 <meta name="theme-color" content="#f4f6f9">
 <style>
 :root{--r:#d71920;--dr:#9f0f14;--bg:#f4f6f9;--cd:#fff;--tx:#1b2430;--mu:#667085;--bd:#e3e7ed;--pn:#eef2f7}
@@ -25,7 +26,7 @@ table{border-collapse:collapse;width:100%;white-space:nowrap}th{background:var(-
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.fg label{font-size:12px;color:var(--mu);display:block}.fg input,.fg select{width:100%}
 #login{margin:auto;width:340px;background:var(--cd);padding:26px;border-radius:12px;border:1px solid var(--bd)}#login input{width:100%;margin:6px 0}
 .badge{background:var(--r);color:#fff;border-radius:20px;padding:1px 10px;font-size:12px}#toast{position:fixed;bottom:16px;right:16px;background:#111;color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:99}
-@media(max-width:760px){#side{display:none}#sbf{display:none!important}.grid{grid-template-columns:1fr}}
+@media(max-width:760px){#side{position:fixed;left:0;top:0;z-index:25;height:100dvh;transform:translateX(-105%);transition:transform .3s cubic-bezier(.3,.9,.3,1);box-shadow:0 0 30px #0005}body.mo #side{transform:none}body.mo #scrim{opacity:1;pointer-events:auto}#main{padding:62px 12px 76px}.grid{grid-template-columns:1fr}}
 .fb{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.fb select{padding:3px 6px;font-size:12px;max-width:150px}.panel{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:14px}.ck{display:inline-block;margin-right:14px;cursor:pointer}.ck input{width:16px;height:16px;accent-color:var(--r);vertical-align:middle;padding:0}
 
 /* sidebar modes + new pages */
@@ -79,7 +80,72 @@ html.tt *,html.tt *::before,html.tt *::after{transition:background-color .5s,col
 tr{transition:background-color .15s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:760px){#thp{right:14px;bottom:66px}}
+/* v4 settings + explorer */
+html[data-fs=s] body{font-size:13px}html[data-fs=l] body{font-size:16px}
+html[data-dens=compact] td{padding:3px 8px}html[data-dens=compact] th{padding:6px 8px}html[data-dens=roomy] td{padding:12px 12px}html[data-dens=roomy] th{padding:13px 12px}
+html[data-rad=sharp] .card,html[data-rad=sharp] .cv,html[data-rad=sharp] .panel,html[data-rad=sharp] .tw,html[data-rad=sharp] .mb,html[data-rad=sharp] input,html[data-rad=sharp] select,html[data-rad=sharp] button{border-radius:2px}
+html[data-rad=round] .card,html[data-rad=round] .cv,html[data-rad=round] .panel,html[data-rad=round] .tw,html[data-rad=round] .mb{border-radius:20px}html[data-rad=round] input,html[data-rad=round] select,html[data-rad=round] button{border-radius:20px}
+html[data-anim=off] *,html[data-anim=off] *::before,html[data-anim=off] *::after{animation:none!important;transition:none!important}
+.panel ul{margin:6px 0 0;padding-left:20px}.panel li{margin:3px 0}#thp{max-height:80vh;overflow:auto}
 
+/* v5 animations */
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:100;background:linear-gradient(90deg,var(--r),#f59e0b,var(--r));transform-origin:left;transform:scaleX(0);opacity:0;pointer-events:none;transition:opacity .35s .15s,transform .2s}
+#prog.on{opacity:1;transform:scaleX(.9);transition:transform 6s cubic-bezier(.1,.8,.2,1)}
+.sk{border-radius:10px;margin-bottom:14px;background:linear-gradient(100deg,var(--pn) 30%,var(--cd) 50%,var(--pn) 70%);background-size:300% 100%;animation:shim 1.2s linear infinite}.cards .sk{margin:0}
+#main>.sk{animation:shim 1.2s linear infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:0 0}}
+body.lg{background:linear-gradient(120deg,var(--bg),var(--pn),var(--bg),var(--pn));background-size:300% 300%;animation:flow 14s ease infinite;overflow-x:hidden}
+@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+body.lg::before,body.lg::after{content:'';position:fixed;width:340px;height:340px;border-radius:50%;background:var(--r);filter:blur(90px);opacity:.22;pointer-events:none;animation:drift 11s ease-in-out infinite alternate}
+body.lg::before{left:-80px;top:-80px}body.lg::after{right:-80px;bottom:-80px;animation-delay:-5s}
+@keyframes drift{to{transform:translate(90px,60px) scale(1.2)}}
+#login{position:relative;z-index:1;box-shadow:0 24px 60px #0002;animation:pop .55s cubic-bezier(.2,.9,.3,1.2);text-align:center;max-width:calc(100% - 24px)}#login input{padding:10px 12px}#login button{padding:9px 12px}
+#login.shake{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.lgi{font-size:44px;animation:bob 2.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px) rotate(6deg)}}
+.pwr{display:flex;gap:6px;align-items:center}.pwr input{flex:1;min-width:0}#lerr{color:var(--r);font-size:13px;min-height:20px}
+button.busy::after{content:'';display:inline-block;width:13px;height:13px;margin-left:8px;vertical-align:-2px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+#toast{animation:slidein .35s cubic-bezier(.2,.9,.3,1.3);border-left:4px solid var(--r);box-shadow:0 10px 28px #0005;max-width:calc(100% - 32px)}@keyframes slidein{from{opacity:0;transform:translateX(40px)}}
+.rip{position:fixed;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--r);pointer-events:none;z-index:101;animation:rip .55s ease-out forwards}@keyframes rip{from{opacity:.45;transform:scale(.4)}to{opacity:0;transform:scale(5)}}
+.tw tr:nth-child(-n+16){animation:fade .4s ease backwards}.tw tr:nth-child(n+4){animation-delay:.05s}.tw tr:nth-child(n+8){animation-delay:.11s}.tw tr:nth-child(n+12){animation-delay:.17s}
+.grid>.cv{animation:rise .45s ease backwards}.grid>.cv:nth-child(2){animation-delay:.07s}.grid>.cv:nth-child(3){animation-delay:.14s}.grid>.cv:nth-child(n+4){animation-delay:.2s}
+.cards>.card{position:relative;overflow:hidden;animation:pop .4s ease backwards}.cards>.card:nth-child(2){animation-delay:.06s}.cards>.card:nth-child(3){animation-delay:.12s}.cards>.card:nth-child(n+4){animation-delay:.18s}
+.cards>.card::before{content:'';position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--r),transparent);transform-origin:left;animation:bar .8s ease backwards}@keyframes bar{from{transform:scaleX(0)}}
+#side a.on{box-shadow:0 6px 16px -8px var(--r)}#side a .ic{transition:transform .2s}#side a:hover .ic{transform:scale(1.2)}
+.badge.nb{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 4px #d7192030}}
+button.p:hover{filter:brightness(1.08);box-shadow:0 6px 16px -8px var(--r)}input:focus,select:focus,textarea:focus{outline:2px solid var(--r);outline-offset:1px}
+#scrim{position:fixed;inset:0;background:#0007;z-index:24;opacity:0;pointer-events:none;transition:opacity .3s}
+html[data-anim=off] body::before,html[data-anim=off] body::after{animation:none!important}
+
+
+/* ---- professional motion + AI insights ---- */
+@keyframes fxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html[data-fx=on] #main .card,html[data-fx=on] #main .cv,html[data-fx=on] #main .panel,html[data-fx=on] #main .tw,html[data-fx=on] #main .ai-i{animation:fxIn .45s cubic-bezier(.2,.8,.2,1) both}
+html[data-fx=on] #main .cards .card:nth-child(2){animation-delay:.05s}html[data-fx=on] #main .cards .card:nth-child(3){animation-delay:.1s}html[data-fx=on] #main .cards .card:nth-child(4){animation-delay:.15s}html[data-fx=on] #main .cards .card:nth-child(n+5){animation-delay:.2s}
+html[data-fx=on] .card,html[data-fx=on] .cv{transition:transform .2s,box-shadow .2s}html[data-fx=on] .card:hover,html[data-fx=on] .cv:hover{transform:translateY(-2px);box-shadow:0 6px 18px #0002}
+.ai-hero{background:linear-gradient(120deg,var(--r),var(--dr));color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:14px}.ai-hero b{font-size:18px}.ai-hero span{opacity:.85;display:block;font-size:12px}
+.ai-i{border-left:4px solid var(--bd);background:var(--cd);border-radius:8px;padding:8px 12px;margin:6px 0;border:1px solid var(--bd);border-left-width:4px}.ai-i.hi{border-left-color:#dc2626}.ai-i.md{border-left-color:#f59e0b}.ai-i.ok{border-left-color:#16a34a}.ai-i.in{border-left-color:#2563eb}
+.ai-b{display:inline-block;border-radius:20px;padding:1px 9px;font-size:11px;color:#fff}.ai-b.hi{background:#dc2626}.ai-b.md{background:#f59e0b}.ai-b.lo{background:#16a34a}
+.ai-bar{height:8px;border-radius:4px;background:var(--pn);overflow:hidden;min-width:90px}.ai-bar i{display:block;height:100%;background:var(--r)}
+
+#aid{position:fixed;top:0;right:0;height:100dvh;width:min(420px,100%);background:var(--cd);border-left:1px solid var(--bd);box-shadow:-8px 0 30px #0003;z-index:8;display:none;flex-direction:column}
+#aid.on{display:flex;animation:aidIn .3s cubic-bezier(.2,.8,.2,1)}@keyframes aidIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+#aid .ah{padding:12px 14px;border-bottom:1px solid var(--bd);display:flex;gap:8px;align-items:flex-start}#aid .ah b{flex:1}#aid .ab{padding:12px 14px;overflow:auto;flex:1}#aid .af{padding:10px 14px;border-top:1px solid var(--bd)}
+#aid .kv{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}#aid .kv div{background:var(--pn);border-radius:8px;padding:6px 8px;font-size:12px}#aid .kv b{display:block;font-size:15px;word-break:break-word}
+#aid .q{font-size:12px;padding:3px 9px;margin:2px 2px 2px 0;border-radius:20px}#aid .u{background:var(--r);color:#fff;border-radius:10px;padding:6px 10px;margin:6px 0 6px 40px}#aid .a{background:var(--pn);border-radius:10px;padding:6px 10px;margin:6px 40px 6px 0;white-space:pre-wrap}
+@media(min-width:1000px){body.aidr #main{margin-right:430px}}
+
+#fab{display:none!important}
+html[data-fx=on] .ai-bar i{animation:barG .9s cubic-bezier(.2,.8,.2,1) both}@keyframes barG{from{width:0}}
+html[data-fx=on] tr:nth-child(-n+14){animation:fxIn .35s both}html[data-fx=on] tr:nth-child(n+8):nth-child(-n+14){animation-delay:.12s}
+html[data-fx=on] #side a{transition:transform .15s,background .15s}html[data-fx=on] #side a:hover{transform:translateX(3px)}
+html[data-fx=on] button{transition:transform .1s,border-color .15s}html[data-fx=on] button:active{transform:scale(.96)}
+html[data-fx=on] #toast{animation:fxIn .3s both}html[data-fx=on] #main .top{animation:fxIn .35s both}
+.lbs{max-width:140px}
+
+#aid details{margin:8px 0;border:1px solid var(--bd);border-radius:8px;padding:4px 8px}#aid summary{cursor:pointer;font-weight:600;padding:4px 0}
+#aid .dt{max-height:230px;overflow:auto;margin:4px 0}#aid .dt table{font-size:12px}#aid .dt th{position:sticky;top:0}#aid .dt td,#aid .dt th{padding:4px 6px}#aid .dt tr.cl{cursor:pointer}
+.aiq{margin:0 0 14px;border-left:4px solid var(--r)}.aiq b{display:block;margin-bottom:4px}
+#aid{width:min(600px,100%)}@media(min-width:1000px){body.aidr #main{margin-right:610px}}#aid .kv{grid-template-columns:repeat(3,1fr)}@media(max-width:560px){#aid .kv{grid-template-columns:1fr 1fr}}#aid .dt table{min-width:560px;white-space:nowrap}#aid .dt td{max-width:190px;overflow:hidden;text-overflow:ellipsis}#aid .xq2{margin-top:4px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-app-compat.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-auth-compat.min.js"></script>
@@ -90,9 +156,9 @@ tr{transition:background-color .15s}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-</head><body>
-<div id="login"><div class="logo">Battery CRM</div><input id="em" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
-<button class="p" style="width:100%" onclick="login()">Sign in</button><p class="mu" style="font-size:12px">Accounts are created by an administrator.</p></div>
+</head><body class="lg"><div id="prog"></div><div id="scrim" onclick="mobClose()"></div>
+<div id="login"><div class="lgi">🔋</div><div class="logo">Battery CRM</div><input id="em" type="email" placeholder="Email" autocomplete="username" onkeydown="if(event.key==='Enter')$('#pw').focus()"><div class="pwr"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><button type="button" onclick="pwEye()" title="Show / hide password">👁</button></div>
+<div id="lerr" role="alert"></div><button class="p" id="lbtn" style="width:100%" onclick="login()">Sign in</button><p class="mu" style="font-size:12px">Accounts are created by an administrator.</p></div>
 <div id="side" style="display:none"><div class="lrow"><div class="logo"><span class="tx">Battery CRM</span><span class="sm">BC</span></div><button id="sbt" onclick="sbCycle()" title="Sidebar: full / icons only / hidden">☰</button></div><div id="nav"></div><div class="mu foot"><span id="who" class="tx"></span><br><a style="color:var(--r)" onclick="auth.signOut()" title="Sign out"><i class="ic">⎋</i><span class="tx">Sign out</span></a></div></div>
 <button id="sbf" onclick="sbCycle()" title="Show sidebar">☰</button>
 <div id="main" style="display:none"></div><div class="m" id="modal"><div class="mb" id="mb"></div></div><div id="toast"></div>
@@ -107,7 +173,7 @@ const firebaseConfig={apiKey:"AIzaSyBh9gzyI2M2NrW7Jb3FDW6C4xsOpdg-rfA",authDomai
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore(),stg=firebase.storage(),FV=firebase.firestore.FieldValue;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),p2=n=>String(n).padStart(2,'0');
 const MO=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],cap=s=>s?s[0].toUpperCase()+s.slice(1):'',nm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,''),rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)},main=h=>$('#main').innerHTML=h;
+let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='none';void t.offsetWidth;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',3200)},main=h=>$('#main').innerHTML=h;
 let DRL={ret:false},DRX={},TRX={};let idleT=null;const idleReset=()=>{clearTimeout(idleT);if(S&&S.user)idleT=setTimeout(()=>{toast('Signed out after 60 minutes of inactivity');auth.signOut()},36e5)};
 ['click','keydown','touchstart'].forEach(e=>document.addEventListener(e,()=>idleReset(),{passive:true}));
 window.addEventListener('error',e=>{console.error(e.error||e.message);toast('Something went wrong. Please retry; if it continues, reload the page.')});
@@ -118,12 +184,13 @@ const LGC=[['sn','Battery sr. no'],['ri','Reported issues'],['hn','Sr. no hint']
 const DS={INC:{n:'INC',c:INC},LG:{n:'LG (Livguard)',c:LGC},TK:{n:'Trontek (TK)',c:LGC},BSS:{n:'BSS',c:[['sn','Station ID'],['nm','Station name'],['pa','Partner'],['ci','City'],['fw','Firmware'],['dt','Last packet','date'],['sv','Station volt'],['st','Status'],['rm','Remarks']]}};
 DS.MST={n:'Battery master',c:[['sn','Battery sr. no'],['mf','Mfg date','mfg'],['fb','Fr. Ver'],['bf','SW ver'],['cf','Config ver'],['iv','IoT ver']]};
 const GB=['INC','LG','TK'],isB=ds=>GB.includes(ds),AL={ri:['reportedissuesdate'],dt:['date','issuedate','lastpacket'],mo:['month'],fi:['finding','findings','engremark'],mf:['manufacturingdate','mfgdate']};
-const NAV=[['Batteries',[['dashB','Dashboard','📊'],['INC','INC','INC'],['LG','LG (Livguard)','LG'],['TK','Trontek (TK)','TK'],['trend','Monthly issue trend','📈'],['fail','Failure dashboard','⚠️'],['cmp','Compare batteries','⚖️'],['rep','Repeat batteries','🔁'],['bat','Manufacturing batch analysis','🏭']]],['Data check',[['chk','Pending / data check','✅']]],['Master data',[['MST','Battery master','📋']]],['Custom',[['boards','Custom dashboards','🧩'],['depl','Deployment report','📑']]],['BSS',[['dashS','BSS dashboard','📊'],['BSS','BSS data','BSS']]],['Photos',[['photos','Photo dashboard','🖼️']]],['Admin',[['cset','CRM settings','🔧'],['mgr','Data manager','🗂️'],['users','Users','👥']]]];
+const NAV=[['Batteries',[['ix','Issue explorer','🧠'],['ai','AI insights','✨'],['dashB','Dashboard','📊'],['INC','INC','INC'],['LG','LG (Livguard)','LG'],['TK','Trontek (TK)','TK'],['trend','Monthly issue trend','📈'],['fail','Failure dashboard','⚠️'],['cmp','Compare batteries','⚖️'],['rep','Repeat batteries','🔁'],['bat','Manufacturing batch analysis','🏭']]],['Data check',[['chk','Pending / data check','✅'],['dups','Duplicate entries','🧬']]],['Master data',[['MST','Battery master','📋']]],['Custom',[['boards','Custom dashboards','🧩'],['depl','Deployment report','📑']]],['BSS',[['dashS','BSS dashboard','📊'],['BSS','BSS data','BSS']]],['Photos',[['photos','Photo dashboard','🖼️']]],['Admin',[['cset','CRM settings','🔧'],['mgr','Data manager','🗂️'],['users','Users','👥'],['navset','Sidebar & access','🧭']]]];
 let S={role:'user',user:null,v:'dashB',yr:String(new Date().getFullYear()),mo:'',ds:'',pg:0,q:'',rp:'week'},ST={},ROWS={},LD={},CHS={},X={},IMP={};const isA=()=>S.role==='admin';let DCN=null,GR={};S.bd=null;
 /* ---------- Sidebar modes: 0 full, 1 icons only, 2 hidden (saved on this device) ---------- */
 const sbGet=()=>{try{return+localStorage.getItem('crm_sb')||0}catch(e){return 0}};S.sb=sbGet();
-function sbApply(){const m=S.sb;$('#side').classList.toggle('mini',m===1);$('#side').classList.toggle('hid',m===2);document.body.classList.toggle('sbh',m===2);$('#sbf').style.display=m===2&&S.user?'block':'none'}
-function sbCycle(){S.sb=(S.sb+1)%3;try{localStorage.setItem('crm_sb',S.sb)}catch(e){}sbApply()}
+const isMob=()=>matchMedia('(max-width:760px)').matches,mobClose=()=>document.body.classList.remove('mo');
+function sbApply(){const mob=isMob(),m=mob?0:S.sb;if(!mob)mobClose();$('#side').classList.toggle('mini',m===1);$('#side').classList.toggle('hid',m===2);document.body.classList.toggle('sbh',m===2);$('#sbf').style.display=(mob||m===2)&&S.user?'block':'none'}
+function sbCycle(){if(isMob()){document.body.classList.toggle('mo');return}S.sb=(S.sb+1)%3;try{localStorage.setItem('crm_sb',S.sb)}catch(e){}sbApply()}
 /* ---------- Dates ---------- */
 const fD=d=>`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}`,fDT=d=>{let h=d.getHours();const a=h<12?'AM':'PM';h=h%12||12;return`${fD(d)}, ${p2(h)}:${p2(d.getMinutes())}:${p2(d.getSeconds())} ${a}`};
 const mi=s=>{s=String(s??'').trim().toLowerCase();if(!s)return 0;return/^\d+$/.test(s)?+s:MO.findIndex(m=>s.startsWith(m))+1};
@@ -145,46 +212,63 @@ function norm(ds,o,ord){const w=[],r={id:rid()},cs=DS[ds].c,mc=cs.find(c=>c[2]==
   r[k]=v.slice(0,2000)});
  if(mc&&!r[mc[0]]&&r.ts)r[mc[0]]=cap(MO[new Date(r.ts).getMonth()]);return{r,w}}
 /* ---------- Stats (small docs: totals per month / week / mfg month, so dashboards stay cheap at 1M+ rows) ---------- */
-function bump(ds,rows,s){const m={},w={},f={};rows.forEach(r=>{const y=ymOf(r);m[y]=(m[y]||0)+1;if(r.ts){const k=wkOf(new Date(r.ts));w[k]=(w[k]||0)+1}if(r.mt){const d=new Date(r.mt),k=d.getFullYear()+'-'+p2(d.getMonth()+1);f[k]=(f[k]||0)+1}});
- const inc=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,FV.increment(s*v)]));return db.collection('stats').doc(ds).set({m:inc(m),w:inc(w),f:inc(f)},{merge:true})}
-async function loadST(){const s=await db.collection('stats').get();ST={};s.forEach(d=>ST[d.id]=d.data())}
-const sumMap=(dl,k)=>{const o={};dl.forEach(ds=>Object.entries((ST[ds]||{})[k]||{}).forEach(([a,v])=>o[a]=(o[a]||0)+v));Object.keys(o).forEach(a=>o[a]>0||delete o[a]);return o};
-const years=()=>{const y=new Set([String(new Date().getFullYear())]);Object.keys(sumMap(Object.keys(DS),'m')).forEach(k=>k!=='nodate'&&y.add(k.slice(0,4)));return[...y].sort().reverse()};
+function statData(rows,s){const m={},w={},f={};rows.forEach(r=>{const y=ymOf(r);m[y]=(m[y]||0)+1;if(r.ts){const k=wkOf(new Date(r.ts));w[k]=(w[k]||0)+1}if(r.mt){const d=new Date(r.mt),k=d.getFullYear()+'-'+p2(d.getMonth()+1);f[k]=(f[k]||0)+1}});
+ /* an empty map in a merge write would erase that whole total, so only non-empty maps are sent */
+ const out={};Object.entries({m,w,f}).forEach(([n,o])=>{const e=Object.entries(o);if(e.length)out[n]=Object.fromEntries(e.map(([k,v])=>[k,FV.increment(s*v)]))});return out}
+function bump(ds,rows,s){return rows.length?db.collection('stats').doc(ds).set(statData(rows,s),{merge:true}):Promise.resolve()}
+/* Data read from the database is treated as untrusted: only well formed keys / ids / values are used */
+const KYRE=/^(nodate|\d{1,6}-W?\d{2})$/,IDRE=/^[\w-]{1,64}$/,okId=x=>typeof x==='string'&&IDRE.test(x);
+const cleanMap=o=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([k,v])=>KYRE.test(k)&&Number.isFinite(v)));
+function cleanRows(a){if(!Array.isArray(a))return[];return a.filter(r=>r&&typeof r==='object'&&okId(r.id)).map(r=>{const o={};Object.entries(r).forEach(([k,v])=>{if(k==='_c'||k==='__proto__')return;
+ if(k==='ts'||k==='mt'){if(Number.isFinite(v)&&Math.abs(v)<8.64e15)o[k]=v}else if(k==='pp'){if(typeof v==='string'&&(!v||v.startsWith('photos/')))o[k]=v}else if(['string','number','boolean'].includes(typeof v))o[k]=String(v)});return o})}
+const readRows=j=>{try{return cleanRows(JSON.parse(j))}catch(e){console.warn('Unreadable data block skipped',e);return[]}};
+async function loadST(){const s=await db.collection('stats').get();ST={};s.forEach(d=>{const x=d.data();ST[d.id]={m:cleanMap(x.m),w:cleanMap(x.w),f:cleanMap(x.f)}})}
+const sumStats=(dl,k)=>{const o={};dl.forEach(ds=>Object.entries((ST[ds]||{})[k]||{}).forEach(([a,v])=>o[a]=(o[a]||0)+v));Object.keys(o).forEach(a=>o[a]>0||delete o[a]);return o};
+const sumMap=(dl,k)=>{if(!fOn())return sumStats(dl,k);const o={};dl.forEach(d=>vals(d).forEach(r=>{let a='';if(k==='m')a=ymOf(r);else if(k==='w')a=r.ts?wkOf(new Date(r.ts)):'';else if(r.mt){const x=new Date(r.mt);a=x.getFullYear()+'-'+p2(x.getMonth()+1)}if(a)o[a]=(o[a]||0)+1}));return o};
+const years=()=>{const y=new Set([String(new Date().getFullYear())]);Object.keys(sumStats(Object.keys(DS),'m')).forEach(k=>k!=='nodate'&&y.add(k.slice(0,4)));return[...y].sort().reverse()};
 /* ---------- Row storage: rows are packed 400 per document (chunks) ---------- */
 const su=u=>/^https:\/\//.test(String(u))?u:'#',strip=r=>{const o={...r};delete o._c;return o},cdoc=(ds,ym,bid,a)=>({ds,ym,dy:ds+'|'+(ym==='nodate'?ym:ym.slice(0,4)),dm:ds+'|'+ym,bid,n:a.length,j:JSON.stringify(a),at:Date.now()});
 async function ensure(dl,y=S.yr){for(const ds of dl){const yy=ds==='MST'?'all':y;LD[ds]=LD[ds]||new Set();if(LD[ds].has('all')||LD[ds].has(yy))continue;
- const s=await(yy==='all'?db.collection('chunks').where('ds','==',ds):db.collection('chunks').where('dy','==',ds+'|'+yy)).get();ROWS[ds]=ROWS[ds]||new Map();
- s.forEach(d=>JSON.parse(d.data().j).forEach(r=>{r._c=d.id;ROWS[ds].set(r.id,r)}));LD[ds].add(yy)}}
-const rowsF=(ds,yr,mo)=>[...(ROWS[ds]||new Map()).values()].filter(r=>ds==='MST'||((yr==='all'||yrOf(r)===yr)&&(!mo||ymOf(r).slice(5)===mo))),rowsOf=ds=>rowsF(ds,S.yr,S.mo),reset=ds=>{delete LD[ds];delete ROWS[ds]};
+ const s=await(yy==='all'?db.collection('chunks').where('ds','==',ds):db.collection('chunks').where('ds','==',ds).where('dy','==',ds+'|'+yy)).get();ROWS[ds]=ROWS[ds]||new Map();
+ s.forEach(d=>readRows(d.data().j).forEach(r=>{r._c=d.id;ROWS[ds].set(r.id,r)}));LD[ds].add(yy)}}
+const rowsF=(ds,yr,mo)=>vals(ds).filter(r=>ds==='MST'||fDated()||((yr==='all'||yrOf(r)===yr)&&(!mo||ymOf(r).slice(5)===mo))),rowsOf=ds=>rowsF(ds,S.yr,S.mo),reset=ds=>{delete LD[ds];delete ROWS[ds]};
 async function saveRows(ds,rows,bid){const g={},docs=[];rows.forEach(r=>(g[ymOf(r)]=g[ymOf(r)]||[]).push(r));
  Object.entries(g).forEach(([ym,a])=>{for(let i=0;i<a.length;i+=400)docs.push(cdoc(ds,ym,bid,a.slice(i,i+400)))});
- for(let i=0;i<docs.length;i+=15){const b=db.batch();docs.slice(i,i+15).forEach(d=>b.set(db.collection('chunks').doc(),d));await b.commit();const p=$('#ps');if(p)p.textContent=`Saving… ${Math.min(i+15,docs.length)}/${docs.length} blocks`}
+ for(let i=0;i<docs.length;i+=8){const b=db.batch();docs.slice(i,i+8).forEach(d=>b.set(db.collection('chunks').doc(),d));await b.commit();const p=$('#ps');if(p)p.textContent=`Saving… ${Math.min(i+8,docs.length)}/${docs.length} blocks`}
  await bump(ds,rows,1)}
-async function putRow(ds,r){const ym=ymOf(r),s=await db.collection('chunks').where('dm','==',ds+'|'+ym).where('bid','==','manual').get(),d=s.docs.find(x=>x.data().n<300),ref=d?d.ref:db.collection('chunks').doc();
- await db.runTransaction(async t=>{const c=d?await t.get(ref):null,a=c&&c.exists?JSON.parse(c.data().j):[];a.push(strip(r));t.set(ref,cdoc(ds,ym,'manual',a))});r._c=ref.id}
+const STALE='This entry was already changed or deleted by someone else. Please reload the page.';
+function without(c,id){const a=c.exists?JSON.parse(c.data().j):[];if(!a.some(x=>x.id===id))throw new Error(STALE);return a}
+/* adds a row; when "old" is given it is removed from its old block in the same transaction (no data loss on failure) */
+async function putRow(ds,r,old){const ym=ymOf(r),s=await db.collection('chunks').where('ds','==',ds).where('dm','==',ds+'|'+ym).where('bid','==','manual').get(),d=s.docs.find(x=>x.data().n<300),ref=d?d.ref:db.collection('chunks').doc(),oref=old?db.collection('chunks').doc(old._c):null;
+ await db.runTransaction(async t=>{const o=oref?await t.get(oref):null,c=d?await t.get(ref):null,a=c&&c.exists?JSON.parse(c.data().j):[];
+  if(oref){const left=without(o,old.id).filter(x=>x.id!==old.id);t.update(oref,{j:JSON.stringify(left),n:left.length})}
+  a.push(strip(r));t.set(ref,cdoc(ds,ym,'manual',a))});r._c=ref.id}
 async function changeRow(old,nr){const ref=db.collection('chunks').doc(old._c);
- await db.runTransaction(async t=>{const c=await t.get(ref);if(!c.exists)return;let a=JSON.parse(c.data().j);a=nr?a.map(x=>x.id===old.id?strip(nr):x):a.filter(x=>x.id!==old.id);t.update(ref,{j:JSON.stringify(a),n:a.length})})}
+ await db.runTransaction(async t=>{let a=without(await t.get(ref),old.id);a=nr?a.map(x=>x.id===old.id?strip(nr):x):a.filter(x=>x.id!==old.id);t.update(ref,{j:JSON.stringify(a),n:a.length})})}
 async function saveRow(ds,old,nr){const same=old&&ymOf(old)===ymOf(nr);
- if(old){if(same){nr._c=old._c;await changeRow(old,nr)}else{await changeRow(old,null);await putRow(ds,nr)}await bump(ds,[old],-1)}else await putRow(ds,nr);
+ if(old){if(same){nr._c=old._c;await changeRow(old,nr)}else await putRow(ds,nr,old);await bump(ds,[old],-1)}else await putRow(ds,nr);
  await bump(ds,[nr],1);(ROWS[ds]=ROWS[ds]||new Map()).set(nr.id,nr)}
 async function rmPhoto(r){if(r&&r.pp){try{await stg.ref(r.pp).delete()}catch(e){}try{await db.collection('photos').doc(r.id).delete()}catch(e){}}}
-async function delRow(ds,id){if(!confirm('Delete this entry?'))return;const r=ROWS[ds].get(id);await changeRow(r,null);await bump(ds,[r],-1);await rmPhoto(r);ROWS[ds].delete(id);await loadST();await render();drillBack()}
-async function delChunks(ds,snap){const all=[];snap.docs.forEach(d=>all.push(...JSON.parse(d.data().j)));
+async function delRow(ds,id){if(!confirm('Delete this entry?'))return;const r=ROWS[ds].get(id);if(!r)return;try{await changeRow(r,null);await bump(ds,[r],-1);await rmPhoto(r);ROWS[ds].delete(id);await loadST();await render();drillBack();toast('Deleted')}catch(e){alert(e.message)}}
+async function delChunks(ds,snap){const all=[];snap.docs.forEach(d=>all.push(...readRows(d.data().j)));
  for(let i=0;i<snap.docs.length;i+=400){const b=db.batch();snap.docs.slice(i,i+400).forEach(d=>b.delete(d.ref));await b.commit()}
  for(const r of all.filter(x=>x.pp))await rmPhoto(r);await bump(ds,all,-1);reset(ds);await loadST();return all.length}
 /* ---------- Auth ---------- */
-const login=async()=>{try{await auth.signInWithEmailAndPassword($('#em').value,$('#pw').value)}catch(e){alert(e.message)}};
+const pwEye=()=>{const p=$('#pw');p.type=p.type==='password'?'text':'password'};
+async function login(){const b=$('#lbtn'),er=$('#lerr'),box=$('#login');if(b.disabled)return;er.textContent='';b.disabled=true;b.classList.add('busy');
+ try{await auth.signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value)}catch(e){const c=String(e.code||'');er.textContent=/network/.test(c)?'No internet connection. Please try again.':/too-many/.test(c)?'Too many attempts. Please wait a few minutes.':'Wrong email or password.';box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake')}
+ b.disabled=false;b.classList.remove('busy')}
 auth.onAuthStateChanged(async u=>{S.user=null;
- if(!u){$('#login').style.display='';$('#side').style.display=$('#main').style.display='none';$('#sbf').style.display='none';return}
+ if(!u){if(S.had){clearTimeout(BD.tm);BD.tm=null;BD.saving=false;location.reload();return}document.body.classList.add('lg');$('#login').style.display='';$('#side').style.display=$('#main').style.display='none';$('#sbf').style.display='none';return}
  const ur=db.collection('users').doc(u.uid);let d=await ur.get();
  if(!d.exists){alert('No access yet. Ask an admin to create your user.');auth.signOut();return}
  if(d.data().active===false){alert('This user is disabled.');auth.signOut();return}
- S.role=d.data().role;S.user=u;$('#who').textContent=d.data().name+' ('+S.role+')';$('#login').style.display='none';$('#side').style.display='';$('#main').style.display='';sbApply();idleReset();await loadGR();await loadCols();await loadPerm();await loadDep();try{await loadST()}catch(e){nav();main('<div class="card" style="max-width:640px"><b style="font-size:18px">Firestore permission error</b><p>'+esc(e.message)+'</p><p>Open Firebase console &gt; Firestore Database &gt; Rules and allow signed-in users to read/write the collections <code>stats</code>, <code>chunks</code>, <code>batches</code>, <code>users</code> and <code>config</code>. Then reload this page.</p></div>');return}render()});
+ S.role=d.data().role;S.acc=d.data().acc||{};S.user=u;S.had=true;document.body.classList.remove('lg');$('#pw').value='';$('#who').textContent=d.data().name+' ('+S.role+')';$('#login').style.display='none';$('#side').style.display='';$('#main').style.display='';sbApply();idleReset();await loadGR();await loadCols();await loadPerm();await loadDep();try{await loadST()}catch(e){nav();main('<div class="card" style="max-width:640px"><b style="font-size:18px">Firestore permission error</b><p>'+esc(e.message)+'</p><p>Open Firebase console &gt; Firestore Database &gt; Rules and allow signed-in users to read/write the collections <code>stats</code>, <code>chunks</code>, <code>batches</code>, <code>users</code> and <code>config</code>. Then reload this page.</p></div>');return}render()});
 const nBadge=()=>DCN!=null?DCN:DSK().reduce((a,d)=>a+Math.max(0,((ST[d]||{}).m||{}).nodate||0),0);
 function nav(){const nb=nBadge();$('#nav').innerHTML=NAV.map(([g,it])=>g==='Admin'&&!isA()?'':`<div class="gt">${g}</div>`+it.map(([k,n,ic])=>`<a class="${k===S.v?'on':''}" title="${esc(n)}" onclick="go('${k}')"><i class="ic">${ic}</i><span class="tx">${n}</span>${k==='chk'&&nb>0?`<span class="badge nb">${nb.toLocaleString()}</span>`:''}</a>`).join('')).join('')}
-const go=v=>{bFlushNow();S.v=v;S.pg=0;S.q='';S.ds='';S.bd=null;BD.cur=null;render()};
-async function render(){if(!S.user)return;nav();Object.values(CHS).forEach(c=>c.destroy());CHS={};X={};main('<p class="mu">Loading…</p>');
- try{if(DS[S.v])await tablePage(S.v);else await({dashB:()=>dash('B'),dashS:()=>dash('S'),rep,bat,mgr,users,trend,photos,cmp,fail,chk,cset,depl,boards:()=>S.bd?boardPage():boardList()}[S.v])()}catch(e){main('<p>Error: '+esc(e.message)+'</p>');console.error(e)}}
+const go=v=>{mobClose();bFlushNow();S.v=v;S.pg=0;S.q='';S.ds='';S.bd=null;BD.cur=null;render()};
+async function render(){if(!S.user)return;nav();Object.values(CHS).forEach(c=>c.destroy());CHS={};X={};busy(1);main('<div class="sk" style="height:34px;width:280px"></div><div class="cards">'+'<div class="sk" style="height:84px"></div>'.repeat(4)+'</div><div class="sk" style="height:280px"></div>');
+ try{const fv=viewDs(S.v);if(fv&&(fOn()||FS(S.v).open))await ensure(fv,'all');if(DS[S.v])await tablePage(S.v);else await({dups,ai:aiPage,navset:navPage,ix,dashB:()=>dash('B'),dashS:()=>dash('S'),rep,bat,mgr,users,trend,photos,cmp,fail,chk,cset,depl,boards:()=>S.bd?boardPage():boardList()}[S.v])();await fBar()}catch(e){main('<p>Error: '+esc(e.message)+'</p>');console.error(e)}finally{busy(-1)}}
 /* ---------- Shared UI ---------- */
 const sel=(o,v,on,all)=>`<select onchange="${on}">${all!=null?`<option value="">${all}</option>`:''}${o.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return`<option value="${esc(a)}" ${a==v?'selected':''}>${esc(b)}</option>`}).join('')}</select>`;
 const yrSel=()=>'Year '+sel([['all','All years'],...years(),['nodate','No date']],S.yr,"S.yr=this.value;S.pg=0;render()"),moSel=()=>sel(MO.map((m,i)=>[p2(i+1),cap(m)]),S.mo,"S.mo=this.value;render()",'All months');
@@ -213,9 +297,9 @@ function mkChart(id,type,e,drill){try{mkChart0(id,type,e,drill)}catch(err){conso
 function mkChart0(id,type,e,drill){const pal=thPal(),ac=pal[0],cv=$('#cv_'+id);if(!cv)return;const rnd=['pie','doughnut','polarArea'].includes(type),ln=type==='line'||type==='area'||type==='radar',ctx=cv.getContext('2d');
  let bg=e.map((_,i)=>pal[i%pal.length]);if(type==='area'){const g=ctx.createLinearGradient(0,0,0,260);g.addColorStop(0,ac+'88');g.addColorStop(1,ac+'05');bg=g}else if(type==='line'||type==='radar')bg=ac+'33';
  CHS[id]=new Chart(cv,{type:type==='col'?'bar':type==='area'?'line':type,data:{labels:e.map(x=>x[0]),datasets:[{data:e.map(x=>x[1]),backgroundColor:bg,borderColor:ln?ac:rnd?'transparent':ac,borderWidth:ln?2.5:1,tension:.35,fill:type==='area'||type==='radar'?true:type==='line'?false:undefined,pointRadius:ln?3:0,pointHoverRadius:6,borderRadius:type==='bar'||type==='col'?6:0,hoverOffset:rnd?10:0}]},
-  options:{maintainAspectRatio:false,indexAxis:type==='bar'?'y':'x',animation:{duration:900,easing:'easeOutQuart'},plugins:{legend:{display:rnd}},onHover:(ev,els)=>{ev.native&&(ev.native.target.style.cursor=drill&&els.length?'pointer':'default')},onClick:(ev,els)=>{if(drill&&els.length)drillOpen('Entries: '+e[els[0].index][0],()=>drill(e[els[0].index][0]))}}})}
+  options:{maintainAspectRatio:false,indexAxis:type==='bar'?'y':'x',animation:{duration:900,easing:'easeOutQuart'},plugins:{legend:{display:!rnd&&false}},onHover:(ev,els)=>{ev.native&&(ev.native.target.style.cursor=els.length?'pointer':'default')},onClick:(ev,els)=>{if(els.length)aiPoint(id,type,els[0].index,e,drill,(X[id]&&X[id].t)||'')}}})}
 const cardH=(id,t,type,e,sub,raw)=>{X[id]={t,sub,h:['Item','Count'],r:e,cv:'cv_'+id,type,e,raw};return`<div class="cv"><h4>${t}${xb(id)}</h4><div class="cw"><canvas id="cv_${id}"></canvas></div></div>`};
-const tblH=(id,t,h,r,sub,raw)=>{X[id]={t,sub,h,r,raw};return`<div class="sec"><span>${t}</span>${xb(id)}</div><div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map((v,i)=>`<td>${i?v:'<b>'+esc(v)+'</b>'}</td>`).join('')}</tr>`).join('')||'<tr><td>No data</td></tr>'}</table></div>`}
+const tblH=(id,t,h,r,sub,raw)=>{X[id]={t,sub,h,r,raw};return`<div class="sec"><span>${t}</span>${xb(id)}</div><div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map((v,i)=>`<td>${i?esc(v):'<b>'+esc(v)+'</b>'}</td>`).join('')}</tr>`).join('')||'<tr><td>No data</td></tr>'}</table></div>`}
 const topN=(rs,k,n=12)=>{const m=dict();rs.forEach(r=>{const v=String(r[k]??'').trim();if(v)m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n)};
 /* ---------- Dashboard: every chart has its own filters, column and chart type ---------- */
 const GF={B:[['ri','Reported issues'],['fi','Finding'],['sh','Shout'],['sd','Source of data'],['bf','BMS_fw_Version'],['fb','Fr. Ver, bms name'],['hn','Sr. no hint'],['iv','Iot fw. Ver.'],['js','Job sheet no'],['mo','Months column'],['ym','Issue month'],['wk','Issue week'],['mfm','Manufacturing month'],['tb','TAT band']],S:[['st','Status'],['pa','Partner'],['ci','City'],['fw','Firmware'],['ym','Month'],['wk','Week']]};
@@ -244,7 +328,7 @@ async function dash(g){const dl=g==='B'?GB:['BSS'],C=cfg(g),pick=dl.includes(S.d
   sub=`${ds.map(d=>DS[d].n).join(', ')} | Year: ${c.yr} | Month: ${c.mo||'All'} | By: ${(gfl(g).find(x=>x[0]===c.f)||[,''])[1]}`;
   {const den=rs.filter(r=>gv(r,c.f)).length;X[c.id]={t:c.t,sub,h:['Item','Count','% share'],r:e.map(([k,v])=>[k,v,pc2(v,den)]),cv:'cv_'+c.id,raw:rawOf(ds,c.yr,c.mo)}}draw.push([c.id,c.ty,e,v=>ds.flatMap(d=>rowsF(d,c.yr,c.mo).filter(r=>gv(r,c.f)===v).map(r=>[d,r.id]))]);
   h+=`<div class="cv"><h4><span>${esc(c.t)} <small class="mu">(${rs.length.toLocaleString()} entries)</small></span><span>${xb(c.id)}<button style="padding:2px 8px;font-size:12px;margin-left:4px" onclick="renC('${g}','${c.id}')" title="Rename chart">✎</button><button class="d" style="padding:2px 8px;font-size:12px;margin-left:4px" onclick="delC('${g}','${c.id}')">✕</button></span></h4>
-  <div class="fb">${sel(gfl(g),c.f,u('f'))}${sel(CT,c.ty,u('ty'))}${sel(dl.map(d=>[d,DS[d].n]),c.ds,u('ds'),g==='B'?'All batteries':'BSS')}${sel([['all','All years'],...years(),['nodate','No date']],c.yr,u('yr'))}${sel(MO.map((m,i)=>[p2(i+1),cap(m)]),c.mo,u('mo'),'All months')}${sel([['10','Top 10'],['15','Top 15'],['30','Top 30'],['0','All']],c.n||'15',u('n'))}</div><div class="cw"><canvas id="cv_${c.id}"></canvas></div></div>`});
+  <div class="fb">${sel(gfl(g),c.f,u('f'))}${sel(CT,c.ty,u('ty'))}${lbSel("lbChart('"+c.id+"',this.value)",lbGet(c.id))}${sel(dl.map(d=>[d,DS[d].n]),c.ds,u('ds'),g==='B'?'All batteries':'BSS')}${sel([['all','All years'],...years(),['nodate','No date']],c.yr,u('yr'))}${sel(MO.map((m,i)=>[p2(i+1),cap(m)]),c.mo,u('mo'),'All months')}${sel([['10','Top 10'],['15','Top 15'],['30','Top 30'],['0','All']],c.n||'15',u('n'))}</div><div class="cw"><canvas id="cv_${c.id}"></canvas></div></div>`});
  h+=`</div>`+tblH('yt','Total issues by month, year-wise ('+sub0+')',['Year',...MO.map(cap),'Total'],[...Object.keys(Y).sort().map(y=>[y,...Y[y],sum(Y[y])]),...(mAll.nodate?[['No date',...Array(12).fill(''),mAll.nodate]]:[])],sub0)
  +`<div class="top" style="margin-top:14px">Weekly table year ${sel(years().map(y=>[y,y]),wy,"S.wy=this.value;render()")}</div>`+tblH('wt','Total issues by week, '+wy,['Week','Dates','Issues'],wk.map(([k,v])=>[k.slice(5),ws(k),v]),sub0);
  main(h);draw.forEach(c=>mkChart(c[0],c[1],c[2],c[3]))}
@@ -276,14 +360,14 @@ async function rep(){const dl=S.ds&&GB.includes(S.ds)?[S.ds]:GB;await ensure(dl)
  main(`<div class="top"><h2>Repeat batteries</h2>${sel(GB.map(d=>[d,DS[d].n]),S.ds,"S.ds=this.value;render()",'All batteries')}${sel([['week','Weekly'],['month','Monthly']],S.rp,"S.rp=this.value;render()")}${yrSel()}</div><p class="mu">Batteries that came back with an issue more than once in the same ${S.rp}.</p>${tblH('rp','Repeat batteries – '+S.rp+'ly',['Battery sr. no',S.rp==='week'?'Week':'Month','Times in this period','Times in selected year'],out.slice(0,3000),sub)}`)}
 /* ---------- Data table ---------- */
 async function tablePage(ds){await ensure([ds]);const cs=DS[ds].c,b=isB(ds),q=S.q.toLowerCase();let rs=rowsOf(ds).sort((a,b)=>(b.ts||0)-(a.ts||0));
- const cnt=dict();if(b)rs.forEach(r=>cnt[r.sn]=(cnt[r.sn]||0)+1);if(q)rs=rs.filter(r=>cs.some(c=>String(r[c[0]]).toLowerCase().includes(q)));
+ const cnt=dict(),dc=dict();if(b){rs.forEach(r=>cnt[r.sn]=(cnt[r.sn]||0)+1);allRows(ds).forEach(r=>{const k=dupKey(ds,r,'date');if(k)dc[k]=(dc[k]||0)+1})}const dn=r=>dc[dupKey(ds,r,'date')]||0;if(q)rs=rs.filter(r=>cs.some(c=>String(r[c[0]]).toLowerCase().includes(q)));
  const PS=50,pages=Math.max(1,Math.ceil(rs.length/PS));if(S.pg>=pages)S.pg=0;
  main(`<div class="top"><h2>${DS[ds].n} <span class="badge">${rs.length.toLocaleString()}</span></h2><input placeholder="Search…" value="${esc(S.q)}" onchange="S.q=this.value;S.pg=0;render()">${ds==='MST'?'':yrSel()} ${ds==='MST'?'':moSel()}
  ${can('write')?`<button class="p" onclick="editM('${ds}')">+ Add</button><button onclick="impM('${ds}')">Bulk import</button>`:''}<button onclick="tpl('${ds}')">Template</button>${isA()?`<button onclick="colsM('${ds}')">Columns</button>`:''}<button onclick="expT('${ds}')">Export</button></div>
- <div class="tw sa"><table><tr><th>#</th><th>Photo</th>${cs.map(c=>`<th>${esc(c[1])}</th>`).join('')}${b?'<th>TAT (days)</th><th>Times reported</th>':''}<th>Action</th></tr>
- ${rs.slice(S.pg*PS,S.pg*PS+PS).map((r,i)=>`<tr><td>${S.pg*PS+i+1}</td><td>${r.ph?`<a href="${esc(su(r.ph))}" target="_blank" rel="noopener">View</a>`:''}</td>${cs.map(c=>`<td>${esc(r[c[0]])}</td>`).join('')}${b?`<td>${tat(r)}</td><td>${cnt[r.sn]||''}</td>`:''}<td>${can('write')?`<button onclick="editM('${ds}','${r.id}')">Edit</button>`:''}${can('del')?` <button class="d" onclick="delRow('${ds}','${r.id}')">Delete</button>`:''}</td></tr>`).join('')||'<tr><td>No data for this filter</td></tr>'}</table></div>
+ <div class="tw sa"><table><tr><th>#</th><th>Photo</th>${cs.map(c=>`<th>${esc(c[1])}</th>`).join('')}${b?'<th>TAT (days)</th><th>Times reported</th><th>Same month duplicate</th>':''}<th>Action</th></tr>
+ ${rs.slice(S.pg*PS,S.pg*PS+PS).map((r,i)=>`<tr><td>${S.pg*PS+i+1}</td><td>${r.ph?`<a href="${esc(su(r.ph))}" target="_blank" rel="noopener">View</a>`:''}</td>${cs.map(c=>`<td>${esc(r[c[0]])}</td>`).join('')}${b?`<td>${tat(r)}</td><td>${cnt[r.sn]||''}</td><td>${dn(r)>1?`<a class="lk" onclick="dupShow('${ds}','${r.id}')">⚠ ${dn(r)} entries</a>`:''}</td>`:''}<td>${can('write')?`<button onclick="editM('${ds}','${r.id}')">Edit</button>`:''}${can('del')?` <button class="d" onclick="delRow('${ds}','${r.id}')">Delete</button>`:''}</td></tr>`).join('')||'<tr><td>No data for this filter</td></tr>'}</table></div>
  <div class="top"><button onclick="S.pg=Math.max(0,S.pg-1);render()">Prev</button><span>Page ${S.pg+1} of ${pages}</span><button onclick="S.pg=Math.min(${pages-1},S.pg+1);render()">Next</button></div>`)}
-function expT(ds){const cs=DS[ds].c,b=isB(ds),rs=rowsOf(ds);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([[...cs.map(c=>c[1]),...(b?['TAT']:[])],...sa(rs.map(r=>[...cs.map(c=>r[c[0]]),...(b?[tat(r)]:[])]))]),'Data');XLSX.writeFile(wb,DS[ds].n+'_'+S.yr+'.xlsx')}
+function expT(ds){const cs=DS[ds].c,b=isB(ds),rs=rowsOf(ds),dc=dict();if(b)allRows(ds).forEach(r=>{const k=dupKey(ds,r,'date');if(k)dc[k]=(dc[k]||0)+1});const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([[...cs.map(c=>c[1]),...(b?['TAT','Same month duplicate count']:[])],...sa(rs.map(r=>[...cs.map(c=>r[c[0]]),...(b?[tat(r),dc[dupKey(ds,r,'date')]>1?dc[dupKey(ds,r,'date')]:'']:[])]))]),'Data');XLSX.writeFile(wb,DS[ds].n+'_'+S.yr+'.xlsx')}
 function tpl(ds){const s={MST:['LGXXXXXXXX1234','03/07/2025','F1V2','V10.2','C5','VCPOG401'],INC:['INCBZB5145M0407','Temp Sens Fault','LAFC-CAN-SOC_METER_GENERIC-F1V2','','44.5','04/06/2026, 09:54:14 AM','temp sense fault','Temp/Pcb sense fault','Apr','','INC','03-07-2025'],LG:['ML3AJPFODA02020','Cell Unbalance Protection','ML3','VCPOG401','3190S','52.053','06/01/2026, 12:00:06 AM','June','Cell Unbalance Protection ON','Cell unbalance/String issue','','','03-07-2025']};
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([DS[ds].c.map(c=>c[1]),s[ds==='TK'?'LG':ds]||[]]),'Template');XLSX.writeFile(wb,DS[ds].n+'_template.xlsx')}
 /* ---------- Add / edit ---------- */
@@ -294,11 +378,15 @@ function editM(ds,id){const r=id?ROWS[ds].get(id):{},cs=DS[ds].c;
  <p class="mu" id="mnote">${!id&&isB(ds)?'Tip: type the battery sr. no - its details are filled in automatically from the Battery master.':''}</p><p><button class="p" id="sv" onclick="saveM('${ds}','${id||''}')">Save</button> <button onclick="cancelEdit()">Cancel</button></p>`);
  if(!id&&isB(ds)){const e=$('#mb [data-k="sn"]');if(e){e.onchange=()=>afill(ds);e.oninput=()=>{clearTimeout(afill.t);afill.t=setTimeout(()=>afill(ds),500)}}}}
 async function saveM(ds,id){$('#sv').disabled=true;const o={};document.querySelectorAll('#mb [data-k]').forEach(i=>{let v=i.value.trim();if(i.type==='datetime-local'&&v)v=fDT(new Date(v));o[i.dataset.k]=v});
- const{r,w}=norm(ds,o,'DM'),old=id?ROWS[ds].get(id):null;if(old){r.id=old.id;r.ph=old.ph;r.pp=old.pp}if(w.length&&!confirm('Warnings:\n'+w.join('\n')+'\n\nSave anyway?')){$('#sv').disabled=false;return}
- try{const f=$('#ph').files[0];if(f||($('#rp')&&$('#rp').checked)){await rmPhoto(old);r.ph='';r.pp=''}if(f){const p=await upImg(f);r.ph=p.u;r.pp=p.p}await saveRow(ds,old,r);MI.n=-1;await savePhotoDoc(ds,r);await loadST();closeM();toast('Saved');await render();drillBack()}catch(e){alert(e.message);$('#sv').disabled=false}}
+ const{r,w}=norm(ds,o,'DM'),old=id?ROWS[ds].get(id):null;if(old){r.id=old.id;r.ph=old.ph;r.pp=old.pp}
+ if(isB(ds)&&r.sn&&r.ri){try{await ensure([ds],r.ts?yrOf(r):'all');const k=dupKey(ds,r,'date');if(k&&allRows(ds).some(x=>x.id!==r.id&&dupKey(ds,x,'date')===k))w.push('Duplicate: this serial no already has the same reported issue in this month')}catch(e){console.warn(e)}}
+ if(w.length&&!confirm('Warnings:\n'+w.join('\n')+'\n\nSave anyway?')){$('#sv').disabled=false;return}
+ let up=null,saved=false;
+ try{const f=$('#ph').files[0],drop=!!(f||($('#rp')&&$('#rp').checked));if(drop){r.ph='';r.pp=''}if(f){up=await upImg(f);r.ph=up.u;r.pp=up.p}await saveRow(ds,old,r);saved=true;MI.n=-1;if(drop)await rmPhoto(old);await savePhotoDoc(ds,r);await loadST();closeM();toast('Saved');await render();drillBack()}
+ catch(e){if(up&&!saved)stg.ref(up.p).delete().catch(()=>{});alert(e.message);const b=$('#sv');if(b)b.disabled=false}}
 function upImg(f){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(async b=>{try{const p='photos/'+Date.now()+'_'+rid()+'.jpg',r=stg.ref(p);await r.put(b,{contentType:'image/jpeg'});ok({u:await r.getDownloadURL(),p})}catch(e){no(e)}},'image/jpeg',.7)};im.onerror=()=>no(new Error('Could not read image'));im.src=URL.createObjectURL(f)})}
 async function savePhotoDoc(ds,r){if(!r.ph)return;const d={};DS[ds].c.forEach(c=>{if(r[c[0]])d[c[1]]=r[c[0]]});if(isB(ds)&&r.mt)d['TAT (days)']=String(tat(r));await db.collection('photos').doc(r.id).set({ds,sn:r.sn||'',url:r.ph,path:r.pp,mt:r.mt||0,at:Date.now(),d})}
-async function photos(){const s=await db.collection('photos').orderBy('at','desc').limit(300).get();let a=s.docs.map(d=>({id:d.id,...d.data()}));if(S.ds)a=a.filter(x=>x.ds===S.ds);const q=S.q.toLowerCase();if(q)a=a.filter(x=>JSON.stringify(x).toLowerCase().includes(q));
+async function photos(){const s=await db.collection('photos').orderBy('at','desc').limit(300).get();let a=s.docs.map(d=>({id:d.id,...d.data()}));if(S.ds)a=a.filter(x=>x.ds===S.ds);if(fOn()){const ok=new Set(fList().map(x=>x[1]));a=a.filter(x=>ok.has(x.id))}const q=S.q.toLowerCase();if(q)a=a.filter(x=>JSON.stringify(x).toLowerCase().includes(q));
  X.ph={t:'Photo details',sub:'Photo dashboard',h:['Dataset','Battery sr. no','Photo link','Details'],r:a.map(x=>[DS[x.ds]?DS[x.ds].n:x.ds,x.sn,x.url,Object.entries(x.d||{}).map(e=>e[0]+': '+e[1]).join(' | ')])};
  main(`<div class="top"><h2>Photo dashboard <span class="badge">${a.length}</span></h2>${sel(Object.keys(DS).map(d=>[d,DS[d].n]),S.ds,"S.ds=this.value;render()",'All datasets')}<input placeholder="Search…" value="${esc(S.q)}" onchange="S.q=this.value;render()">${xb('ph')}</div><p class="mu">Latest 300 photos with full entry details. Use Excel or PDF to prepare your presentation.</p>
  <div class="grid">${a.map(x=>`<div class="cv"><a href="${esc(su(x.url))}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(su(x.url))}" style="width:100%;height:220px;object-fit:cover;border-radius:8px"></a><h4 style="margin-top:8px"><span>${esc(x.sn)}</span><span class="badge">${esc(DS[x.ds]?DS[x.ds].n:x.ds)}</span></h4><table>${Object.entries(x.d||{}).filter(e=>e[0]!=='Battery sr. no').map(([k,v])=>`<tr><td class="mu">${esc(k)}</td><td style="white-space:normal">${esc(v)}</td></tr>`).join('')}</table></div>`).join('')||'<p>No photos yet. Add one while adding or editing an entry.</p>'}</div>`)}
@@ -306,11 +394,11 @@ const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
 /* ---------- Month windows (selected year / last 3,6,12 months / all) ---------- */
 const mIx=k=>{const[a,b]=k.split('-').map(Number);return a*12+b-1},mK=n=>Math.floor(n/12)+'-'+p2(n%12+1),f1=n=>Math.round(n*10)/10,pc2=(a,b)=>b?Math.round(10000*a/b)/100:0;
 const PER=[['yr','Selected year'],['3','Last 3 months'],['6','Last 6 months'],['12','Last 12 months'],['all','All data']];
-async function loadWin(dl,per){const now=new Date(),cur=now.getFullYear()*12+now.getMonth(),R={},ms=[],vals=d=>[...(ROWS[d]||new Map()).values()].filter(r=>r.ts);
+async function loadWin(dl,per){const now=new Date(),cur=now.getFullYear()*12+now.getMonth(),R={},ms=[],dated=d=>vals(d).filter(r=>r.ts);if(fDated())per='all';
  if(['3','6','12'].includes(per)){const N=+per,ys=new Set();for(let i=cur-N+1;i<=cur;i++)ys.add(String(Math.floor(i/12)));for(const y of ys)await ensure(dl,y);
-  let end=-1;dl.forEach(d=>vals(d).forEach(r=>{const t=new Date(r.ts),i=t.getFullYear()*12+t.getMonth();if(i<=cur&&i>end)end=i}));if(end<0)end=cur;
-  for(let i=end-N+1;i<=end;i++)ms.push(mK(i));const st=new Set(ms);dl.forEach(d=>R[d]=vals(d).filter(r=>st.has(ymOf(r))))}
- else{const y=per==='all'||S.yr==='all'?'all':S.yr;await ensure(dl,y);dl.forEach(d=>R[d]=vals(d).filter(r=>y==='all'||yrOf(r)===y));
+  let end=-1;dl.forEach(d=>dated(d).forEach(r=>{const t=new Date(r.ts),i=t.getFullYear()*12+t.getMonth();if(i<=cur&&i>end)end=i}));if(end<0)end=cur;
+  for(let i=end-N+1;i<=end;i++)ms.push(mK(i));const st=new Set(ms);dl.forEach(d=>R[d]=dated(d).filter(r=>st.has(ymOf(r))))}
+ else{const y=per==='all'||S.yr==='all'?'all':S.yr;await ensure(dl,y);dl.forEach(d=>R[d]=dated(d).filter(r=>y==='all'||yrOf(r)===y));
   const ks=dl.flatMap(d=>R[d].map(ymOf)).sort();if(ks.length)for(let i=mIx(ks[0]);i<=mIx(ks[ks.length-1]);i++)ms.push(mK(i))}
  return{R,ms,per}}
 const rawFor=(ds,rs)=>[DS[ds].n,[...DS[ds].c.map(c=>c[1]),...(isB(ds)?['TAT (days)']:[])],rs.slice().sort((a,b)=>(a.ts||0)-(b.ts||0)).map(r=>[...DS[ds].c.map(c=>r[c[0]]),...(isB(ds)?[tat(r)]:[])])];
@@ -397,8 +485,8 @@ async function chk(){const dl=DSK();await ensure(dl,'all');const C=S.ck=S.ck||{d
  dl.forEach(d=>{const rs=[...(ROWS[d]||new Map()).values()],dup=dict(),sp=dict();
   if(isB(d)){rs.forEach(r=>{if(r.sn&&r.ts){const k=r.sn+'|'+r.ts;dup[k]=(dup[k]||0)+1}if(r.sh){const k=nm(r.sh),o=sp[k]=sp[k]||{c:dict(),best:''};o.c[r.sh]=(o.c[r.sh]||0)+1}});
    Object.keys(sp).forEach(k=>{const e=Object.entries(sp[k].c);if(e.length<2)delete sp[k];else sp[k].best=e.sort((a,b)=>b[1]-a[1])[0][0]})}
-  rs.forEach(r=>{const p=probs(d,r,dup,sp).filter(k=>C.on[k]);if(p.length)all.push({d,r,p})})});
- DCN=all.length;const cnt={};all.filter(x=>!C.ds||x.d===C.ds).forEach(x=>x.p.forEach(k=>cnt[k]=(cnt[k]||0)+1));
+  rs.forEach(r=>{const p=probs(d,r,dup,sp).filter(k=>C.on[k]);if(p.length&&(!fOn()||fMatch(FL.chk,d,r)))all.push({d,r,p})})});
+ if(!fOn())DCN=all.length;const cnt={};all.filter(x=>!C.ds||x.d===C.ds).forEach(x=>x.p.forEach(k=>cnt[k]=(cnt[k]||0)+1));
  const q=C.q.toLowerCase(),ord=Object.fromEntries(dl.map((d,i)=>[d,i])),
  rs=all.filter(x=>(!C.ds||x.d===C.ds)&&(!C.ty||x.p.includes(C.ty))&&(!q||String(x.r.sn).toLowerCase().includes(q))).sort((a,b)=>ord[a.d]-ord[b.d]||(a.r.ts||0)-(b.r.ts||0)),
  txt=x=>x.p.map(k=>CK[k]).join('; '),cols=x=>{const r=x.r;return[r.dt||'',r.mo||'',r.ri||r.nm||'',r.sh||r.st||'',r.fi||r.rm||'',r.mf||'']},
@@ -453,7 +541,7 @@ window.addEventListener('beforeunload',e=>{if(BD.tm||BD.saving){e.preventDefault
 /* rows are packed into chunk documents (max 500 rows / 600 KB each); only changed chunks are written */
 function chunkRows(rows){const out=[];let cur=[],len=0;rows.forEach(r=>{const s=JSON.stringify(r);if(cur.length&&(cur.length>=500||len+s.length>600000)){out.push(cur);cur=[];len=0}cur.push(r);len+=s.length});if(cur.length||!out.length)out.push(cur);return out.map(a=>({j:JSON.stringify(a),n:a.length}))}
 async function writeChunks(id,rows,saved){const ch=chunkRows(rows),ops=[];ch.forEach((c,i)=>{if(saved[i]!==c.j)ops.push(['s',i,c])});for(let i=ch.length;i<saved.length;i++)ops.push(['d',i]);
- for(let k=0;k<ops.length;k+=100){const w=db.batch();ops.slice(k,k+100).forEach(([t,i,c])=>{const ref=db.collection('bdata').doc(id+'_'+i);t==='s'?w.set(ref,{b:id,i,n:c.n,j:c.j,at:Date.now()}):w.delete(ref)});await w.commit()}return ch.map(c=>c.j)}
+ for(let k=0;k<ops.length;k+=10){const w=db.batch();ops.slice(k,k+10).forEach(([t,i,c])=>{const ref=db.collection('bdata').doc(id+'_'+i);t==='s'?w.set(ref,{b:id,i,n:c.n,j:c.j,at:Date.now()}):w.delete(ref)});await w.commit()}return ch.map(c=>c.j)}
 async function bFlush(){const b=BD.cur;if(!b||!canEd(b))return;if(BD.saving){BD.again=true;return}BD.tm=null;
  if(BD.bad){setBst('Not saved: part of this table could not be read. Reload the page.');return}
  BD.saving=true;setBst('Saving…');const rows=BD.rows,saved=BD.saved,own=b.src==='own'&&BD.loaded;
@@ -465,7 +553,7 @@ function bTouch(noRender){const b=BD.cur;if(!b)return;if(!canEd(b)){setBst('View
  setBst('Unsaved changes…');clearTimeout(BD.tm);BD.tm=setTimeout(bFlush,800);if(!noRender)pvSoft()}
 function pvSoft(){clearTimeout(BD.pt);BD.pt=setTimeout(pvRender,250)}
 /* ---------- list of dashboards ---------- */
-async function boardList(){const s=await db.collection('boards').get();BD.list=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));
+async function boardList(){const s=await db.collection('boards').get();BD.list=s.docs.map(d=>({...d.data(),id:d.id})).filter(b=>okId(b.id)).sort((a,b)=>(b.at||0)-(a.at||0));
  main(`<div class="top"><h2>Custom dashboards <span class="badge">${BD.list.length}</span></h2>${can('boards')?'<button class="p" onclick="bNew()">+ New dashboard</button>':''}</div><p class="mu">Build your own dashboards. Each one has a data source - <b>your own editable table</b> or <b>live CRM data</b> - and below it a fully editable pivot table with a chart that updates automatically.</p>
  <div class="tw"><table><tr><th>Name</th><th>Data source</th><th>Rows</th><th>Owner</th><th>Last change</th><th></th></tr>${BD.list.map(b=>`<tr><td><b>${esc(b.t)}</b></td><td>${b.src==='crm'?'CRM: '+esc(b.ds==='ALL'?'All batteries':(DS[b.ds]||{n:b.ds}).n):'Own table'}</td><td>${b.src==='crm'?'live':(+b.nr||0).toLocaleString()}</td><td>${esc(b.em||'')}</td><td>${b.at?fDT(new Date(b.at)):''}</td><td><button class="p" onclick="bOpen('${esc(b.id)}')">Open</button> <button onclick="bDup('${esc(b.id)}')">Duplicate</button>${canEd(b)?` <button class="d" onclick="bDel('${esc(b.id)}')">Delete</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6">No dashboards yet. Click "+ New dashboard".</td></tr>'}</table></div>`)}
 function bNew(){M(`<h3>New dashboard</h3><div class="fg"><div><label>Name</label><input id="bn_t" maxlength="80"></div><div><label>Data source</label><select id="bn_s"><option value="own">Option 1: My own data (editable table)</option><option value="crm">Option 2: CRM data (live)</option></select></div></div><p><button class="p" onclick="bCreate()">Create</button> <button onclick="closeM()">Cancel</button></p>`)}
@@ -481,7 +569,7 @@ async function bDel(id){const b=BD.list.find(x=>x.id===id)||BD.cur;if(!confirm('
   await db.collection('boards').doc(id).delete();toast('Dashboard deleted');S.bd=null;BD.cur=null;render()}catch(e){alert(e.message)}}
 /* ---------- one dashboard ---------- */
 async function bLoadOwn(){const b=BD.cur,s=await db.collection('bdata').where('b','==',b.id).get(),ch=s.docs.map(x=>x.data()).sort((a,c)=>a.i-c.i);BD.rows=[];BD.saved=[];BD.bad=false;
- ch.forEach(c=>{try{const a=JSON.parse(c.j);if(!Array.isArray(a))throw new Error('not a list');a.forEach(r=>BD.rows.push(r))}catch(e){BD.bad=true;console.error('Unreadable chunk',e)}BD.saved[c.i]=c.j});BD.loaded=true}
+ ch.forEach(c=>{try{const a=JSON.parse(c.j);if(!Array.isArray(a))throw new Error('not a list');a.forEach(r=>{if(r&&typeof r==='object')BD.rows.push(r)})}catch(e){BD.bad=true;console.error('Unreadable chunk',e)}BD.saved[c.i]=c.j});BD.loaded=true}
 async function bLoadCrm(){const b=BD.cur,dl=b.ds==='ALL'?GB:[b.ds],yr=b.fl.yr||'all';await ensure(dl,yr);BD.crm=dl.flatMap(d=>rowsF(d,yr,b.fl.mo||'').map(r=>[d,r]))}
 const bSrcRows=()=>BD.cur.src==='own'?BD.rows:BD.crm;
 function bFields(){const b=BD.cur,o=[['#','Row count']];
@@ -612,7 +700,7 @@ async function mstUpsert(rows,bid){await ensure(['MST'],'all');const R=ROWS.MST|
  R.forEach(r=>{if(r.sn)by.set(nm(r.sn),r)});
  rows.forEach(n=>{if(!n.sn)return;const k=nm(n.sn),o=by.get(k);if(o){let ch=false;keys.forEach(f=>{if(f!=='sn'&&n[f]&&n[f]!==o[f]){o[f]=n[f];ch=true}});if(ch&&o._c)touched.add(o._c)}else{fresh.push(n);by.set(k,n)}});
  const grp=new Map();R.forEach(r=>{if(touched.has(r._c)){(grp.get(r._c)||grp.set(r._c,[]).get(r._c)).push(strip(r))}});const ids=[...grp.keys()];
- for(let i=0;i<ids.length;i+=15){const b=db.batch();ids.slice(i,i+15).forEach(id=>{const a=grp.get(id);b.update(db.collection('chunks').doc(id),{j:JSON.stringify(a),n:a.length,at:Date.now()})});await b.commit()}
+ for(let i=0;i<ids.length;i+=8){const b=db.batch();ids.slice(i,i+8).forEach(id=>{const a=grp.get(id);b.update(db.collection('chunks').doc(id),{j:JSON.stringify(a),n:a.length,at:Date.now()})});await b.commit()}
  if(fresh.length)await saveRows('MST',fresh,bid);reset('MST');MI.n=-1;return{added:fresh.length,updated:grp.size?[...grp.values()].reduce((s,a)=>s+a.length,0):0}}
 /* dropdown suggestions for text fields (existing values) */
 function sugg(ds,k){if(!SUG.includes(k)&&!KEYRE.test(k))return null;const m=dict();(ROWS[ds]?[...ROWS[ds].values()]:[]).forEach(r=>{const v=r[k];if(v)m[v]=(m[v]||0)+1});const a=Object.entries(m).sort((x,y)=>y[1]-x[1]).slice(0,150).map(e=>e[0]);return a.length?a:null}
@@ -628,18 +716,18 @@ async function cset(){if(!isA())return main('Admin only.');await ensure(['MST'],
  <p>${Object.keys(DS).map(d=>`<button onclick="go('${d}')">${esc(DS[d].n)}</button>`).join(' ')}</p></div>
  <div class="panel"><b>3. Battery master (auto-fill)</b><p class="mu"><b>${n.toLocaleString()}</b> batteries in the master. Keep each battery's serial no, mfg date, Fr. ver, SW ver, config ver and IoT ver here. Use <b>Bulk import</b> (with the <b>Template</b>) to add or update batteries - columns missing from your file are skipped and existing batteries are updated, not duplicated. When you add a new entry and type the serial number, the details are filled in automatically. Use <b>Columns</b> to add more master columns.</p><p><button class="p" onclick="go('MST')">Open Battery master</button></p></div>
  <div class="panel"><b>4. Numbers used by the reports</b><p><button onclick="grM()">Grounded batteries</button> <button onclick="go('depl')">Deployment report (monthly deployed batteries)</button></p></div>`)}
-async function savePerm(){const v={write:$('#pm_w').checked,del:$('#pm_d').checked,boards:$('#pm_b').checked};try{await db.collection('config').doc('perms').set({v,at:Date.now(),by:S.user.email});PERM=v;toast('Permissions saved')}catch(e){alert(e.message+'\n\nDeploy the updated firestore.rules first.')}}
+async function savePerm(){const v={...PERM,write:$('#pm_w').checked,del:$('#pm_d').checked,boards:$('#pm_b').checked};try{await db.collection('config').doc('perms').set({v,at:Date.now(),by:S.user.email});PERM=v;toast('Permissions saved')}catch(e){alert(e.message+'\n\nDeploy the updated firestore.rules first.')}}
 /* ---------- Deployment report: issues per month with % of deployed batteries ---------- */
 const DR0=()=>({ds:'LG',end:'',n:3,pb:'dep',tb:'latest',f:'sh',top:0,dec:1,title:'Last 3 month Reported issue with battery deployment',scope:''}),
  heat=(v,max)=>{if(v===null||v===undefined||!max)return'';const t=Math.min(1,v/max);return t<.5?`background:rgba(22,163,74,${(.55*(1-2*t)).toFixed(2)})`:`background:rgba(215,25,32,${(.6*(2*t-1)).toFixed(2)})`},
- mLab=m=>cap(MO[+m.slice(5)-1])+' '+m.slice(2,4);
+ mLab=m=>cap(MO[+m.slice(5)-1])+'/'+m.slice(2,4);
 function drGet(){if(!S.dr){let o=null;try{o=JSON.parse(localStorage.getItem('crm_dr'))}catch(e){}S.dr=Object.assign(DR0(),o&&typeof o==='object'?o:{})}return S.dr}
 function drSet(k,v){const d=drGet();d[k]=['n','top','dec'].includes(k)?+v:String(v).slice(0,150);try{localStorage.setItem('crm_dr',JSON.stringify(d))}catch(e){}render()}
 async function depSet(ds,ym,val){if(!isA()||!GB.includes(ds)||!/^\d{4}-\d{2}$/.test(ym))return;const n=Math.max(0,Math.round(+val||0)),o=DEP[ds]||{},prev=JSON.stringify(DEP);const nd={...DEP,[ds]:{...o}};if(n)nd[ds][ym]=n;else delete nd[ds][ym];
  try{await db.collection('config').doc('deploy').set({v:nd,at:Date.now(),by:S.user.email});DEP=nd;toast('Saved');render()}catch(e){DEP=JSON.parse(prev);alert(e.message+'\n\nDeploy the updated firestore.rules first.');render()}}
 async function depl(){const D=drGet(),dl=D.ds==='ALL'?GB:[GB.includes(D.ds)?D.ds:'LG'],cur=new Date().getFullYear()*12+new Date().getMonth(),endIx=/^\d{4}-\d{2}$/.test(D.end)?mIx(D.end):cur,N=Math.min(12,Math.max(1,+D.n||3)),ms=[];
  for(let i=endIx-N+1;i<=endIx;i++)ms.push(mK(i));for(const y of new Set(ms.map(k=>k.slice(0,4))))await ensure(dl,y);
- const st=new Set(ms),F=TL[D.f]?D.f:'sh',rs=dl.flatMap(d=>[...(ROWS[d]||new Map()).values()].filter(r=>r.ts&&st.has(ymOf(r))).map(r=>[d,r])),cnt=dict(),tot=dict();
+ const st=new Set(ms),F=TL[D.f]?D.f:'sh',rs=dl.flatMap(d=>vals(d).filter(r=>r.ts&&st.has(ymOf(r))).map(r=>[d,r])),cnt=dict(),tot=dict();
  rs.forEach(([d,r])=>{const v=String(r[F]||'').trim()||'(blank)',y=ymOf(r);(cnt[v]=cnt[v]||dict())[y]=(cnt[v][y]||0)+1;tot[y]=(tot[y]||0)+1});
  const dep=m=>dl.reduce((s,d)=>s+((DEP[d]||{})[m]||0),0),base=m=>D.pb==='iss'?(tot[m]||0):dep(m),allIss=sum(tot),dm=ms.filter(m=>dep(m));
  const tb=D.tb==='latest'?dep(ms[N-1]):D.tb==='avg'?(dm.length?dm.reduce((s,m)=>s+dep(m),0)/dm.length:0):D.tb==='sum'?ms.reduce((s,m)=>s+dep(m),0):allIss,
@@ -682,51 +770,57 @@ function impRun(){if(!IMP.grid)return;const ds=IMP.ds,cs=DS[ds].c,g=IMP.grid.map
  body.forEach(({r,n})=>{const o={};r.forEach((v,j)=>{if(map[j]>=0)o[cs[map[j]][0]]=v});const{r:row,w}=norm(ds,o,ord);w.forEach(x=>iss.push([n,row.sn,x]));
   if(cs.some(c=>!row[c[0]]))blanks++;if(dup){const k=row.sn+'|'+(row.ts||'');if(seen.has(k)){iss.push([n,row.sn,'Duplicate – skipped']);return}seen.add(k)}rows.push(row)});
  IMP.rows=rows;IMP.iss=iss;const m={};rows.forEach(r=>{const y=ymOf(r);m[y]=(m[y]||0)+1});
- $('#ps').innerHTML=`<p>File has <b>${body.length.toLocaleString()}</b> data rows (${blankRows} fully blank rows ignored) → <b>${rows.length.toLocaleString()}</b> will be imported. ${IMP.note||''} · header ${hdr?'matched ('+map.filter(i=>i>=0).length+' of '+cs.length+' columns)':'not found, using template order'} · ${blanks} rows have at least one blank cell (kept) · ${iss.length} warnings<br><span class="mu">Months: ${Object.entries(m).sort().map(([k,v])=>k+' = '+v).join(', ')}</span></p>
+ $('#ps').innerHTML=`<p>File has <b>${body.length.toLocaleString()}</b> data rows (${blankRows} fully blank rows ignored) → <b>${rows.length.toLocaleString()}</b> will be imported. ${esc(IMP.note||'')} · header ${hdr?'matched ('+map.filter(i=>i>=0).length+' of '+cs.length+' columns)':'not found, using template order'} · ${blanks} rows have at least one blank cell (kept) · ${iss.length} warnings<br><span class="mu">Months: ${Object.entries(m).sort().map(([k,v])=>k+' = '+v).join(', ')}</span></p>
  ${iss.length?`<div class="tw" style="max-height:200px"><table><tr><th>Row</th><th>Serial</th><th>Warning</th></tr>${iss.slice(0,50).map(a=>`<tr><td>${a[0]}</td><td>${esc(a[1])}</td><td>${esc(a[2])}</td></tr>`).join('')}</table></div><button onclick="impRep()">Download full warning report</button>`:''}`;$('#ib').disabled=!rows.length}
 const impRep=()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Row','Serial','Warning'],...IMP.iss]),'Warnings');XLSX.writeFile(wb,'import_warnings.xlsx')};
 async function impGo(){$('#ib').disabled=true;const bid='b'+rid(),{ds,rows}=IMP;
- try{if(ds==='MST')await mstUpsert(rows,bid);else await saveRows(ds,rows,bid);await db.collection('batches').doc(bid).set({ds,label:IMP.label||'Pasted data',at:Date.now(),n:rows.length,by:S.user.email});reset(ds);await loadST();closeM();toast(rows.length+' entries imported');render()}catch(e){alert(e.message);$('#ib').disabled=false}}
+ try{if(ds==='MST')await mstUpsert(rows,bid);else await saveRows(ds,rows,bid);await db.collection('batches').doc(bid).set({ds,label:String(IMP.label||'Pasted data').slice(0,200),at:Date.now(),n:rows.length,by:S.user.email});reset(ds);await loadST();closeM();toast(rows.length+' entries imported');await render();if(isB(ds))await askDups(ds,rows)}catch(e){alert(e.message);const b=$('#ib');if(b)b.disabled=false}}
+async function askDups(ds,rows){try{await ensure([ds],'all');const ids=new Set(rows.map(r=>r.id)),g=dupGroups(allRows(ds).map(r=>[ds,r]),'date','first').filter(x=>x.rows.some(r=>ids.has(r.id))),n=g.reduce((s,x)=>s+x.rows.length-1,0);
+ if(n&&confirm(n+' duplicate entries (same serial no + reported issue + month) were found around this import.\n\nOpen "Duplicate entries" to review and delete them?')){delete FL.dups;S.dp={...dpNew(),ds};go('dups')}}catch(e){console.warn('Duplicate check failed',e)}}
 /* ---------- Data manager: delete by bulk import or by month ---------- */
-async function mgr(){if(!isA())return main('Admin only.');const ds=S.ds||'INC',s=await db.collection('batches').where('ds','==',ds).get(),b=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at),m=Object.entries(sumMap([ds],'m')).sort().reverse();
+async function mgr(){if(!isA())return main('Admin only.');const ds=S.ds||'INC',s=await db.collection('batches').where('ds','==',ds).get(),b=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>okId(x.id)).sort((a,b)=>b.at-a.at),m=Object.entries(sumMap([ds],'m')).sort().reverse();
  main(`<div class="top"><h2>Data manager</h2>${sel(Object.keys(DS).map(d=>[d,DS[d].n]),ds,"S.ds=this.value;render()")}<button onclick="rebuild('${ds}')">Rebuild totals</button><button onclick="verMonths('${ds}')">Verify months</button></div>
- <div class="sec">Bulk imports</div><div class="tw"><table><tr><th>Imported on</th><th>File / source</th><th>Rows</th><th>By</th><th></th></tr>${b.map(x=>`<tr><td>${fDT(new Date(x.at))}</td><td>${esc(x.label)}</td><td>${x.n}</td><td>${esc(x.by)}</td><td><button class="d" onclick="delBatch('${ds}','${x.id}')">Delete this import</button></td></tr>`).join('')||'<tr><td>No bulk imports</td></tr>'}</table></div>
+ <div class="sec">Bulk imports</div><div class="tw"><table><tr><th>Imported on</th><th>File / source</th><th>Rows</th><th>By</th><th></th></tr>${b.map(x=>`<tr><td>${fDT(new Date(x.at))}</td><td>${esc(x.label)}</td><td>${Number(x.n)||0}</td><td>${esc(x.by)}</td><td><button class="d" onclick="delBatch('${ds}','${x.id}')">Delete this import</button></td></tr>`).join('')||'<tr><td>No bulk imports</td></tr>'}</table></div>
  <div class="sec">Entries by month</div><div class="tw"><table><tr><th>Month</th><th>Entries</th><th></th></tr>${m.map(([k,v])=>`<tr><td>${k}</td><td>${v.toLocaleString()}</td><td><button class="d" onclick="delMonth('${ds}','${k}')">Delete month</button></td></tr>`).join('')||'<tr><td>No data</td></tr>'}</table></div>`)}
 async function delBatch(ds,id){if(!confirm('Delete every row from this bulk import?'))return;const n=await delChunks(ds,await db.collection('chunks').where('bid','==',id).get());await db.collection('batches').doc(id).delete();toast(n+' entries deleted');render()}
 async function delMonth(ds,k){if(!confirm(`Delete all ${DS[ds].n} entries of ${k}?`))return;toast((await delChunks(ds,await db.collection('chunks').where('dm','==',ds+'|'+k).get()))+' entries deleted');render()}
-async function rebuild(ds){if(!confirm('Re-count all entries of '+DS[ds].n+'? This reads every block once.'))return;const s=await db.collection('chunks').where('ds','==',ds).get(),all=[];s.forEach(d=>all.push(...JSON.parse(d.data().j)));await db.collection('stats').doc(ds).delete();await bump(ds,all,1);await loadST();toast('Totals rebuilt');render()}
+async function rebuild(ds){if(!confirm('Re-count all entries of '+DS[ds].n+'? This reads every block once.'))return;const s=await db.collection('chunks').where('ds','==',ds).get(),all=[];s.forEach(d=>all.push(...readRows(d.data().j)));await db.collection('stats').doc(ds).delete();await bump(ds,all,1);await loadST();toast('Totals rebuilt');render()}
 async function verMonths(ds){const mc=DS[ds].c.find(c=>c[2]==='month'),dc=DS[ds].c.find(c=>c[2]==='date');if(!mc)return alert('This dataset has no Months column.');toast('Reading all rows…');
- const s=await db.collection('chunks').where('ds','==',ds).get(),rows=[];s.forEach(d=>rows.push(...JSON.parse(d.data().j)));let ok=0,nom=0,nod=0;const bad=[];
+ const s=await db.collection('chunks').where('ds','==',ds).get(),rows=[];s.forEach(d=>rows.push(...readRows(d.data().j)));let ok=0,nom=0,nod=0;const bad=[];
  rows.forEach(r=>{if(!r.ts){nod++;return}const m=mi(r[mc[0]]);if(!m){nom++;return}m===new Date(r.ts).getMonth()+1?ok++:bad.push([r.sn,r[mc[0]],r[dc[0]]])});
  M(`<h3>Month check – ${DS[ds].n}</h3><p><b>${rows.length.toLocaleString()}</b> rows checked. Months column matches the date: <b>${ok}</b> · does not match: <b>${bad.length}</b> · Months column blank: ${nom} · no readable date: ${nod}</p>${bad.length?`<div class="tw" style="max-height:300px"><table><tr><th>Battery sr. no</th><th>Months column</th><th>Date</th></tr>${bad.slice(0,200).map(a=>`<tr>${a.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></div>`:'<p>Every Months value agrees with its date.</p>'}<p><button onclick="closeM()">Close</button></p>`)}
 /* ---------- Users ---------- */
 let U={};async function users(){const s=await db.collection('users').get();U={};s.forEach(d=>U[d.id]=d.data());
- main(`<div class="top"><h2>Users</h2><button class="p" onclick="userM()">+ New user</button><button onclick="pwM()">Change my password</button></div><div class="tw"><table><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr>${Object.entries(U).map(([id,u])=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${u.role}</td><td>${u.active===false?'Disabled':'Active'}</td><td><button onclick="userM('${id}')">Edit</button> <button onclick="resetPw('${id}')">Send password reset</button> <button class="d" onclick="delUser('${id}')">Delete</button></td></tr>`).join('')}</table></div>`)}
-function userM(id){const u=id?U[id]:{};M(`<h3>${id?'Edit user':'New user'}</h3><div class="fg"><div><label>Name</label><input id="un" value="${esc(u.name||'')}"></div>${id?'':'<div><label>Email</label><input id="ue"></div><div><label>Password (6+ characters)</label><input id="up"></div>'}<div><label>Role</label><select id="ur"><option ${u.role==='user'?'selected':''}>user</option><option ${u.role==='admin'?'selected':''}>admin</option></select></div><div><label>Status</label><select id="ua"><option value="1">Active</option><option value="0" ${u.active===false?'selected':''}>Disabled</option></select></div></div><p><button class="p" onclick="saveU('${id||''}')">Save</button> <button onclick="closeM()">Cancel</button></p>`)}
-async function saveU(id){try{const d={name:$('#un').value,role:$('#ur').value,active:$('#ua').value==='1'};
- if(id)await db.collection('users').doc(id).update(d);else{const sec=firebase.apps.find(a=>a.name==='sec')||firebase.initializeApp(firebaseConfig,'sec'),c=await sec.auth().createUserWithEmailAndPassword($('#ue').value,$('#up').value);await db.collection('users').doc(c.user.uid).set({...d,email:$('#ue').value});await sec.auth().signOut()}closeM();toast('Saved');users()}catch(e){alert(e.message)}}
+ main(`<div class="top"><h2>Users</h2><button class="p" onclick="userM()">+ New user</button><button onclick="pwM()">Change my password</button></div><div class="tw"><table><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr>${Object.entries(U).map(([id,u])=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${u.active===false?'Disabled':'Active'}</td><td><button onclick="userM('${id}')">Edit</button> <button onclick="resetPw('${id}')">Send password reset</button> <button class="d" onclick="delUser('${id}')">Delete</button></td></tr>`).join('')}</table></div>`)}
+function userM(id){const u=id?U[id]:{};M(`<h3>${id?'Edit user':'New user'}</h3><div class="fg"><div><label>Name</label><input id="un" value="${esc(u.name||'')}"></div>${id?'':'<div><label>Email</label><input id="ue"></div><div><label>Password (8+ characters)</label><input id="up"></div>'}<div><label>Role</label><select id="ur"><option ${u.role==='user'?'selected':''}>user</option><option ${u.role==='admin'?'selected':''}>admin</option></select></div><div><label>Status</label><select id="ua"><option value="1">Active</option><option value="0" ${u.active===false?'selected':''}>Disabled</option></select></div></div>${accHtml(u)}<p><button class="p" onclick="saveU('${id||''}')">Save</button> <button onclick="closeM()">Cancel</button></p>`)}
+async function saveU(id){try{const d={name:$('#un').value.trim().slice(0,100),role:$('#ur').value,active:$('#ua').value==='1',acc:accRead()};if(id===S.user.uid&&(d.role!=='admin'||!d.active))throw new Error('You cannot remove your own admin access or disable yourself.');
+ if(id)await db.collection('users').doc(id).update(d);else{const sec=firebase.apps.find(a=>a.name==='sec')||firebase.initializeApp(firebaseConfig,'sec'),em=$('#ue').value.trim(),pw=$('#up').value;if(pw.length<8)throw new Error('Password must be at least 8 characters.');await sec.auth().setPersistence(firebase.auth.Auth.Persistence.NONE);try{const c=await sec.auth().createUserWithEmailAndPassword(em,pw);await db.collection('users').doc(c.user.uid).set({...d,email:em})}finally{await sec.auth().signOut()}}closeM();toast('Saved');users()}catch(e){alert(e.message)}}
 async function resetPw(id){try{await auth.sendPasswordResetEmail(U[id].email);toast('Password reset email sent')}catch(e){alert(e.message)}}
 async function delUser(id){if(id===S.user.uid)return alert('You cannot delete yourself.');if(confirm('Remove this user\'s access?')){await db.collection('users').doc(id).delete();users()}}
-function pwM(){M(`<h3>Change my password</h3><div class="fg"><div><label>Current password</label><input id="p0" type="password"></div><div><label>New password (6+)</label><input id="p1" type="password"></div></div><p><button class="p" onclick="chPw()">Update</button> <button onclick="closeM()">Cancel</button></p>`)}
-async function chPw(){try{await S.user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(S.user.email,$('#p0').value));await S.user.updatePassword($('#p1').value);closeM();toast('Password updated')}catch(e){alert(e.message)}}
+function pwM(){M(`<h3>Change my password</h3><div class="fg"><div><label>Current password</label><input id="p0" type="password"></div><div><label>New password (8+)</label><input id="p1" type="password"></div></div><p><button class="p" onclick="chPw()">Update</button> <button onclick="closeM()">Cancel</button></p>`)}
+async function chPw(){try{if($('#p1').value.length<8)throw new Error('New password must be at least 8 characters.');await S.user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(S.user.email,$('#p0').value));await S.user.updatePassword($('#p1').value);closeM();toast('Password updated')}catch(e){alert(e.message)}}
 
 /* =====================================================================
    v3 additions: drill-down with Edit/Delete, themes + animation, quick jump
    ===================================================================== */
 /* ---------- Drill-down: click any count / bar to see the entries (with Edit + Delete) ---------- */
-function drillOpen(title,fn){DRL={ret:true,title,fn};drillShow()}
+function drillOpen(title,fn){DRL={ret:true,title,fn,pg:0,sel:new Set()};drillShow()}
+function drPg(d){DRL.pg+=d;drillShow()}
+function drTick(k,v){v?DRL.sel.add(k):DRL.sel.delete(k);const e=$('#drn');if(e)e.textContent=DRL.sel.size}
+function drAll(v){(DRL.fn()||[]).forEach(([d,id])=>v?DRL.sel.add(d+'|'+id):DRL.sel.delete(d+'|'+id));drillShow()}
+const drPicked=()=>(DRL.fn()||[]).filter(([d,id])=>DRL.sel.has(d+'|'+id));
 function drillBack(){if(DRL&&DRL.ret)drillShow()}
 function drillClose(){DRL.ret=false;closeM()}
 function cancelEdit(){closeM();drillBack()}
 function drillShow(){
- const items=(DRL.fn()||[]).map(([d,id])=>[d,(ROWS[d]||new Map()).get(id)]).filter(x=>x[1]).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0)),LIM=300,shown=items.slice(0,LIM),
- cols=['#','Dataset','Battery sr. no / ID','Date','Month','Reported issue / name','Shout / status','Finding / remarks','TAT (days)','Photo','Action'];
- M(`<h3>${esc(DRL.title)} <span class="badge">${items.length.toLocaleString()}</span></h3><p class="mu">Click <b>Edit</b> to correct an entry or <b>Delete</b> to remove it. The list refreshes after every change.</p>
- <div class="tw sa" style="max-height:60vh"><table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${shown.map(([d,r],i)=>`<tr><td>${i+1}</td><td>${esc(DS[d].n)}</td><td><b>${esc(r.sn||'(blank)')}</b></td><td>${esc(r.dt||'')}</td><td>${esc(r.mo||'')}</td><td>${esc(r.ri||r.nm||'')}</td><td>${esc(r.sh||r.st||'')}</td><td>${esc(r.fi||r.rm||'')}</td><td>${isB(d)?tat(r):''}</td><td>${r.ph?`<a href="${esc(su(r.ph))}" target="_blank" rel="noopener">View</a>`:''}</td><td>${can('write')?`<button onclick="editM('${d}','${r.id}')">Edit</button>`:''}${can('del')?` <button class="d" onclick="delRow('${d}','${r.id}')">Delete</button>`:''}</td></tr>`).join('')||'<tr><td colspan="11">No entries.</td></tr>'}</table></div>
- ${items.length>LIM?`<p class="mu">Showing the first ${LIM} of ${items.length.toLocaleString()} entries. Use the data table for the rest.</p>`:''}<p><button onclick="drillClose()">Close</button></p>`);
+ const items=(DRL.fn()||[]).map(([d,id])=>[d,(ROWS[d]||new Map()).get(id)]).filter(x=>x[1]).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0)),LIM=100,pages=Math.max(1,Math.ceil(items.length/LIM));DRL.pg=Math.max(0,Math.min(DRL.pg||0,pages-1));const from=DRL.pg*LIM,shown=items.slice(from,from+LIM),
+ cols=[...(can('del')?['✔']:[]),'#','Dataset','Battery sr. no / ID','Date','Month','Reported issue / name','Shout / status','Finding / remarks','TAT (days)','Photo','Action'];
+ M(`<h3>${esc(DRL.title)} <span class="badge">${items.length.toLocaleString()}</span></h3><p class="mu">Click <b>Edit</b> to correct an entry or <b>Delete</b> to remove it. The list refreshes after every change.</p><div class="top"><button onclick="xlsRows(DRL.fn()||[],'Entries')">Download Excel</button>${can('del')?`<button onclick="drAll(true)">Tick all</button><button onclick="drAll(false)">Untick</button><button class="d" onclick="delMany(drPicked())">Delete ticked (<span id="drn">${DRL.sel.size}</span>)</button>`:''}</div>
+ <div class="tw sa" style="max-height:60vh"><table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${shown.map(([d,r],i)=>`<tr>${can('del')?`<td><input type="checkbox" ${DRL.sel.has(d+'|'+r.id)?'checked':''} onchange="drTick('${d}|${r.id}',this.checked)"></td>`:''}<td>${from+i+1}</td><td>${esc(DS[d].n)}</td><td><b>${esc(r.sn||'(blank)')}</b></td><td>${esc(r.dt||'')}</td><td>${esc(r.mo||'')}</td><td>${esc(r.ri||r.nm||'')}</td><td>${esc(r.sh||r.st||'')}</td><td>${esc(r.fi||r.rm||'')}</td><td>${isB(d)?tat(r):''}</td><td>${r.ph?`<a href="${esc(su(r.ph))}" target="_blank" rel="noopener">View</a>`:''}</td><td>${can('write')?`<button onclick="editM('${d}','${r.id}')">Edit</button>`:''}${can('del')?` <button class="d" onclick="delRow('${d}','${r.id}')">Delete</button>`:''}</td></tr>`).join('')||'<tr><td colspan="12">No entries.</td></tr>'}</table></div>
+ <div class="top"><button onclick="drPg(-1)">Prev</button><span>Page ${DRL.pg+1} of ${pages}</span><button onclick="drPg(1)">Next</button></div><p><button onclick="drillClose()">Close</button></p>`);
  $('#mb').style.width='min(1250px,100%)'}
 function drDrill(i,m){const X0=DRX,L=i>=0?X0.lines[i]:null,st=new Set(m?[m]:X0.ms);
- drillOpen((L?L.v:'All issues')+' – '+(m?mLab(m):'last '+X0.ms.length+' month(s)'),()=>X0.dl.flatMap(d=>[...(ROWS[d]||new Map()).values()].filter(r=>r.ts&&st.has(ymOf(r))&&(!L||(String(r[X0.F]||'').trim()||'(blank)')===L.v)).map(r=>[d,r.id])))}
+ drillOpen((L?L.v:'All issues')+' – '+(m?mLab(m):'last '+X0.ms.length+' month(s)'),()=>X0.dl.flatMap(d=>vals(d).filter(r=>r.ts&&st.has(ymOf(r))&&(!L||(String(r[X0.F]||'').trim()||'(blank)')===L.v)).map(r=>[d,r.id])))}
 function trDrill(ds,li,i){const T=TRX[ds];if(!T)return;drillOpen(DS[ds].n+' – '+T.names[li]+' – '+T.ms[i],()=>T.rs.filter(r=>ymOf(r)===T.ms[i]&&(li===0||(String(r[T.f]||'').trim()||'(blank)')===T.names[li])).map(r=>[ds,r.id]))}
 function pvDrill(ri,ci){const b=BD.cur,P=BD.P;if(!b||!P||b.src==='own')return pvDrill0(ri,ci);
  drillOpen('Rows behind this number',()=>{const get=bGet(b),keep=pvFs(b.pv,get),key=pvKey(b.pv,get),rk=ri>=0?P.rk[ri]:null,ck=ci>=0?P.ck[ci]:null;
@@ -751,12 +845,478 @@ function thM(ev){ev&&ev.stopPropagation();$('#thp').classList.toggle('on')}
 document.addEventListener('click',e=>{const p=$('#thp');if(p&&p.classList.contains('on')&&!e.target.closest('#thp,#thf'))p.classList.remove('on')});
 matchMedia('(prefers-color-scheme:dark)').addEventListener&&matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(TH.m==='auto')thApply()});
 
-/* ---------- Quick jump (Ctrl/Cmd + K) ---------- */
-const palItems=q=>{q=(q||'').toLowerCase();return NAV.filter(g=>g[0]!=='Admin'||isA()).flatMap(g=>g[1].map(i=>({k:i[0],n:i[1],g:g[0]}))).filter(i=>!q||(i.n+' '+i.g).toLowerCase().includes(q))};
-function palList(q){$('#pl').innerHTML=palItems(q).map(i=>`<a class="pi" onclick="palGo('${i.k}')"><b>${esc(i.n)}</b> <span class="mu">${esc(i.g)}</span></a>`).join('')||'<p class="mu">No page found.</p>'}
-function palGo(k){k=k||(palItems($('#pq').value)[0]||{}).k;if(!k)return;closeM();go(k)}
-function palOpen(){if(!S.user)return;M(`<h3>Quick jump</h3><input id="pq" placeholder="Type a page name, e.g. deployment…" style="width:100%" oninput="palList(this.value)" onkeydown="if(event.key==='Enter')palGo()"><div id="pl" class="pl"></div>`);palList('');setTimeout(()=>{const e=$('#pq');e&&e.focus()},60)}
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palOpen()}if(e.key==='Escape'){closeM();const p=$('#thp');p&&p.classList.remove('on')}});
-(function(){const f=document.createElement('div');f.id='fab';f.innerHTML='<button id="qkf" onclick="palOpen()" title="Quick jump (Ctrl+K)">🔎</button><button id="thf" onclick="thM(event)" title="Theme and colours">🎨</button>';document.body.appendChild(f);const p=document.createElement('div');p.id='thp';document.body.appendChild(p);thApply()})();
 
+/* ---------- Settings panel (appearance, density, motion) ---------- */
+let UI=(()=>{try{return Object.assign({d:'comfy',r:'md',s:'m',a:'on'},JSON.parse(localStorage.getItem('crm_ui'))||{})}catch(e){return{d:'comfy',r:'md',s:'m',a:'on'}}})();
+function thApply(){const h=document.documentElement;h.dataset.theme=TH.m;h.dataset.accent=TH.a;h.dataset.dens=UI.d;h.dataset.rad=UI.r;h.dataset.fs=UI.s;h.dataset.anim=UI.a;
+ try{Chart.defaults.color=cssv('--mu')||'#8a94a6';Chart.defaults.borderColor=cssv('--bd')||'#e3e7ed'}catch(e){}thPanel()}
+function uiSet(k,v){UI[k]=v;try{localStorage.setItem('crm_ui',JSON.stringify(UI))}catch(e){}thApply();if(k==='a'&&S.user&&Object.keys(CHS).length)render()}
+function uiReset(){UI={d:'comfy',r:'md',s:'m',a:'on'};try{localStorage.removeItem('crm_ui')}catch(e){}thSet('m','auto');thSet('a','red')}
+function thPanel(){const p=$('#thp');if(!p)return;const sg=(k,o)=>`<div class="seg">${o.map(([v,n])=>`<button class="${UI[k]===v?'on':''}" onclick="uiSet('${k}','${v}')">${n}</button>`).join('')}</div>`;
+ p.innerHTML=`<b>Settings</b><span class="mu" style="font-size:12px">Appearance</span><div class="seg">${[['light','☀️ Light'],['dark','🌙 Dark'],['auto','🖥️ Auto']].map(([k,n])=>`<button class="${TH.m===k?'on':''}" onclick="thSet('m','${k}',event)">${n}</button>`).join('')}</div>
+ <span class="mu" style="font-size:12px">Accent colour</span><div class="sw">${Object.entries(ACC).map(([k,c])=>`<button class="${TH.a===k?'on':''}" style="background:${c}" title="${k}" onclick="thSet('a','${k}',event)"></button>`).join('')}</div>
+ <span class="mu" style="font-size:12px">Table density</span>${sg('d',[['compact','Compact'],['comfy','Comfortable'],['roomy','Roomy']])}
+ <span class="mu" style="font-size:12px">Text size</span>${sg('s',[['s','Small'],['m','Medium'],['l','Large']])}
+ <span class="mu" style="font-size:12px">Corners</span>${sg('r',[['sharp','Sharp'],['md','Soft'],['round','Round']])}
+ <span class="mu" style="font-size:12px">Animations</span>${sg('a',[['on','On'],['off','Off']])}
+ <button onclick="uiReset()" style="margin-top:4px">Reset all settings</button>`}
+(function(){const f=document.createElement('div');f.id='fab';f.innerHTML='<button id="thf" onclick="thM(event)" title="Settings: theme, colours, density">⚙️</button>';document.body.appendChild(f);const p=document.createElement('div');p.id='thp';document.body.appendChild(p);thApply()})();
+
+/* ---------- Issue Explorer: first report of every battery, issue types, months, drill-down, downloads ---------- */
+let IXB={},IXH=(()=>{try{return JSON.parse(localStorage.getItem('crm_ixh'))||{}}catch(e){return{}}})();
+const ixK=r=>String(r.sn||'').trim().toLowerCase(),ixV=(r,f)=>String(r[f]||'').trim()||'(blank)',
+ pngOf=cv=>{const t=document.createElement('canvas');t.width=cv.width;t.height=cv.height;const c=t.getContext('2d');c.fillStyle=cssv('--cd')||'#fff';c.fillRect(0,0,t.width,t.height);c.drawImage(cv,0,0);return t.toDataURL('image/png')};
+function ixSet(k,v){S.ix[k]=v;render()}
+function ixHide(id){IXH[id]=!IXH[id];try{localStorage.setItem('crm_ixh',JSON.stringify(IXH))}catch(e){}const e=$('#cw_'+id);if(e)e.style.display=IXH[id]?'none':'';if(!IXH[id]&&CHS[id])CHS[id].resize()}
+function ixAll(h){Object.keys(X).filter(k=>X[k].cv&&k.startsWith('ix')&&$('#cw_'+k)).forEach(k=>{IXH[k]=h;$('#cw_'+k).style.display=h?'none':''});try{localStorage.setItem('crm_ixh',JSON.stringify(IXH))}catch(e){}if(!h)Object.values(CHS).forEach(c=>c.resize())}
+function pngDl(id){const cv=$('#cv_'+id);if(!cv||!cv.offsetParent)return toast('Show the chart first, then download it');const a=document.createElement('a');a.href=pngOf(cv);a.download=String((X[id]||{}).t||id).replace(/[^\w]+/g,'_')+'.png';a.click()}
+function ixXls(){const wb=XLSX.utils.book_new(),u=new Set(),g=v=>typeof v==='string'&&/^[=+\-@]/.test(v)?"'"+v:v;
+ Object.entries(X).filter(([k])=>k.startsWith('ix')).forEach(([k,c])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([[c.t],[c.sub||''],c.h,...c.r].map(a=>a.map(g))),shn(c.t,u)));XLSX.writeFile(wb,'Issue-explorer-'+new Date().toISOString().slice(0,10)+'.xlsx')}
+function ixPdf(){const d=new window.jspdf.jsPDF({orientation:'l',unit:'pt',format:'a4'});let first=true;
+ Object.entries(X).filter(([k])=>k.startsWith('ix')).forEach(([k,c])=>{if(!first)d.addPage();first=false;d.setFontSize(14);d.text(String(c.t),30,32);d.setFontSize(9);d.text(String(c.sub||'').slice(0,160),30,48);let y=58;const cv=c.cv&&document.getElementById(c.cv);
+  if(cv&&cv.offsetParent&&cv.width){const w=480,h=Math.min(250,w*cv.height/cv.width);d.addImage(pngOf(cv),'PNG',30,y,w,h);y+=h+10}d.autoTable({head:[c.h.map(String)],body:c.r.map(a=>a.map(String)),startY:y,styles:{fontSize:7},margin:{left:30,right:30}})});d.save('Issue-explorer-'+new Date().toISOString().slice(0,10)+'.pdf')}
+function ixDr(id,i,j){const B=IXB[id];if(!B)return;drillOpen((i>=0?B.names[i]:'All values')+' – '+(j>=0?ixPL(B.F,B.ps[j]):'all periods'),()=>B.A.filter(x=>(i<0||ixG(x[1],x[0],B.k,B.F)===B.names[i])&&(j<0||B.pf(x)===B.ps[j])).map(x=>[x[0],x[1].id]))}
+const IXSRC={B:['INC','LG','TK'],S:['BSS']},IXPER={month:['#ym','month',36],week:['#wk','week',30],year:['#yr','year',20]};
+const ixG=(r,d,k,F)=>{const b='(blank)';if(k==='#ym')return r.ts?ymOf(r):'No date';if(k==='#wk')return r.ts?wkOf(new Date(r.ts)):'No date';if(k==='#yr')return r.ts?yrOf(r):'No date';
+ if(k==='#mfm'){if(!r.mt)return b;const x=new Date(r.mt);return x.getFullYear()+'-'+p2(x.getMonth()+1)}if(k==='#sg')return String(r.sn||'').trim().toUpperCase().slice(0,F.pl)||b;if(k==='#ds')return DS[d].n;
+ if(k==='#tat'){if(!r.mt||!r.ts)return b;const t=Math.round((r.ts-r.mt)/864e5);return t<=90?TBO[0]:t<=180?TBO[1]:t<=365?TBO[2]:TBO[3]}return String(r[k]??'').trim()||b},
+ ixPL=(F,p)=>p!=='No date'&&F.tv==='month'?mLab(p):p,ixF0=()=>({src:'B',ds:['INC','LG','TK'],pl:3,sg:null,cols:['ri'],ms:'rows',tv:'month',yr:'all',m1:'',m2:'',top:'10',ct:'bar',tt:'area',vw:'both',q:'',allg:[]});
+function ixSrc(v){const F=S.ix;F.src=v;F.ds=IXSRC[v].slice();F.sg=null;F.cols=[v==='S'?'st':'ri'];render()}
+function ixTog(k,v){const F=S.ix,a=F[k].slice(),i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);if(!a.length)return;F[k]=a;if(k==='ds')F.sg=null;render()}
+function ixGt(i){const F=S.ix,g=F.allg[i],a=(F.sg||F.allg).slice(),j=a.indexOf(g);j<0?a.push(g):a.splice(j,1);F.sg=a.length===F.allg.length?null:a;render()}
+function ixGs(m){const F=S.ix;F.sg=m==='all'?null:m==='none'?[]:F.allg.slice(0,10);render()}
+async function ix(){
+ const F=S.ix=S.ix&&S.ix.cols?S.ix:ixF0(),dl=F.ds.filter(d=>DS[d]);await ensure(dl,'all');
+ const all=dl.flatMap(d=>vals(d).map(r=>[d,r])),gm=dict();all.forEach(([d,r])=>{const g=ixG(r,d,'#sg',F);gm[g]=(gm[g]||0)+1});
+ const groups=Object.keys(gm).sort((a,b)=>gm[b]-gm[a]);F.allg=groups;if(F.sg)F.sg=F.sg.filter(g=>gm[g]);
+ const first=new Map();if(F.ms==='first')dl.flatMap(d=>allRows(d).map(r=>[d,r])).forEach(([d,r])=>{const k=ixK(r);if(!k||!r.ts)return;const o=first.get(k);if(!o||r.ts<o.ts)first.set(k,r)});
+ const sgS=F.sg?new Set(F.sg):null,q=F.q.toLowerCase(),m1=+F.m1||1,m2=+F.m2||12,full=F.yr==='all'&&m1===1&&m2===12,uqn=A=>new Set(A.map(x=>ixK(x[1])||x[1].id)).size,
+ s1=all.filter(([d,r])=>!sgS||sgS.has(ixG(r,d,'#sg',F))),s2=s1.filter(([d,r])=>{if(q&&!String(r.sn||'').toLowerCase().includes(q))return false;if(!r.ts)return full;if(F.yr!=='all'&&yrOf(r)!==F.yr)return false;const mm=new Date(r.ts).getMonth()+1;return mm>=m1&&mm<=m2}),
+ R=F.ms==='first'?s2.filter(([d,r])=>{const k=ixK(r);return!k||!r.ts||first.get(k)===r}):s2,
+ cc=[],seen=new Set();dl.forEach(d=>DS[d].c.forEach(([k,n])=>{if(!seen.has(k)&&k!=='sn'){seen.add(k);cc.push([k,n])}}));
+ const COLS=[...cc,['#ds','Battery type'],['#sg','Serial group'],['#ym','Month'],['#wk','Week'],['#yr','Year'],['#mfm','Mfg month'],['#tat','Time to failure']];F.cols=F.cols.filter(k=>COLS.some(c=>c[0]===k));if(!F.cols.length)F.cols=[COLS[0][0]];
+ const pk=IXPER[F.tv],pf=x=>ixG(x[1],x[0],pk[0],F),N=+F.top||10,U=F.ms!=='rows',mdT={rows:'entries',uniq:'unique batteries (serial numbers)',first:'first-time failures (unique batteries)'}[F.ms],draw=[];IXB={};
+ const sub0=`${dl.map(d=>DS[d].n).join(', ')} | Serial groups: ${F.sg?F.sg.length+' selected':'all'} | Year: ${F.yr} | Count: ${mdT} | View: ${pk[1]}ly`;
+ const blk=(id,title,Rs,k,kn)=>{
+  const ps0=[...new Set(Rs.map(pf))].filter(p=>p!=='No date').sort(),ps=[...ps0.slice(-pk[2]),...(Rs.some(x=>pf(x)==='No date')?['No date']:[])],PS=new Set(ps),A=Rs.filter(x=>PS.has(pf(x)));
+  if(!A.length)return`<div class="sec"><span>${esc(title)}</span></div><p class="mu">No entries for these filters.</p>`;
+  const ad=(o,key,x)=>{if(U)(o[key]=o[key]||new Set()).add(ixK(x[1])||x[1].id);else o[key]=(o[key]||0)+1},vl=z=>z?(U?z.size:z):0,cnt=dict(),tot=dict(),vt=dict(),al={};
+  A.forEach(x=>{const v=ixG(x[1],x[0],k,F),p=pf(x);(cnt[v]=cnt[v]||dict());ad(cnt[v],p,x);ad(tot,p,x);ad(vt,v,x);ad(al,'t',x)});
+  const T=vl(al.t),names=Object.keys(vt).sort((a,b)=>vl(vt[b])-vl(vt[a])),top=names.slice(0,N),pn=ps.filter(p=>p!=='No date'),cv=(v,p)=>vl(cnt[v][p]),tp=p=>vl(tot[p]),
+  by=(g,fn)=>pn.reduce((b,p)=>fn(g(p),g(b))?p:b,pn[0]),s3=(g,a,b)=>pn.slice(a,b).reduce((s,p)=>s+g(p),0),pw=pk[1],
+  trd=g=>{if(pn.length<4)return'–';const l=s3(g,-3),p=s3(g,-6,-3);return l>p?'▲ Rising':l<p?'▼ Falling':'● Stable'},uq=uqn(A),
+  vsum=v=>vl(vt[v]),top3=top.slice(0,3).reduce((s,v)=>s+vsum(v),0),pkP=pn.length?by(tp,(a,b)=>a>b):'',loP=pn.length?by(tp,(a,b)=>a<b):'',l3=pn.length?s3(tp,-3):0,p3=pn.length?s3(tp,-6,-3):0,
+  ins=[`${T.toLocaleString()} ${mdT} (${uq.toLocaleString()} unique serial numbers) in ${pn.length} ${pw}(s)${ps0.length>pk[2]?', latest '+pk[2]+' shown':''}${pn.length?'; average '+f1(T/pn.length)+' per '+pw:''}.`,
+   `Most common ${kn.toLowerCase()}: "${names[0]}" - ${vsum(names[0])} (${pc2(vsum(names[0]),T)}%). The top 3 together are ${pc2(top3,T)}% of the total.`,
+   pn.length?`Highest ${pw}: ${ixPL(F,pkP)} (${tp(pkP)}). Lowest ${pw}: ${ixPL(F,loP)} (${tp(loP)}).`:'',pn.length>3&&p3?`Last 3 ${pw}s: ${l3} vs previous 3: ${p3} (${l3>=p3?'+':''}${pc2(l3-p3,p3)}%).`:'',
+   ...(pn.length?top.slice(0,3).map(v=>{const g=p=>cv(v,p),a=by(g,(x,y)=>x>y),b=by(g,(x,y)=>x<y);return`"${v}": highest in ${ixPL(F,a)} (${g(a)}), lowest in ${ixPL(F,b)} (${g(b)}), ${trd(g).slice(2).toLowerCase()||'n/a'} recently.`}):[]),
+   tp('No date')?`${tp('No date')} entries have no date and are shown in the "No date" column.`:''].filter(Boolean),
+  mx=Math.max(1,...top.flatMap(v=>ps.map(p=>cv(v,p)))),cum=(()=>{let s=0;return top.map(v=>pc2(s+=vsum(v),T))})(),
+  rows=[...top.map(v=>[v,...ps.map(p=>cv(v,p)),vsum(v),pc2(vsum(v),T)+'%',pn.length?ixPL(F,by(p=>cv(v,p),(a,b)=>a>b)):'–',pn.length?ixPL(F,by(p=>cv(v,p),(a,b)=>a<b)):'–',trd(p=>cv(v,p))]),['TOTAL',...ps.map(tp),T,'100%',ixPL(F,pkP),ixPL(F,loP),trd(tp)]],
+  raw=[...new Set(A.map(x=>x[0]))].map(d=>rawFor(d,A.filter(x=>x[0]===d).map(x=>x[1]))),sub=sub0+' | '+title+' | By: '+kn;IXB[id]={A,names,ps,k,F,pf};
+  const card=(c0,t,h,r)=>{const c=id+c0;X[c]={t:title+' - '+kn+' - '+t,sub,h,r,cv:'cv_'+c,raw};return`<div class="cv"><h4><span>${t}</span><span>${xb(c)}<span class="xb"><button onclick="pngDl('${c}')" title="Download chart image">PNG</button><button onclick="ixHide('${c}')" title="Hide / show chart">👁</button></span></span></h4><div class="cw" id="cw_${c}"${IXH[c]?' style="display:none"':''}><canvas id="cv_${c}"></canvas></div></div>`},
+  pal=thPal(),mk=(c,cfg)=>draw.push(()=>{const e=$('#cv_'+c);if(e)CHS[c]=new Chart(e,cfg)}),op={maintainAspectRatio:false,animation:{duration:UI.a==='on'?800:0}},
+  dv=lab=>A.filter(x=>ixG(x[1],x[0],k,F)===lab).map(x=>[x[0],x[1].id]),dp=lab=>{const p=ps.find(q=>ixPL(F,q)===lab);return A.filter(x=>pf(x)===p).map(x=>[x[0],x[1].id])};
+  X[id+'m']={t:title+' - '+kn+' by '+pw,sub,h:[kn,...ps.map(p=>ixPL(F,p)),'Total','% share','Highest','Lowest','Trend'],r:rows,raw};
+  draw.push(()=>mkChart(id+'r',F.ct,top.map(v=>[v,vsum(v)]),dv));draw.push(()=>mkChart(id+'t',F.tt,ps.map(p=>[ixPL(F,p),tp(p)]),dp));
+  const oth=T-top.reduce((s,v)=>s+vsum(v),0);draw.push(()=>mkChart(id+'s','doughnut',[...top.map(v=>[v,vsum(v)]),...(oth>0?[['Other',oth]]:[])],dv));
+  mk(id+'k',{type:'bar',data:{labels:ps.map(p=>ixPL(F,p)),datasets:[...top.slice(0,5).map((v,i)=>({label:v,data:ps.map(p=>cv(v,p)),backgroundColor:pal[i%8],stack:'s'})),{label:'Other',data:ps.map(p=>tp(p)-top.slice(0,5).reduce((s,v)=>s+cv(v,p),0)),backgroundColor:'#94a3b8',stack:'s'}]},options:{...op,scales:{x:{stacked:true},y:{stacked:true}}}});
+  mk(id+'p',{type:'bar',data:{labels:top,datasets:[{label:'Count',data:top.map(vsum),backgroundColor:pal[0],borderRadius:6,order:2},{type:'line',label:'Cumulative %',data:cum,yAxisID:'y1',borderColor:pal[1],backgroundColor:pal[1],tension:.3,order:1}]},options:{...op,scales:{y1:{position:'right',min:0,max:100,grid:{display:false}}}}});
+  return`<div class="sec"><span>${esc(title)}</span></div><div class="panel"><b>What the data says</b><ul>${ins.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+   <div class="cards sm"><div class="card"><b>${T.toLocaleString()}</b><span>${mdT}</span></div><div class="card"><b>${uq.toLocaleString()}</b><span>unique serial numbers</span></div><div class="card"><b>${names.length}</b><span>different values</span></div><div class="card"><b>${pn.length?esc(ixPL(F,pkP)):'–'}</b><span>highest ${pw}</span></div><div class="card"><b>${pn.length?esc(ixPL(F,loP)):'–'}</b><span>lowest ${pw}</span></div></div>
+   <div class="grid">${card('r','Ranking',[kn,'Count','% share'],top.map(v=>[v,vsum(v),pc2(vsum(v),T)+'%']))}${card('t','Total per '+pw,[pw,'Count'],ps.map(p=>[ixPL(F,p),tp(p)]))}${card('k','Top 5 per '+pw+' (stacked)',[pw,'Total'],ps.map(p=>[ixPL(F,p),tp(p)]))}${card('s','Share',[kn,'Count'],top.map(v=>[v,vsum(v)]))}${card('p','Pareto (ranking + cumulative %)',[kn,'Count','Cumulative %'],top.map((v,i)=>[v,vsum(v),cum[i]+'%']))}</div>
+   <div class="sec"><span>${esc(kn)} by ${pw} - click any number to open the entries (Edit / Delete)</span><span class="xb"><button onclick="exp('${id}m','x')">Excel</button><button onclick="exp('${id}m','d')">Data</button></span></div>
+   <div class="tw stk" style="max-height:70vh"><table><tr><th>${esc(kn)}</th>${ps.map(p=>`<th>${esc(ixPL(F,p))}</th>`).join('')}<th>Total</th><th>% share</th><th>Highest</th><th>Lowest</th><th>Trend</th></tr>${rows.map((r,i)=>{const L=i===rows.length-1,i0=L?-1:i;return`<tr${L?' class="tot"':''}><td><b>${esc(r[0])}</b></td>${ps.map((p,j)=>`<td class="pcl" style="${L?'':heat(r[j+1],mx)}" onclick="ixDr('${id}',${i0},${j})">${r[j+1]||''}</td>`).join('')}<td class="pcl b" onclick="ixDr('${id}',${i0},-1)">${r[ps.length+1]}</td>${r.slice(ps.length+2).map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`}).join('')}</table></div>`};
+ const out=F.cols.map((k,ci)=>{const kn=(COLS.find(c=>c[0]===k)||[,k])[1],h=[];if(F.vw!=='sep'||dl.length<2)h.push(blk('ixc'+ci+'a','All selected combined',R,k,kn));if(dl.length>1&&F.vw!=='comb')dl.forEach(d=>h.push(blk('ixc'+ci+d,DS[d].n+' only',R.filter(x=>x[0]===d),k,kn)));return`<h3 style="margin:26px 0 0">Column: ${esc(kn)}</h3>${h.join('')}`}),
+ ck=(on,fn,t,n)=>`<label class="ck"><input type="checkbox" ${on?'checked':''} onchange="${fn}"> ${esc(t)}${n!=null?` <span class="mu">${n}</span>`:''}</label>`,o2=(o,v,on,all)=>sel(o,v,on,all),shown=groups.slice(0,120);
+ main(`<div class="top"><h2>Issue explorer</h2><button onclick="ixXls()">Download all (Excel)</button><button onclick="ixPdf()">Download all (PDF)</button><button onclick="ixAll(true)">Hide charts</button><button onclick="ixAll(false)">Show charts</button><button onclick="S.ix=null;render()">Reset</button></div>
+ <div class="panel"><b>1. Data</b> ${o2([['B','Battery (INC / LG / TK)'],['S','BSS']],F.src,"ixSrc(this.value)")} <b style="margin-left:10px">2. Battery type</b> ${IXSRC[F.src].map(d=>ck(F.ds.includes(d),`ixTog('ds','${d}')`,DS[d].n)).join('')} ${dl.length>1?o2([['both','Combined + each type'],['comb','Combined only'],['sep','Each type only']],F.vw,"ixSet('vw',this.value)"):''}</div>
+ <div class="panel"><b>3. Serial number groups</b> <span class="mu">(first letters of the serial no, e.g. ML2, ML3, MB2, INC)</span> ${o2([2,3,4,5,6].map(n=>[n,n+' characters']),F.pl,"S.ix.sg=null;ixSet('pl',+this.value)")} <input placeholder="Search serial no…" value="${esc(F.q)}" onchange="ixSet('q',this.value)"> <button onclick="ixGs('all')">All</button><button onclick="ixGs('none')">None</button><button onclick="ixGs('top')">Top 10</button> <span class="mu">${F.sg?F.sg.length:groups.length} of ${groups.length} groups ticked</span><div style="margin-top:6px;max-height:130px;overflow:auto">${shown.map((g,i)=>ck(!F.sg||F.sg.includes(g),`ixGt(${i})`,g,gm[g])).join('')}${groups.length>120?'<p class="mu">Showing the 120 largest groups.</p>':''}</div></div>
+ <div class="panel"><b>4. Columns to analyse</b> <span class="mu">(tick one or more - each gets its own report)</span><div>${COLS.map(c=>ck(F.cols.includes(c[0]),`ixTog('cols','${c[0]}')`,c[1])).join('')}</div></div>
+ <div class="panel"><b>5. How to count and view</b><div class="fb">${o2([['rows','Count entries (rows)'],['uniq','Count unique serial numbers (battery qty)'],['first','First report of each battery']],F.ms,"ixSet('ms',this.value)")}${o2([['month','Monthly'],['week','Weekly'],['year','Yearly']],F.tv,"ixSet('tv',this.value)")}${o2([['all','All years'],...years()],F.yr,"ixSet('yr',this.value)")}${o2(MO.map((m,i)=>[String(i+1),cap(m)]),F.m1,"ixSet('m1',this.value)",'From month')}${o2(MO.map((m,i)=>[String(i+1),cap(m)]),F.m2,"ixSet('m2',this.value)",'To month')}${o2([['5','Top 5'],['10','Top 10'],['15','Top 15'],['25','Top 25'],['50','Top 50']],F.top,"ixSet('top',this.value)")} Ranking chart ${o2(CT,F.ct,"ixSet('ct',this.value)")} Time chart ${o2(CT,F.tt,"ixSet('tt',this.value)")}</div></div>
+ <div class="panel"><b>Count check</b><ul><li>Selected data: <b>${all.length.toLocaleString()}</b> rows (${all.filter(x=>!x[1].ts).length.toLocaleString()} without a date), <b>${uqn(all).toLocaleString()}</b> unique serial numbers.</li><li>After serial group: <b>${s1.length.toLocaleString()}</b> rows; after year / month / search: <b>${s2.length.toLocaleString()}</b> rows.</li><li>Counted below: <b>${R.length.toLocaleString()}</b> rows, <b>${uqn(R).toLocaleString()}</b> unique serial numbers. Rows without a date appear as "No date" only when Year = All years and the full month range is selected.</li></ul></div>${out.join('')}`);
+ draw.forEach(f=>f())}
+
+
+/* ---------- Motion helpers (all respect "Animations: Off" and reduced motion) ---------- */
+const noMotion=()=>UI.a!=='on'||matchMedia('(prefers-reduced-motion:reduce)').matches;
+let busyN=0;function busy(d){busyN=Math.max(0,busyN+d);$('#prog').classList.toggle('on',busyN>0)}
+function countUp(el){const txt=el.textContent.trim();if(el.dataset.cu||el.children.length||!/^\d[\d,]*$/.test(txt))return;el.dataset.cu=1;const end=+txt.replace(/,/g,'');if(noMotion()||end<2)return;let t0=null;
+ const step=t=>{if(!el.isConnected)return;t0=t0??t;const k=Math.min(1,(t-t0)/800);el.textContent=k<1?Math.round(end*(1-Math.pow(1-k,3))).toLocaleString():txt;if(k<1)requestAnimationFrame(step)};el.textContent='0';requestAnimationFrame(step)}
+new MutationObserver(()=>document.querySelectorAll('#main .card b').forEach(countUp)).observe($('#main'),{childList:true,subtree:true});
+document.addEventListener('pointerdown',e=>{if(noMotion()||!e.target.closest('button,#side a'))return;const r=document.createElement('span');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),600)});
+matchMedia('(max-width:760px)').addEventListener('change',sbApply);
+
+/* =====================================================================
+   v6: Filter & manage bar on every dashboard / data page, bulk delete,
+   month-wise duplicate finder (serial no + reported issue + month)
+   ===================================================================== */
+const FL={},FVIEWS=['dashB','dashS','ix','trend','fail','cmp','rep','bat','depl','chk','photos','dups','boards','INC','LG','TK','BSS','MST'];
+const fNew=()=>({ds:null,from:'',to:'',mon:'',sn:'',ri:'',sh:'',fi:'',open:false}),FS=v=>FL[v]||(FL[v]=fNew());
+const fOn=(v=S.v)=>{const f=FL[v];return!!f&&!!(f.ds||f.from||f.to||f.mon||f.sn||f.ri||f.sh||f.fi)},fDated=()=>fOn()&&!!(FL[S.v].from||FL[S.v].to||FL[S.v].mon);
+function fMatch(f,d,r){if(f.ds&&!f.ds.includes(d))return false;
+ if(f.from||f.to||f.mon){if(!r.ts)return false;if(f.from&&r.ts<new Date(f.from+'T00:00:00').getTime())return false;if(f.to&&r.ts>new Date(f.to+'T23:59:59.999').getTime())return false;if(f.mon&&ymOf(r)!==f.mon)return false}
+ const has=(q,v)=>!q||String(v||'').toLowerCase().includes(q.toLowerCase());
+ return has(f.sn,r.sn)&&has(f.ri,r.ri||r.nm)&&has(f.sh,r.sh||r.st)&&has(f.fi,r.fi||r.rm)}
+const allRows=d=>{const a=[...((ROWS[d]||new Map()).values())],L=S.acc&&+S.acc.lim;if(isA()||!L||d==='MST')return a;const c=Date.now()-L*864e5;return a.filter(r=>!r.ts||r.ts>=c)},vals=d=>fOn()?allRows(d).filter(r=>fMatch(FL[S.v],d,r)):allRows(d);
+function viewDs(v){if(!FVIEWS.includes(v))return null;if(DS[v])return[v];if(v==='dashS')return['BSS'];if(v==='fail')return[...GB,'BSS'];if(v==='ix')return IXSRC[(S.ix&&S.ix.src)||'B'];
+ if(v==='chk')return DSK();if(v==='photos')return Object.keys(DS);if(v==='boards'){const b=S.bd&&BD.cur;return b&&b.src==='crm'?(b.ds==='ALL'?GB:[b.ds]):null}return GB}
+const fList=()=>{const dl=viewDs(S.v)||[],f=FS(S.v);return dl.flatMap(d=>allRows(d).filter(r=>fMatch(f,d,r)&&(S.v!=='photos'||r.ph)).map(r=>[d,r.id]))};
+async function fBar(){const v=S.v,dl=viewDs(v);if(!dl)return;const f=FS(v),on=fOn();if(f.open||on)await ensure(dl,'all');if(S.v!==v||$('#fbar'))return;
+ const n=f.open||on?fList().length:null,uniq=k=>{const s=new Set();dl.forEach(d=>allRows(d).forEach(r=>{const x=k==='ri'?r.ri||r.nm:k==='sh'?r.sh||r.st:r.fi||r.rm;if(x&&s.size<300)s.add(x)}));return[...s].sort()},
+ inp=(k,l,t,list)=>`<div><label>${l}</label><input id="fx_${k}" type="${t||'text'}" value="${esc(f[k])}"${list?` list="fxl_${k}"`:''} onkeydown="if(event.key==='Enter')fApply()">${list?`<datalist id="fxl_${k}">${uniq(k).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:''}</div>`;
+ const h=`<div class="panel" id="fbar"><div class="top" style="margin:0"><button class="${on?'p':''}" onclick="fToggle()">🔎 Filter &amp; manage data ${f.open?'▲':'▼'}</button>${on?`<span class="badge">${n.toLocaleString()} entries match</span><button onclick="fClear()">Clear filter</button>`:''}<span style="flex:1"></span>
+ ${n!=null?`<button onclick="fView()">View / Edit / Delete</button><button onclick="fDownload()">Download Excel</button>${can('del')&&on?`<button class="d" onclick="fDelete()">Delete these ${n.toLocaleString()}</button>`:''}`:''}${can('write')?`<button onclick="fImport()">Excel import</button>`:''}</div>
+ ${f.open?`<div style="margin-top:10px">${dl.length>1?`<div style="margin-bottom:8px"><b>Battery type:</b> ${dl.map(d=>`<label class="ck"><input type="checkbox" class="fx_ds" value="${d}" ${!f.ds||f.ds.includes(d)?'checked':''}> ${esc(DS[d].n)}</label>`).join('')}</div>`:''}
+ <div class="fg">${inp('mon','Month','month')}${inp('from','From date','date')}${inp('to','To date','date')}${inp('sn','Serial / ID contains')}${inp('ri','Reported issue / name','text',1)}${inp('sh','Shout / status','text',1)}${inp('fi','Finding / remarks','text',1)}</div>
+ <p style="margin:10px 0 0"><button class="p" onclick="fApply()">Apply filter</button> <span class="mu">The filter changes the charts and tables of this page, and View / Download / Delete act on exactly the matching entries. A date or month here replaces the page's Year / Month boxes.</span></p></div>`:''}</div>`;
+ const t=$('#main .top');t?t.insertAdjacentHTML('afterend',h):$('#main').insertAdjacentHTML('afterbegin',h)}
+function fToggle(){const f=FS(S.v);f.open=!f.open;render()}
+function fApply(){const f=FS(S.v),dl=viewDs(S.v)||[];['mon','from','to','sn','ri','sh','fi'].forEach(k=>{const e=$('#fx_'+k);if(e)f[k]=e.value.trim()});
+ if(f.mon&&!/^\d{4}-\d{2}$/.test(f.mon))return alert('Enter the month as YYYY-MM, for example 2026-04.');if(f.from&&f.to&&f.from>f.to)return alert('"From date" is after "To date".');
+ const ch=[...document.querySelectorAll('.fx_ds')];if(ch.length){const a=ch.filter(c=>c.checked).map(c=>c.value);if(!a.length)return alert('Tick at least one battery type.');f.ds=a.length===dl.length?null:a}S.pg=0;render()}
+function fClear(){FL[S.v]={...fNew(),open:FS(S.v).open};S.pg=0;render()}
+function fView(){const v=S.v;drillOpen('Filtered entries',()=>S.v===v?fList():[])}
+function xlsRows(list,name){if(!list.length)return toast('No entries to download');const wb=XLSX.utils.book_new(),u=new Set();Object.keys(DS).forEach(d=>{const rs=list.filter(x=>x[0]===d).map(x=>(ROWS[d]||new Map()).get(x[1])).filter(Boolean);if(!rs.length)return;const[n,h,r]=rawFor(d,rs);XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([h.map(sc),...sa(r)]),shn(n,u))});XLSX.writeFile(wb,name+' '+new Date().toISOString().slice(0,10)+'.xlsx')}
+const fDownload=()=>xlsRows(fList(),'Filtered data');
+async function fDelete(){if(!fOn())return;await delMany(fList())}
+function fImport(){const dl=viewDs(S.v)||GB;if(dl.length===1)return impM(dl[0]);M(`<h3>Excel import</h3><p class="mu">Which table should the file be imported into?</p><p>${dl.map(d=>`<button class="p" onclick="impM('${d}')">${esc(DS[d].n)}</button>`).join(' ')}</p><p><button onclick="closeM()">Cancel</button></p>`)}
+/* ---------- bulk delete: each block and its totals change in one transaction ---------- */
+let deleting=false;
+async function delMany(list){if(!can('del'))return alert('You do not have permission to delete.');if(deleting)return;
+ const items=list.map(([d,id])=>[d,(ROWS[d]||new Map()).get(id)]).filter(x=>x[1]);if(!items.length)return toast('Nothing to delete');
+ const n=items.length,a=prompt(`${n.toLocaleString()} entries will be permanently deleted.\nTip: use Download Excel first to keep a backup.\n\nType ${n} to confirm:`);if(a===null)return;if(a.trim()!==String(n))return alert('The number did not match. Nothing was deleted.');
+ deleting=true;busy(1);let done=0,err='';const g=new Map();items.forEach(([d,r])=>{const k=d+'|'+r._c;(g.get(k)||g.set(k,{d,c:r._c,ids:new Set()}).get(k)).ids.add(r.id)});
+ try{for(const{d,c,ids}of g.values()){const ref=db.collection('chunks').doc(c);
+   const gone=await db.runTransaction(async t=>{const s=await t.get(ref);if(!s.exists)return[];const all=JSON.parse(s.data().j),out=cleanRows(all.filter(x=>x&&ids.has(x.id)));if(!out.length)return[];const left=all.filter(x=>!(x&&ids.has(x.id)));
+    left.length?t.update(ref,{j:JSON.stringify(left),n:left.length}):t.delete(ref);t.set(db.collection('stats').doc(d),statData(out,-1),{merge:true});return out});
+   for(const r of gone){await rmPhoto(r);ROWS[d].delete(r.id)}done+=gone.length;toast(`Deleting… ${done}/${n}`)}}
+ catch(e){console.error(e);err=e.message}
+ deleting=false;busy(-1);MI.n=-1;await loadST();await render();drillBack();
+ if(err)alert(`Stopped after ${done} of ${n} entries: ${err}\nReload the page and try again.`);else toast(done.toLocaleString()+' entries deleted'+(done<n?` (${n-done} were already gone)`:''))}
+/* ---------- duplicates: same battery type + serial no + reported issue + month ---------- */
+const dTxt=v=>String(v||'').trim().toLowerCase().replace(/\s+/g,' ');
+function dupMonth(r,mode){const m=mi(r.mo);if(mode==='col')return m?(r.ts?yrOf(r):'nodate')+'-'+p2(m):'';return r.ts?ymOf(r):m?'nodate-'+p2(m):''}
+function dupKey(d,r,mode){const s=nm(r.sn||''),i=dTxt(r.ri),m=dupMonth(r,mode);return s&&i&&m?[d,s,i,m].join('\t'):''}
+function dupGroups(list,mode,keep){const g=new Map();list.forEach(([d,r])=>{const k=dupKey(d,r,mode);if(k)(g.get(k)||g.set(k,[]).get(k)).push(r)});
+ return[...g].filter(x=>x[1].length>1).map(([k,a])=>{a.sort((x,y)=>(x.ts||0)-(y.ts||0)||(x.id<y.id?-1:1));const kp=keep==='last'?a[a.length-1]:a[0],[d,,,m]=k.split('\t');
+  return{d,m,kp,rows:[kp,...a.filter(r=>r!==kp)],diff:r=>dTxt(r.sh)!==dTxt(kp.sh)||dTxt(r.fi)!==dTxt(kp.fi)}}).sort((a,b)=>b.m.localeCompare(a.m)||a.d.localeCompare(b.d)||String(a.kp.sn).localeCompare(String(b.kp.sn)))}
+const mName=m=>m.startsWith('nodate')?cap(MO[+m.slice(-2)-1])+' (no date)':mLab(m);
+const dpNew=()=>({ds:'',m:'',keep:'first',mode:'date',pg:0,sel:{}});let DUP={G:[]};
+function dpS(k,v){const P=S.dp;P[k]=v;if(k!=='pg'){P.pg=0;if(k==='keep'||k==='mode')P.sel={}}render()}
+const dpOn=(g,r)=>r!==g.kp&&(S.dp.sel[g.d+'|'+r.id]??!g.diff(r));
+const dpPicked=()=>DUP.G.flatMap(g=>g.rows.filter(r=>dpOn(g,r)).map(r=>[g.d,r.id]));
+function dpTick(i,j,v){const g=DUP.G[i];S.dp.sel[g.d+'|'+g.rows[j].id]=v;const e=$('#dpn');if(e)e.textContent=dpPicked().length.toLocaleString()}
+function dpAll(v){DUP.G.forEach(g=>g.rows.slice(1).forEach(r=>S.dp.sel[g.d+'|'+r.id]=v));render()}
+async function dups(){const P=S.dp||(S.dp=dpNew());await ensure(GB,'all');
+ const all=dupGroups(GB.flatMap(d=>vals(d).map(r=>[d,r])),P.mode,P.keep),months=[...new Set(all.map(g=>g.m))];if(P.m&&!months.includes(P.m))P.m='';
+ const G=all.filter(g=>(!P.ds||g.d===P.ds)&&(!P.m||g.m===P.m));DUP={G};
+ const ext=a=>a.reduce((s,g)=>s+g.rows.length-1,0),PS=40,pages=Math.max(1,Math.ceil(G.length/PS));if(P.pg>=pages)P.pg=pages-1;
+ const head=['Mark','Month','Battery type','Battery sr. no','Reported issue','Date','Months column','Shout','Finding'],line=(g,r)=>[r===g.kp?'KEEP':g.diff(r)?'DUPLICATE (shout / finding differs)':'DUPLICATE',mName(g.m),DS[g.d].n,r.sn,r.ri,r.dt||'',r.mo||'',r.sh||'',r.fi||''];
+ X.dup={t:'Duplicate entries - month wise',sub:`Same serial no + reported issue + month | ${G.length} groups, ${ext(G)} extra entries`,h:head,r:G.flatMap(g=>g.rows.map(r=>line(g,r)))};
+ main(`<div class="top"><h2>Duplicate entries <span class="badge">${ext(G).toLocaleString()}</span></h2>${sel(GB.map(d=>[d,DS[d].n]),P.ds,"dpS('ds',this.value)",'INC + LG + TK')}${sel(months.map(m=>[m,mName(m)]),P.m,"dpS('m',this.value)",'All months')}${xb('dup')}</div>
+ <p class="mu">An entry is a duplicate when the <b>same battery serial no</b> has the <b>same reported issue</b> in the <b>same month</b> (capital letters and extra spaces are ignored). One entry of each group is kept. Nothing is deleted until you tick it and confirm. Entries whose shout or finding differs are <b>not ticked</b> automatically - check them first.</p>
+ <div class="panel"><div class="fb">Keep ${sel([['first','the first (oldest) entry'],['last','the latest entry']],P.keep,"dpS('keep',this.value)")} Month taken from ${sel([['date','the Date column'],['col','the Months column']],P.mode,"dpS('mode',this.value)")}</div></div>
+ <div class="cards sm">${GB.map(d=>{const a=all.filter(g=>g.d===d&&(!P.m||g.m===P.m));return`<div class="card ${P.ds===d?'sel':''}" style="cursor:pointer" onclick="dpS('ds','${P.ds===d?'':d}')"><b>${ext(a).toLocaleString()}</b><span>${DS[d].n}: extra entries in ${a.length.toLocaleString()} groups</span></div>`}).join('')}</div>
+ ${months.length?`<div class="sec"><span>Month-wise extra entries</span></div><div class="tw" style="max-height:240px"><table><tr><th>Month</th>${GB.map(d=>`<th>${DS[d].n}</th>`).join('')}<th>Total</th></tr>${months.map(m=>{const a=all.filter(g=>g.m===m);return`<tr style="cursor:pointer" onclick="dpS('m','${m}')"><td><b>${mName(m)}</b></td>${GB.map(d=>`<td>${ext(a.filter(g=>g.d===d))||''}</td>`).join('')}<td><b>${ext(a)}</b></td></tr>`}).join('')}</table></div>`:''}
+ <div class="top">${can('del')?`<button class="p" onclick="delMany(dpPicked())">Delete ticked duplicates (<span id="dpn">${dpPicked().length.toLocaleString()}</span>)</button><button onclick="dpAll(true)">Tick all duplicates</button><button onclick="dpAll(false)">Untick all</button>`:'<span class="mu">You can view duplicates. Deleting needs the delete permission (ask an admin).</span>'}</div>
+ <div class="tw sa"><table><tr><th>Delete?</th>${head.map(x=>`<th>${x}</th>`).join('')}<th>Action</th></tr>${G.slice(P.pg*PS,P.pg*PS+PS).map((g,k)=>{const i=P.pg*PS+k;return g.rows.map((r,j)=>`<tr${j?'':' style="border-top:3px solid var(--r)"'}><td>${j&&can('del')?`<input type="checkbox" ${dpOn(g,r)?'checked':''} onchange="dpTick(${i},${j},this.checked)">`:''}</td>${line(g,r).map((x,c)=>`<td>${c===0?`<span class="chip${j?' w':''}">${esc(x)}</span>`:esc(x)}</td>`).join('')}<td>${can('write')?`<button onclick="editM('${g.d}','${r.id}')">Edit</button>`:''}${can('del')?` <button class="d" onclick="delRow('${g.d}','${r.id}')">Delete</button>`:''}</td></tr>`).join('')}).join('')||'<tr><td colspan="11">No duplicate entries found 🎉</td></tr>'}</table></div>
+ <div class="top"><button onclick="dpS('pg',Math.max(0,S.dp.pg-1))">Prev</button><span>Page ${P.pg+1} of ${pages} · ${G.length.toLocaleString()} groups</span><button onclick="dpS('pg',Math.min(${pages-1},S.dp.pg+1))">Next</button></div>`)}
+function dupShow(d,id){drillOpen('Same serial + reported issue in this month',()=>{const r=(ROWS[d]||new Map()).get(id);if(!r)return[];const k=dupKey(d,r,'date');return allRows(d).filter(x=>dupKey(d,x,'date')===k).map(x=>[d,x.id])})}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){mobClose();closeM();const p=$('#thp');p&&p.classList.remove('on')}});
+
+
+/* ================= AI insights (runs fully in the browser, read-only, no data leaves the page) ================= */
+const AIK='crm_ai',AI0={ds:['INC','LG','TK'],sens:2,fc:3,minN:5,early:90,cap:300000,pl:3,auto:0};
+let AIO=(()=>{try{return Object.assign({},AI0,JSON.parse(localStorage.getItem(AIK)))}catch(e){return{...AI0}}})(),AIR=null;
+const aiSave=()=>{try{localStorage.setItem(AIK,JSON.stringify(AIO))}catch(e){}},aiTick=()=>new Promise(r=>setTimeout(r,0)),
+aiSet=(k,v)=>{AIO[k]=+v;aiSave();render()},aiTog=d=>{const a=AIO.ds.slice(),i=a.indexOf(d);i<0?a.push(d):a.splice(i,1);if(!a.length)return;AIO.ds=a;aiSave();render()},aiReset=()=>{AIO={...AI0};aiSave();render()};
+function aiSeries(dl){const m=sumStats(dl,'m'),ks=Object.keys(m).filter(k=>/^\d{4}-\d{2}$/.test(k)).sort();if(!ks.length)return[];const a=mIx(ks[0]),b=mIx(ks[ks.length-1]),o=[];for(let i=a;i<=b;i++)o.push([mK(i),m[mK(i)]||0]);return o}
+function aiTrend(ser,o){const n0=new Date(),cur=n0.getFullYear()+'-'+p2(n0.getMonth()+1),done=ser.filter(x=>x[0]!==cur),v=done.map(x=>x[1]),n=v.length,R={ser,done,an:[],fc:[],slope:0,band:0};if(n<3)return R;
+ for(let i=3;i<n;i++){const w=v.slice(Math.max(0,i-6),i),mu=w.reduce((s,x)=>s+x,0)/w.length,sd=Math.sqrt(w.reduce((s,x)=>s+(x-mu)**2,0)/w.length),z=(v[i]-mu)/Math.max(sd,1);if(Math.abs(z)>=o.sens&&Math.abs(v[i]-mu)>=.25*Math.max(mu,1)&&Math.max(v[i],mu)>=o.minN)R.an.push({m:done[i][0],v:v[i],mu:Math.round(mu),z:f1(z)})}
+ const L=v.slice(-12),k=L.length,xm=(k-1)/2,ym=L.reduce((s,x)=>s+x,0)/k;let sxy=0,sxx=0;L.forEach((y,i)=>{sxy+=(i-xm)*(y-ym);sxx+=(i-xm)**2});const sl=sxx?sxy/sxx:0,ic=ym-sl*xm;R.slope=sl;R.band=Math.sqrt(L.reduce((s,y,i)=>s+(y-(ic+sl*i))**2,0)/k);
+ const last=mIx(done[n-1][0]);for(let j=1;j<=o.fc;j++)R.fc.push([mK(last+j),Math.max(0,Math.round(ic+sl*(k-1+j)))]);return R}
+async function aiRows(dl,o){const g=dict(),sn=new Map(),iss=dict(),fw=dict(),E=o.early*864e5;let n=0,early=0,tatN=0,nod=0,bl=0;const wd=[0,0,0,0,0,0,0],ag=[0,0,0,0,0];
+ for(const d of dl){const rs=allRows(d);for(let i=0;i<rs.length;i++){const r=rs[i];n++;const k=String(r.sn||'').trim().toUpperCase(),gk=k.slice(0,o.pl)||'(blank)',x=g[gk]||(g[gk]={n:0,e:0,rp:0,ids:[]});x.n++;
+  if(!r.ts)nod++;if(!k)bl++;if(r.ts&&r.mt&&r.ts>=r.mt){tatN++;const dd=(r.ts-r.mt)/864e5;ag[dd<=30?0:dd<=90?1:dd<=180?2:dd<=365?3:4]++;if(r.ts-r.mt<=E){early++;x.e++}}if(r.ts)wd[new Date(r.ts).getDay()]++;
+  if(k){const c=(sn.get(k)||0)+1;sn.set(k,c);if(c===2)x.rp++}if(x.ids.length<2000)x.ids.push([d,r.id]);
+  const a=String(r.ri||r.fi||'').trim().slice(0,80)||'(blank)';iss[a]=(iss[a]||0)+1;const f=String(r.bf||'').trim().slice(0,40);if(f)fw[f]=(fw[f]||0)+1;
+  if(n%20000===0)await aiTick()}}
+ let rep=0,rep3=0;sn.forEach(c=>{if(c>=2)rep++;if(c>=3)rep3++});
+ const gs=Object.entries(g).filter(([a,x])=>x.n>=o.minN),mx=Math.max(1,...gs.map(([a,x])=>x.n)),
+ groups=gs.map(([a,x])=>{const er=x.e/x.n,rr=x.rp/x.n,sc=Math.round(100*(.4*x.n/mx+.35*er+.25*rr));return{g:a,n:x.n,e:x.e,rp:x.rp,er:pc2(x.e,x.n),rr:pc2(x.rp,x.n),sc,lv:sc>=50?'hi':sc>=30?'md':'lo',ids:x.ids}}).sort((a,b)=>b.sc-a.sc).slice(0,15),
+ top=m=>Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ return{wd,ag,n,uniq:sn.size,rep,rep3,nod,bl,tatN,early,earlyPct:pc2(early,tatN),groups,iss:top(iss),fw:top(fw)}}
+function aiInsights(T,Rw,o,part){const L=[],add=(t,x)=>L.push([t,x]),d=T.done,n=d.length;
+ if(n>=2){const a=d[n-1][1],b=d[n-2][1],ch=b?pc2(a-b,b):0;add(ch>=20?'hi':ch<=-20?'ok':'in',`Last complete month (${mLab(d[n-1][0])}) had ${a.toLocaleString()} entries, ${ch>=0?'up':'down'} ${Math.abs(ch)}% vs ${mLab(d[n-2][0])} (${b.toLocaleString()}).`)}
+ if(T.fc.length){const dir=T.slope>.5?'rising':T.slope<-.5?'falling':'stable';add(dir==='rising'?'md':dir==='falling'?'ok':'in',`Trend is ${dir} (${T.slope>=0?'+':''}${f1(T.slope)} entries per month). Forecast: ${T.fc.map(x=>mLab(x[0])+' ≈ '+x[1].toLocaleString()).join(', ')} (±${Math.round(T.band)}).`)}
+ if(T.an.length){const a=T.an[T.an.length-1];add(a.z>0?'hi':'in',`Unusual month: ${mLab(a.m)} had ${a.v.toLocaleString()} entries vs a normal ~${a.mu.toLocaleString()} (${a.z>0?'+':''}${a.z} standard deviations). ${T.an.length} unusual month(s) in total.`)}
+ if(Rw){const g=Rw.groups[0];if(g)add(g.lv==='lo'?'in':g.lv,`Highest-risk serial group: "${g.g}" - ${g.n.toLocaleString()} entries, ${g.er}% failed within ${o.early} days of manufacture, ${g.rr}% repeat batteries (risk score ${g.sc}/100).`);
+  if(Rw.tatN)add(Rw.earlyPct>=25?'hi':Rw.earlyPct>=10?'md':'ok',`${Rw.earlyPct}% of entries with both dates failed within ${o.early} days of manufacture (${Rw.early.toLocaleString()} of ${Rw.tatN.toLocaleString()}).`);
+  if(Rw.uniq)add(pc2(Rw.rep,Rw.uniq)>=10?'md':'in',`${Rw.rep.toLocaleString()} of ${Rw.uniq.toLocaleString()} unique batteries (${pc2(Rw.rep,Rw.uniq)}%) were reported more than once; ${Rw.rep3.toLocaleString()} three times or more.`);
+  const i=Rw.iss[0];if(i&&Rw.n)add(pc2(i[1],Rw.n)>=40?'md':'in',`Most common reported issue: "${i[0]}" - ${i[1].toLocaleString()} entries (${pc2(i[1],Rw.n)}%).`);
+  const f=Rw.fw[0];if(f&&f[1]>=o.minN&&pc2(f[1],Rw.n)>=40)add('md',`BMS firmware "${f[0]}" appears in ${pc2(f[1],Rw.n)}% of entries - check whether this version is linked to failures.`);
+  if(Rw.nod||Rw.bl)add(Rw.nod/Math.max(1,Rw.n)>.1?'md':'in',`Data quality: ${Rw.nod.toLocaleString()} entries have no date and ${Rw.bl.toLocaleString()} have no serial number.`)}
+ if(part)add('md',part);return L}
+async function aiPage(){const o=AIO,dl=o.ds.filter(d=>DS[d]&&isB(d));let tot=0;dl.forEach(d=>Object.values((ST[d]||{}).m||{}).forEach(v=>tot+=v>0?v:0));
+ const ser=aiSeries(dl),T=aiTrend(ser,o),inMem=dl.every(d=>LD[d]&&LD[d].has('all')),big=tot>o.cap&&!inMem,ly=ser.length?ser[ser.length-1][0].slice(0,4):S.yr;
+ await ensure(dl,big?ly:'all');await aiTick();let Rw=null,part='';
+ try{Rw=await aiRows(dl,o)}catch(e){console.error(e);part='Row-level analysis failed and was skipped; the trend part above is still correct.'}
+ if(big)part=`Large data: ${tot.toLocaleString()} entries in total. To keep the app fast, row-level analysis uses only ${ly} (${Rw?Rw.n.toLocaleString():0} entries). Trend, anomaly and forecast still use ALL months.`;
+ AIR={Rw,T};const dp=ser.slice(-12).map(([m,v])=>{const dep=dl.reduce((s,d)=>s+(((typeof DEP==='object'&&DEP&&DEP[d])||{})[m]||0),0);return[m,dep,v,dep?pc2(v,dep):0]}).filter(x=>x[1]>0),I=aiInsights(T,Rw,o,part),ic={hi:'🔴',md:'🟠',ok:'🟢',in:'🔵'},opt=(v,a,k)=>a.map(([x,t])=>`<option value="${x}" ${x==v?'selected':''}>${t}</option>`).join('');
+ if(dp.length){const l=dp[dp.length-1];I.push([l[3]>=5?'md':'in',`Deployment: ${mLab(l[0])} had ${l[2].toLocaleString()} issues on ${l[1].toLocaleString()} deployed batteries = ${l[3]}% issue rate.`])}
+ main(`<div class="top"><h2>AI insights</h2><button onclick="render()">Re-analyse</button><button onclick="aiXls()">Download (Excel)</button><button onclick="aiReset()">Reset options</button></div>
+ <div class="ai-hero"><b>${esc(I.length)} findings from ${tot.toLocaleString()} entries</b><span>Statistics run on your device only. Nothing is sent outside. Read-only: no data is changed.</span></div>
+ <div class="panel"><b>Options</b> <span class="mu">(saved on this device)</span><div class="fb" style="margin-top:6px">${dl.length?'':''}${['INC','LG','TK'].map(d=>`<label class="ck"><input type="checkbox" ${o.ds.includes(d)?'checked':''} onchange="aiTog('${d}')"> ${esc(DS[d].n)}</label>`).join('')}
+ <select title="How big a jump counts as unusual" onchange="aiSet('sens',this.value)">${opt(o.sens,[[3,'Strict alerts'],[2,'Balanced alerts'],[1.5,'Sensitive alerts']])}</select>
+ <select title="Months to forecast" onchange="aiSet('fc',this.value)">${opt(o.fc,[[1,'Forecast 1 month'],[3,'Forecast 3 months'],[6,'Forecast 6 months'],[12,'Forecast 12 months']])}</select>
+ <select title="Ignore groups smaller than this" onchange="aiSet('minN',this.value)">${opt(o.minN,[[3,'Min 3 entries'],[5,'Min 5 entries'],[10,'Min 10 entries'],[25,'Min 25 entries']])}</select>
+ <select title="Failure soon after manufacture counts as early failure" onchange="aiSet('early',this.value)">${opt(o.early,[[30,'Early = 30 days'],[60,'Early = 60 days'],[90,'Early = 90 days'],[180,'Early = 180 days']])}</select>
+ <select title="Serial number prefix length" onchange="aiSet('pl',this.value)">${opt(o.pl,[[2,'Group by 2 letters'],[3,'Group by 3 letters'],[4,'Group by 4 letters'],[5,'Group by 5 letters']])}</select>
+ <select title="Re-run the analysis automatically" onchange="aiSet('auto',this.value)">${opt(o.auto,[[0,'Auto refresh off'],[5,'Auto refresh 5 min'],[15,'Auto refresh 15 min']])}</select>
+ <select title="Above this many entries only the latest year is analysed row by row" onchange="aiSet('cap',this.value)">${opt(o.cap,[[100000,'Row limit 100k'],[300000,'Row limit 300k'],[500000,'Row limit 500k']])}</select></div></div>
+ <div class="panel"><b>What the AI found</b> <span class="mu">🔴 act now · 🟠 watch · 🟢 good · 🔵 info</span>${I.map(([c,t])=>`<div class="ai-i ${c}">${ic[c]} ${esc(t)}</div>`).join('')||'<p class="mu">Not enough data yet.</p>'}</div>
+ <div class="cards"><div class="card"><b>${tot.toLocaleString()}</b><span>total entries</span></div><div class="card"><b>${Rw?Rw.uniq.toLocaleString():'-'}</b><span>unique batteries analysed</span></div><div class="card"><b>${T.an.length}</b><span>unusual months</span></div><div class="card"><b>${Rw?Rw.earlyPct+'%':'-'}</b><span>early failures (${o.early} days)</span></div></div>
+ ${dp.length?`<div class="sec"><span>Issue % of deployed batteries (numbers from Deployment report)</span></div><div class="tw"><table><tr><th>Month</th><th>Deployed</th><th>Issues</th><th>Issue %</th></tr>${dp.map(x=>`<tr><td>${esc(mLab(x[0]))}</td><td>${x[1].toLocaleString()}</td><td>${x[2].toLocaleString()}</td><td><span class="ai-b ${x[3]>=5?'hi':x[3]>=2?'md':'lo'}">${x[3]}%</span></td></tr>`).join('')}</table></div>`:'<p class="mu">Enter monthly deployed batteries in Deployment report to see issue % of deployment here.</p>'}
+ <div class="cv" style="margin:14px 0"><h4>Monthly entries + forecast</h4><div class="cw"><canvas id="cv_aif"></canvas></div></div>
+ ${Rw?`<div class="grid">${[['aid','Issue share'],['aia','Failures by battery age'],['aiw','Entries by weekday'],['air','Risk score by serial group']].concat(dp.length?[['aip','Issue % of deployment']]:[]).map(x=>`<div class="cv"><h4>${x[1]} <span class="mu" style="font-weight:400">click a point</span></h4><div class="cw"><canvas id="cv_${x[0]}"></canvas></div></div>`).join('')}</div>`:''}
+ ${Rw&&Rw.groups.length?`<div class="sec"><span>Risk ranking by serial group (click a row to open entries)</span></div><div class="tw"><table><tr><th>Group</th><th>Entries</th><th>Early failures</th><th>Repeat batteries</th><th>Risk</th><th></th></tr>${Rw.groups.map((g,i)=>`<tr style="cursor:pointer" onclick="aiDr(${i})"><td><b>${esc(g.g)}</b></td><td>${g.n.toLocaleString()}</td><td>${g.er}%</td><td>${g.rr}%</td><td><span class="ai-b ${g.lv}">${g.sc}</span></td><td><div class="ai-bar"><i style="width:${g.sc}%"></i></div></td></tr>`).join('')}</table></div><p class="mu">Risk score = 40% volume + 35% early-failure rate + 25% repeat rate (0-100).</p>`:''}
+ ${T.an.length?`<div class="sec"><span>Unusual months</span></div><div class="tw"><table><tr><th>Month</th><th>Entries</th><th>Normal</th><th>Deviation</th></tr>${T.an.slice(-12).reverse().map(a=>`<tr><td>${esc(mLab(a.m))}</td><td>${a.v.toLocaleString()}</td><td>${a.mu.toLocaleString()}</td><td>${a.z>0?'+':''}${a.z}σ</td></tr>`).join('')}</table></div>`:''}
+ ${Rw?`<div class="grid"><div class="cv"><h4>Top issues</h4>${Rw.iss.map(x=>`<div style="margin:4px 0">${esc(x[0])} <span class="mu">${x[1].toLocaleString()} · ${pc2(x[1],Rw.n)}% of all issues</span><div class="ai-bar"><i style="width:${pc2(x[1],Rw.iss[0][1])}%"></i></div></div>`).join('')}</div><div class="cv"><h4>Top BMS firmware</h4>${Rw.fw.length?Rw.fw.map(x=>`<div style="margin:4px 0">${esc(x[0])} <span class="mu">${x[1].toLocaleString()}</span><div class="ai-bar"><i style="width:${pc2(x[1],Rw.fw[0][1])}%"></i></div></div>`).join(''):'<p class="mu">No firmware data.</p>'}</div></div>`:''}`);
+ try{aiCharts(Rw,dp)}catch(e){console.error(e)}try{const s=ser.slice(-24),f=T.fc,lb=[...s.map(x=>mLab(x[0])),...f.map(x=>mLab(x[0]))],pal=thPal(),e=$('#cv_aif');if(e)CHS.aif=new Chart(e,{type:'line',data:{labels:lb,datasets:[{label:'Actual',data:[...s.map(x=>x[1]),...f.map(()=>null)],borderColor:pal[0],backgroundColor:pal[0]+'33',fill:true,tension:.3},{label:'Forecast',data:[...s.map((x,i)=>i===s.length-1?x[1]:null),...f.map(x=>x[1])],borderColor:pal[1],borderDash:[6,4],tension:.3}]},options:{maintainAspectRatio:false,animation:{duration:noMotion()?0:900}}})}catch(e){console.error(e)}}
+function aiDr(i){const g=AIR&&AIR.Rw&&AIR.Rw.groups[i];if(g)drillOpen('Serial group '+g.g+(g.n>g.ids.length?' (first '+g.ids.length.toLocaleString()+')':''),()=>g.ids)}
+function aiXls(){if(!AIR)return toast('Run the analysis first');const wb=XLSX.utils.book_new(),q=v=>typeof v==='string'&&/^[=+\-@]/.test(v)?"'"+v:v,{Rw,T}=AIR;
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Month','Entries','Type'],...T.ser.map(x=>[x[0],x[1],'Actual']),...T.fc.map(x=>[x[0],x[1],'Forecast'])]),'Trend');
+ if(Rw)XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Group','Entries','Early %','Repeat %','Risk'],...Rw.groups.map(g=>[q(g.g),g.n,g.er,g.rr,g.sc])]),'Risk groups');
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Month','Entries','Normal','Deviation'],...T.an.map(a=>[a.m,a.v,a.mu,a.z])]),'Unusual months');XLSX.writeFile(wb,'AI-insights-'+new Date().toISOString().slice(0,10)+'.xlsx')}
+(function(){const r0=render;render=async function(){document.documentElement.dataset.fx=noMotion()?'off':'on';return r0.apply(this,arguments)}})();
+
+/* ================= chart labels (Off / Values / Percent) for every chart ================= */
+const LBK='crm_lb';let LB=(()=>{try{const v=localStorage.getItem(LBK);return['off','val','pct'].includes(v)?v:'off'}catch(e){return'off'}})();
+Chart.register({id:'crmLb',afterDatasetsDraw(ch){const cid0=(ch.canvas&&ch.canvas.id||'').replace(/^cv_/,''),md=LBM[cid0]||LB;if(md==='off')return;try{const t=ch.config.type;if(t==='radar')return;const rnd=t==='pie'||t==='doughnut'||t==='polarArea',ctx=ch.ctx,tx=(getComputedStyle(document.documentElement).getPropertyValue('--tx')||'#333').trim();ctx.save();ctx.font='600 11px Segoe UI,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ch.data.datasets.forEach((ds,i)=>{if(ds.yAxisID==='y1')return;const meta=ch.getDatasetMeta(i);if(meta.hidden)return;const vs=(ds.data||[]).map(v=>+v||0),tot=vs.reduce((a,b)=>a+b,0);if(!tot)return;
+  meta.data.forEach((el,j)=>{const v=vs[j];if(!v||el.hidden)return;const p=v/tot*100;if(rnd&&p<3)return;const s=md==='pct'?(p<10?p.toFixed(1):Math.round(p))+'%':v.toLocaleString(),pos=el.tooltipPosition?el.tooltipPosition():el;if(pos.x==null||pos.y==null)return;ctx.fillStyle=rnd?'#fff':tx;ctx.fillText(s,pos.x,rnd?pos.y:pos.y-9)})});ctx.restore()}catch(e){}}});
+function lbSet(v){LB=['off','val','pct'].includes(v)?v:'off';try{localStorage.setItem(LBK,LB)}catch(e){}Object.values(CHS).forEach(c=>{try{c.update('none')}catch(e){}})}
+
+/* ================= Sidebar & access manager (admin): rename, show/hide menu items, choose what users see ================= */
+const navCfg=()=>(PERM&&typeof PERM==='object'&&PERM.nav&&typeof PERM.nav==='object')?PERM.nav:{};let navOk=k=>{const N=navCfg();return!(N.off&&N.off[k])&&(isA()||!(N.hide&&N.hide[k]))};
+nav=function(){const nb=nBadge(),N=navCfg(),nmx=N.name||{};$('#nav').innerHTML=NAV.map(([g,it])=>{if(g==='Admin'&&!isA())return'';const L=it.filter(([k])=>navOk(k));if(!L.length)return'';return`<div class="gt">${esc(nmx['g:'+g]||g)}</div>`+L.map(([k,n,ic])=>`<a class="${k===S.v?'on':''}" title="${esc(nmx[k]||n)}" onclick="go('${k}')"${N.hide&&N.hide[k]?' style="opacity:.6"':''}><i class="ic">${ic}</i><span class="tx">${esc(nmx[k]||n)}</span>${k==='chk'&&nb>0?`<span class="badge nb">${nb.toLocaleString()}</span>`:''}</a>`).join('')}).join('')};
+function navPage(){if(!isA())return main('Admin only.');const N=navCfg(),nmx=N.name||{};
+ main(`<div class="top"><h2>Settings: appearance, sidebar & access</h2><button class="p" onclick="navSave()">Save</button><button onclick="navReset()">Reset all</button></div>
+ ${setHtml()}<div class="panel mu">Rename menu items, switch them off for everyone, or choose which ones normal users can open. Switching off does <b>not</b> delete any data - tick it again to restore. This controls the screen only; real data protection comes from Firestore rules, Users and CRM settings. New dashboards: use <b>Custom dashboards</b>. New battery types need a rules change first.</div>
+ <div class="panel"><b>Who can read each data set</b> <span class="mu">(enforced by Firestore rules, not only hidden). Admins always can.</span><br>${Object.keys(DS).map(d=>`<label class="ck"><input type="checkbox" data-na="${d}" ${(navCfg().access||{})[d]!==false?'checked':''}> ${esc(DS[d].n)}</label>`).join('')}</div><div class="tw"><table><tr><th>Menu item</th><th>Name</th><th>Show in menu</th><th>Users can open</th></tr>${NAV.map(([g,it])=>`<tr><td><b>Group</b></td><td><input data-nk="g:${esc(g)}" maxlength="40" value="${esc(nmx['g:'+g]||g)}"></td><td></td><td>${g==='Admin'?'<span class="mu">Admin only</span>':''}</td></tr>`+it.map(([k,n,ic])=>`<tr><td>${ic.length<4?esc(ic):''} ${esc(n)}</td><td><input data-nk="${esc(k)}" maxlength="40" value="${esc(nmx[k]||n)}"></td><td><input type="checkbox" data-nm="${esc(k)}" ${!(N.off&&N.off[k])?'checked':''} ${k==='cset'||k==='navset'?'disabled':''}></td><td>${g==='Admin'?'<span class="mu">Admin only</span>':`<input type="checkbox" data-nu="${esc(k)}" ${!(N.hide&&N.hide[k])?'checked':''}>`}</td></tr>`).join('')).join('')}</table></div>`)}
+const navDef=k=>{if(k.startsWith('g:'))return k.slice(2);for(const[g,it]of NAV)for(const x of it)if(x[0]===k)return x[1];return null};
+async function navSave(){if(!isA())return;const N={name:{},off:{},hide:{},access:{}};document.querySelectorAll('[data-na]').forEach(e=>{if(DS[e.dataset.na]&&!e.checked)N.access[e.dataset.na]=false});document.querySelectorAll('[data-nk]').forEach(e=>{const k=e.dataset.nk,d=navDef(k),v=e.value.trim().slice(0,40);if(d!==null&&v&&v!==d)N.name[k]=v});
+ document.querySelectorAll('[data-nm]').forEach(e=>{if(!e.checked&&navDef(e.dataset.nm)!==null)N.off[e.dataset.nm]=1});document.querySelectorAll('[data-nu]').forEach(e=>{if(!e.checked&&navDef(e.dataset.nu)!==null)N.hide[e.dataset.nu]=1});
+ const v={...PERM,nav:N};try{await db.collection('config').doc('perms').set({v,at:Date.now(),by:S.user.email});PERM=v;nav();toast('Saved')}catch(e){alert(e.message)}}
+async function navReset(){if(!isA()||!confirm('Reset all menu names and visibility?'))return;const v={...PERM};delete v.nav;try{await db.collection('config').doc('perms').set({v,at:Date.now(),by:S.user.email});PERM=v;render()}catch(e){alert(e.message)}}
+(function(){const r1=render;render=async function(){if(S.user&&!navOk(S.v)&&S.v!=='cset'&&S.v!=='navset'){const f=NAV.flatMap(g=>g[1]).find(x=>navOk(x[0]));S.v=f?f[0]:'dashB'}return r1.apply(this,arguments)}})();
+
+/* ================= Click any chart point -> AI side panel ================= */
+let AIP=null,AIC=[];const aiTop=m=>Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,3),aiD=t=>{if(!t)return'-';const d=new Date(t);return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()};
+function aiCtx(P){const o={n:0};if(!P.drill)return o;let L=[];try{L=P.drill(P.label)||[]}catch(e){return o}o.n=L.length;L=L.slice(0,20000);const c={ri:dict(),fi:dict(),bf:dict(),sd:dict(),ds:dict()},sn=new Map();let t0=1e15,t1=0,tat=0,tn=0,er=0;
+ L.forEach(([d,id])=>{const r=(ROWS[d]||new Map()).get(id);if(!r)return;const dn=DS[d]?DS[d].n:d;c.ds[dn]=(c.ds[dn]||0)+1;['ri','fi','bf','sd'].forEach(k=>{const v=String(r[k]||'').trim().slice(0,70);if(v)c[k][v]=(c[k][v]||0)+1});const s=String(r.sn||'').trim().toUpperCase();if(s)sn.set(s,(sn.get(s)||0)+1);
+  if(r.ts){t0=Math.min(t0,r.ts);t1=Math.max(t1,r.ts);if(r.mt&&r.ts>=r.mt){const dd=(r.ts-r.mt)/864e5;tat+=dd;tn++;if(dd<=90)er++}}});
+ return Object.assign(o,{ri:aiTop(c.ri),fi:aiTop(c.fi),bf:aiTop(c.bf),sd:aiTop(c.sd),tags:aiTop(c.ds),uniq:sn.size,rep:[...sn.values()].filter(x=>x>1).length,t0:t0<1e15?t0:0,t1,tat:tn?Math.round(tat/tn):null,er:tn?pc2(er,tn):null,sample:[...sn.keys()].slice(0,5),got:L.length})}
+function aiPoint(cid,type,idx,ser,drill,title,dsl){const s=(ser||[]).map(x=>[String(x[0]),+x[1]||0]);if(!s[idx])return;const label=s[idx][0],value=s[idx][1],tot=s.reduce((a,x)=>a+x[1],0),oth=s.filter((x,i)=>i!==idx).map(x=>x[1]),mean=oth.length?oth.reduce((a,b)=>a+b,0)/oth.length:0,sd=Math.sqrt(oth.reduce((a,b)=>a+(b-mean)**2,0)/Math.max(1,oth.length)),z=sd?(value-mean)/sd:0,rank=[...s].sort((a,b)=>b[1]-a[1]).findIndex(x=>x[0]===label)+1;
+ let tg=null;try{tg=+localStorage.getItem('crm_tg_'+cid)||null}catch(e){}const ttl=title||(X[cid]&&X[cid].t)||cid;
+ AIP={id:`${cid}:${dsl||0}:${idx}`,cid,title:ttl,label,value,unit:/%|percent|rate/i.test(ttl+(dsl||''))?'%':'entries',tot,share:pc2(value,tot),mean:f1(mean),z:f1(z),rank,n:s.length,prev:idx>0?s[idx-1]:null,drill,tg,time:/^[A-Za-z]{3}\/\d\d$|^\d{4}(-\d{2}|-W\d{2})?$/.test(label)?label:'',s,idx};AIP.c=aiCtx(AIP);AIP.sev=AIP.value>AIP.mean*1.5||AIP.z>=2?'hi':AIP.value>AIP.mean*1.15||AIP.z>=1?'md':AIP.value<AIP.mean*.85?'ok':'in';
+ AIC=[['a',aiBrief(AIP)]];aiDrawer()}
+function aiBrief(P){const c=P.c,L=[`"${P.label}" in "${P.title}": ${P.value.toLocaleString()} ${P.unit} (${P.share}% of the chart total ${P.tot.toLocaleString()}), rank ${P.rank} of ${P.n}.`,
+ `Baseline (average of the other points): ${P.mean.toLocaleString()}. This point is ${P.mean?pc2(P.value-P.mean,P.mean):0}% ${P.value>=P.mean?'above':'below'} it (${P.z>=0?'+':''}${P.z}σ) - severity: ${{hi:'HIGH',md:'MEDIUM',ok:'LOW / better than normal',in:'normal'}[P.sev]}.`];
+ if(P.prev)L.push(`Previous point "${P.prev[0]}": ${P.prev[1].toLocaleString()} → change ${P.prev[1]?pc2(P.value-P.prev[1],P.prev[1]):0}%.`);
+ if(P.tg)L.push(`Target ${P.tg.toLocaleString()}: ${P.value>P.tg?'exceeds target by '+pc2(P.value-P.tg,P.tg)+'%':'within target'}.`);
+ if(c.n){if(c.ri&&c.ri[0])L.push(`Main reported issue: "${c.ri[0][0]}" (${c.ri[0][1]} of ${c.got}).`);if(c.fi&&c.fi[0])L.push(`Main finding: "${c.fi[0][0]}" (${c.fi[0][1]}).`);if(c.bf&&c.bf[0])L.push(`Top BMS firmware: ${c.bf[0][0]} (${pc2(c.bf[0][1],c.got)}%).`);
+  L.push(`${c.n.toLocaleString()} entries, ${c.uniq.toLocaleString()} unique batteries, ${c.rep} repeated${c.t0?'; dates '+aiD(c.t0)+' to '+aiD(c.t1):''}${c.tat!=null?'; average '+c.tat+' days from manufacture to failure, '+c.er+'% within 90 days':''}.`)}
+ else L.push('No entry-level data is linked to this chart point, so the explanation uses the chart numbers only.');return L.join('\n')}
+function aiAct(P){const c=P.c,R=[];if(P.sev==='hi')R.push(`This is a spike: check releases, batches or deployments around ${P.label}.`);if(c.er>=25)R.push('Many failures happen within 90 days of manufacture: review production batch and QC.');if(c.uniq&&pc2(c.rep,c.uniq)>=10)R.push('Many batteries repeat: do root-cause analysis before replacing again.');if(c.bf&&c.bf[0]&&pc2(c.bf[0][1],c.got)>=40)R.push(`Firmware ${c.bf[0][0]} dominates: test an update or rollback.`);if(c.ri&&c.ri[0])R.push(`Start with the top issue "${c.ri[0][0]}".`);if(!R.length)R.push('No strong risk signal. Keep monitoring and set a target below.');return R.map(x=>'• '+x).join('\n')}
+function aiAnswer(q){const P=AIP,t=q.toLowerCase(),c=P.c;
+ if(/why|kyu|kyun|reason|cause|karan/.test(t))return c.n?`Likely causes from the entries behind this point:\n• Issues: ${(c.ri||[]).map(x=>x[0]+' ('+x[1]+')').join(', ')||'-'}\n• Findings: ${(c.fi||[]).map(x=>x[0]+' ('+x[1]+')').join(', ')||'-'}\n• Firmware: ${(c.bf||[]).map(x=>x[0]+' ('+x[1]+')').join(', ')||'-'}\n• Source: ${(c.sd||[]).map(x=>x[0]+' ('+x[1]+')').join(', ')||'-'}\nThis shows correlation, not proof.`:'No entry-level data for this point, so I cannot see causes. Open a chart that is built from entries.';
+ if(/compar|previous|pichl|vs|change|badh|ghat/.test(t))return P.prev?`${P.label}: ${P.value.toLocaleString()} vs ${P.prev[0]}: ${P.prev[1].toLocaleString()} (${P.prev[1]?pc2(P.value-P.prev[1],P.prev[1]):0}%). Against the average ${P.mean.toLocaleString()}: ${P.mean?pc2(P.value-P.mean,P.mean):0}%.`:`Against the average ${P.mean.toLocaleString()}: ${P.mean?pc2(P.value-P.mean,P.mean):0}%.`;
+ if(/top|biggest|main|zyada|most|contrib/.test(t))return [...P.s].sort((a,b)=>b[1]-a[1]).slice(0,5).map((x,i)=>`${i+1}. ${x[0]}: ${x[1].toLocaleString()} (${pc2(x[1],P.tot)}%)`).join('\n');
+ if(/action|solution|fix|kya kar|suggest|recommend|upay|improve/.test(t))return aiAct(P);
+ if(/trend|forecast|next|aage|future/.test(t)){const v=P.s.map(x=>x[1]).slice(-6),n=v.length;if(n<3)return'Not enough points for a trend.';const xm=(n-1)/2,ym=v.reduce((a,b)=>a+b,0)/n;let a=0,b=0;v.forEach((y,i)=>{a+=(i-xm)*(y-ym);b+=(i-xm)**2});const sl=b?a/b:0;return`Over the last ${n} points the trend is ${sl>.5?'rising':sl<-.5?'falling':'flat'} (${f1(sl)} per point). Next point ≈ ${Math.max(0,Math.round(ym+sl*(n-xm)))}.`}
+ if(/repeat|dobara/.test(t))return c.n?`${c.rep} of ${c.uniq} unique batteries (${pc2(c.rep,c.uniq)}%) appear more than once here.`:'No entry-level data for this point.';
+ if(/serial|sample|example|battery/.test(t))return c.sample&&c.sample.length?'Sample serial numbers: '+c.sample.join(', ')+'. Use "Open entries" to see all.':'No serial numbers linked to this point.';
+ return aiBrief(P)+'\n\nTry: why, compare, top, action, trend, repeat.'}
+function aiAsk(q){q=String(q||'').trim().slice(0,200);if(!q||!AIP)return;AIC.push(['u',q],['a',aiAnswer(q)]);aiDrawer(true)}
+function aiTarget(v){if(!AIP)return;AIP.tg=+v||null;try{localStorage.setItem('crm_tg_'+AIP.cid,AIP.tg||'')}catch(e){}AIC[0]=['a',aiBrief(AIP)];aiDrawer()}
+function aiClose(){const e=$('#aid');if(e)e.classList.remove('on');document.body.classList.remove('aidr')}
+function aiEntries(){const P=AIP;if(P&&P.drill)drillOpen('Entries: '+P.label,()=>P.drill(P.label))}
+function aiDrawer(keep){let e=$('#aid');if(!e){document.body.insertAdjacentHTML('beforeend','<div id="aid" role="complementary"></div>');e=$('#aid')}const P=AIP,c=P.c,sv={hi:['hi','High'],md:['md','Medium'],ok:['lo','Low'],in:['lo','Normal']}[P.sev];
+ e.innerHTML=`<div class="ah"><b>✨ AI analysis<br><span class="mu" style="font-weight:400;font-size:12px">${esc(P.title)}</span></b><button onclick="aiClose()" title="Close">✕</button></div><div class="ab" id="aib">
+ <div class="kv"><div>Point ID<b style="font-size:11px">${esc(P.id)}</b></div><div>Label<b>${esc(P.label)}</b></div><div>Value<b>${P.value.toLocaleString()} ${esc(P.unit)}</b></div><div>Time frame<b>${esc(P.time||'-')}</b></div><div>Baseline (avg)<b>${P.mean.toLocaleString()}</b></div><div>Severity<b><span class="ai-b ${sv[0]}">${sv[1]}</span></b></div></div>
+ ${c.tags&&c.tags.length?`<div>Category tags: ${c.tags.map(t=>`<span class="badge" style="margin-right:4px">${esc(t[0])} ${t[1]}</span>`).join('')}</div>`:''}
+ <div style="margin:8px 0">Target / normal value <input type="number" min="0" style="width:90px" value="${P.tg||''}" onchange="aiTarget(this.value)"> ${P.drill?'<button onclick="aiEntries()">Open entries</button>':''}</div>
+ ${AIC.map(m=>`<div class="${m[0]}">${esc(m[1])}</div>`).join('')}<div style="margin-top:8px">${['Why?','Compare','Top contributors','What action?','Trend','Repeat batteries'].map(q=>`<button class="q" onclick="aiAsk('${q}')">${q}</button>`).join('')}</div></div>
+ <div class="af"><div style="display:flex;gap:6px"><input id="aiq" style="flex:1" maxlength="200" placeholder="Ask about this point…" onkeydown="if(event.key==='Enter'){aiAsk(this.value)}"><button class="p" onclick="aiAsk($('#aiq').value)">Ask</button></div></div>`;
+ e.classList.add('on');document.body.classList.add('aidr');const b=$('#aib');if(b&&keep)b.scrollTop=b.scrollHeight}
+Chart.register({id:'crmClick',afterEvent(ch,args){try{const ev=args.event;if(ev.type!=='click'||ch.options.onClick)return;const els=ch.getElementsAtEventForMode(ev.native||ev,'nearest',{intersect:true},false);if(!els.length)return;const{datasetIndex:di,index:ix}=els[0],ds=ch.data.datasets[di],lb=ch.data.labels||[],cid=(ch.canvas.id||'').replace(/^cv_/,'');aiPoint(cid,ch.config.type,ix,(ds.data||[]).map((v,i)=>[lb[i]!=null?lb[i]:i,v]),null,(X[cid]&&X[cid].t)||'',ds.label)}catch(e){console.error(e)}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')aiClose()});
+(function(){const r2=render;render=async function(){aiClose();return r2.apply(this,arguments)}})();
+/* ================= Dataset-level access (admin) + safe loading ================= */
+const dsAcc=d=>{const a=(navCfg().access)||{};return isA()||(a[d]!==false&&!(S.acc&&S.acc.ds&&S.acc.ds[d]===false))};
+(function(){const e0=ensure;ensure=async function(dl,y){for(const d of dl){try{await e0([d],y)}catch(e){if(/permission|insufficient/i.test(String(e&&e.message))){LD[d]=LD[d]||new Set();LD[d].add(y==='all'||d==='MST'?'all':y);ROWS[d]=ROWS[d]||new Map()}else throw e}}}})();
+const navOk0=navOk;navOk=k=>navOk0(k)&&(!DS[k]||dsAcc(k))&&(isA()||!(S.acc&&S.acc.pg&&S.acc.pg[k]===false));
+
+/* ================= v4: chart labels in filter bars, per-user access, login lock, export guard, more AI charts ================= */
+let LBM=(()=>{try{return JSON.parse(localStorage.getItem('crm_lbm'))||{}}catch(e){return{}}})();
+const lbGet=c=>LBM[c]||LB,lbSel=(on,cur)=>`<select class="lbs" title="Chart labels: none, values or %" onchange="${on}">${[['off','No labels'],['val','Show values'],['pct','Show %']].map(([v,t])=>`<option value="${v}" ${v===cur?'selected':''}>${t}</option>`).join('')}</select>`;
+function lbChart(c,v){if(!['off','val','pct'].includes(v))return;LBM[c]=v;try{localStorage.setItem('crm_lbm',JSON.stringify(LBM))}catch(e){}if(CHS[c])try{CHS[c].update('none')}catch(e){}}
+lbSet=function(v){LB=['off','val','pct'].includes(v)?v:'off';LBM={};try{localStorage.setItem(LBK,LB);localStorage.removeItem('crm_lbm')}catch(e){}Object.values(CHS).forEach(c=>{try{c.update('none')}catch(e){}})};
+(function(){const r3=render;render=async function(){if(S.v==='ai')aiLast=Date.now();const x=await r3.apply(this,arguments);try{const t=document.querySelector('#main .top');if(t&&!t.querySelector('.lbs')&&document.querySelector('#main canvas'))t.insertAdjacentHTML('beforeend',lbSel('lbSet(this.value)',LB))}catch(e){}return x}})();
+const setHtml=()=>`<div class="panel"><b>Appearance</b> <span class="mu">(saved on this device)</span><div class="fb" style="margin-top:6px">${[['light','☀️ Light'],['dark','🌙 Dark'],['auto','🖥️ Auto']].map(([k,n])=>`<button class="${TH.m===k?'p':''}" onclick="thSet('m','${k}');setTimeout(navPage,350)">${n}</button>`).join('')}${Object.entries(ACC).map(([k,c])=>`<button title="${k}" style="background:${c};width:28px;height:28px;padding:0;border-radius:50%;border:${TH.a===k?'3px solid var(--tx)':'1px solid var(--bd)'}" onclick="thSet('a','${k}');setTimeout(navPage,350)"></button>`).join('')}${sel([['on','Animations on'],['off','Animations off']],UI.a,"uiSet('a',this.value);setTimeout(navPage,350)")}${lbSel('lbSet(this.value);setTimeout(navPage,50)',LB)}</div></div>
+<div class="panel"><b>Security status</b><ul><li>✅ Role and per-user rules are checked by Firestore rules (read / write / delete / data set).</li><li>✅ All text shown is escaped and a strict Content-Security-Policy blocks injected scripts. There is no SQL here, so SQL injection does not apply.</li><li>✅ HTTPS and AES-256 encryption at rest are provided by Firebase / Google.</li><li>✅ Auto sign-out after 60 minutes idle; login locks for a while after 5 wrong passwords on this device.</li><li>⚠️ 2-step login (MFA): switch it on in Firebase Console → Authentication → Sign-in method → SMS / TOTP multi-factor (Identity Platform). It cannot be forced from this page.</li><li>⚠️ Also recommended: Firebase App Check and API-key restriction to your domain (Google Cloud Console → Credentials).</li></ul></div>`;
+const accHtml=u=>{const A=(u&&u.acc)||{},pg=A.pg||{},ds=A.ds||{},c2=(a,k,on,t)=>`<label class="ck" style="display:block;margin:3px 0"><input type="checkbox" ${a}="${esc(k)}" ${on?'checked':''}> ${esc(t)}</label>`;
+ return`<div class="panel" style="margin-top:12px"><b>📊 DASHBOARD & ANALYTICS ACCESS</b> <span class="mu">(admins always see everything)</span><div style="margin:8px 0">Entries shown to this user <select id="ac_lim">${[[0,'All time (no limit)'],[90,'Last 90 days'],[180,'Last 180 days'],[365,'Last 365 days'],[730,'Last 2 years']].map(([v,t])=>`<option value="${v}" ${(+A.lim||0)===v?'selected':''}>${t}</option>`).join('')}</select></div>
+ <p class="mu">Older entries are hidden in this user's dashboards, lists and analytics. This is a display limit inside the app (it does not delete anything).</p>
+ <label class="ck" style="display:block;margin:3px 0"><input type="checkbox" id="ac_exp" ${A.exp===false?'':'checked'}> Can <b>Print / Export</b> (Excel, PDF, PNG) from dashboards</label>
+ <p style="margin:10px 0 2px"><b>Pages this user may open:</b></p><div class="fg">${NAV.filter(g=>g[0]!=='Admin').flatMap(g=>g[1]).map(x=>c2('data-ap',x[0],pg[x[0]]!==false,x[1])).join('')}</div>
+ <p style="margin:10px 0 2px"><b>Data sets this user may read</b> <span class="mu">(enforced by Firestore rules):</span></p><div class="fg">${Object.keys(DS).map(d=>c2('data-ad',d,ds[d]!==false,DS[d].n)).join('')}</div></div>`};
+const accRead=()=>{const a={lim:+($('#ac_lim')||{}).value||0,exp:$('#ac_exp')?$('#ac_exp').checked:true,pg:{},ds:{}};document.querySelectorAll('[data-ap]').forEach(e=>{if(!e.checked)a.pg[e.dataset.ap]=false});document.querySelectorAll('[data-ad]').forEach(e=>{if(!e.checked)a.ds[e.dataset.ad]=false});return a};
+const expOk=()=>isA()||!(S.acc&&S.acc.exp===false),expBlock=()=>{toast('Print / export is turned off for your account');return false};
+(function(){const a=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(this.download&&!expOk()){expBlock();return}return a.apply(this,arguments)};
+ try{if(window.XLSX&&XLSX.writeFile){const w=XLSX.writeFile;XLSX.writeFile=function(){if(!expOk())return expBlock();return w.apply(this,arguments)}}}catch(e){}
+ try{const P=window.jspdf.jsPDF.API,s=P.save;P.save=function(){if(!expOk())return expBlock();return s.apply(this,arguments)}}catch(e){}
+ const po=window.print;window.print=function(){if(!expOk())return expBlock();return po.apply(this,arguments)}})();
+(function(){const l0=login,K='crm_lk';login=async function(){let L={};try{L=JSON.parse(localStorage.getItem(K))||{}}catch(e){}const er0=$('#lerr');if(L.u&&Date.now()<L.u){if(er0)er0.textContent='Too many wrong attempts. Try again in '+Math.ceil((L.u-Date.now())/1000)+' seconds.';return}
+ await l0();const er=$('#lerr'),bad=er&&er.textContent.trim();try{if(bad){L.n=(L.n||0)+1;if(L.n>=5)L.u=Date.now()+Math.min(900,30*2**(L.n-5))*1000;localStorage.setItem(K,JSON.stringify(L))}else localStorage.removeItem(K)}catch(e){}}})();
+let aiLast=Date.now();setInterval(()=>{try{if(S.user&&S.v==='ai'&&AIO.auto>0&&!document.hidden&&!document.querySelector('#aid.on')&&Date.now()-aiLast>=AIO.auto*6e4){aiLast=Date.now();render()}}catch(e){}},3e4);
+function aiCharts(Rw,dp){if(!Rw)return;const pal=thPal(),base={maintainAspectRatio:false,animation:{duration:noMotion()?0:900}},mk=(id,t,c)=>{const e=$('#cv_'+id);if(e){X[id]={t};CHS[id]=new Chart(e,c)}},cl={hi:'#dc2626',md:'#f59e0b',lo:'#16a34a'};
+ mk('aid','Issue share',{type:'doughnut',data:{labels:Rw.iss.map(x=>x[0]),datasets:[{label:'Issues',data:Rw.iss.map(x=>x[1]),backgroundColor:pal}]},options:base});
+ mk('aia','Failures by battery age',{type:'bar',data:{labels:['≤30 days','31-90 days','91-180 days','181-365 days','>1 year'],datasets:[{label:'Failures',data:Rw.ag,backgroundColor:pal[0],borderRadius:6}]},options:{...base,plugins:{legend:{display:false}}}});
+ mk('aiw','Entries by weekday',{type:'bar',data:{labels:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],datasets:[{label:'Entries',data:Rw.wd,backgroundColor:pal[1],borderRadius:6}]},options:{...base,plugins:{legend:{display:false}}}});
+ mk('air','Risk score by serial group',{type:'bar',data:{labels:Rw.groups.slice(0,10).map(g=>g.g),datasets:[{label:'Risk score',data:Rw.groups.slice(0,10).map(g=>g.sc),backgroundColor:Rw.groups.slice(0,10).map(g=>cl[g.lv]),borderRadius:6}]},options:{...base,indexAxis:'y',plugins:{legend:{display:false}}}});
+ if(dp.length)mk('aip','Issue % of deployment',{type:'line',data:{labels:dp.map(x=>mLab(x[0])),datasets:[{label:'Issue %',data:dp.map(x=>x[3]),borderColor:pal[0],backgroundColor:pal[0]+'33',fill:true,tension:.3}]},options:{...base,plugins:{legend:{display:false}}}})}
+
+/* ================= v5: deeper AI panel + AI quick read on dashboards ================= */
+aiCtx=function(P){const o={n:0,recent:[],reps:[],months:[],dist:{},ages:[0,0,0,0,0],list:[]};if(!P.drill)return o;let L=[];try{L=P.drill(P.label)||[]}catch(e){return o}o.n=L.length;L=L.slice(0,20000);
+ const D={ri:dict(),fi:dict(),bf:dict(),sd:dict(),ds:dict()},sn=new Map(),mo=dict(),all=[];let t0=1e15,t1=0,tat=0,tn=0,er=0;
+ L.forEach(([d,id])=>{const r=(ROWS[d]||new Map()).get(id);if(!r)return;const dn=DS[d]?DS[d].n:d;D.ds[dn]=(D.ds[dn]||0)+1;['ri','fi','bf','sd'].forEach(k=>{const v=String(r[k]||'').trim().slice(0,70);if(v)D[k][v]=(D[k][v]||0)+1});
+  const s=String(r.sn||'').trim().toUpperCase();let dd=null;if(r.ts){t0=Math.min(t0,r.ts);t1=Math.max(t1,r.ts);const m=ymOf(r);mo[m]=(mo[m]||0)+1;if(r.mt&&r.ts>=r.mt){dd=Math.round((r.ts-r.mt)/864e5);tat+=dd;tn++;if(dd<=90)er++;o.ages[dd<=30?0:dd<=90?1:dd<=180?2:dd<=365?3:4]++}}
+  if(s){const e=sn.get(s)||{n:0,t:0};e.n++;e.t=Math.max(e.t,r.ts||0);sn.set(s,e)}all.push({s,d:dn,id,ds:d,ts:r.ts||0,ri:String(r.ri||'').slice(0,60),fi:String(r.fi||'').slice(0,60),bf:String(r.bf||'').slice(0,30),mt:r.mt||0,dd})});
+ const top=(m,n)=>Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n);all.sort((a,b)=>b.ts-a.ts);
+ Object.assign(o,{ri:top(D.ri,3),fi:top(D.fi,3),bf:top(D.bf,3),sd:top(D.sd,3),tags:top(D.ds,3),dist:{ri:top(D.ri,6),fi:top(D.fi,6),bf:top(D.bf,6),sd:top(D.sd,6)},uniq:sn.size,rep:[...sn.values()].filter(x=>x.n>1).length,t0:t0<1e15?t0:0,t1,tat:tn?Math.round(tat/tn):null,er:tn?pc2(er,tn):null,sample:[...sn.keys()].slice(0,5),got:all.length,
+  recent:all.slice(0,50),reps:[...sn.entries()].filter(x=>x[1].n>1).sort((a,b)=>b[1].n-a[1].n||b[1].t-a[1].t).slice(0,15).map(([s,e])=>({s,n:e.n,t:e.t})),months:Object.entries(mo).sort().slice(-12),list:all});return o};
+const aiRowOf=(P,s)=>(P.c.list||[]).filter(x=>x.s===s).map(x=>[x.ds,x.id]);
+function aiSer(s){const P=AIP;if(!P)return;const ids=aiRowOf(P,s);if(ids.length)drillOpen('Serial '+s,()=>ids)}
+function aiDx(){const P=AIP;if(!P||!P.c.list.length)return;const wb=XLSX.utils.book_new(),q=v=>typeof v==='string'&&/^[=+\-@]/.test(v)?"'"+v:v;
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Serial','Type','Date','Issue','Finding','Firmware','Mfg date','Days from mfg'],...P.c.list.map(x=>[q(x.s),x.d,x.ts?aiD(x.ts):'',q(x.ri),q(x.fi),q(x.bf),x.mt?aiD(x.mt):'',x.dd==null?'':x.dd])]),'Entries');XLSX.writeFile(wb,'AI-point-'+String(P.label).replace(/[^\w]+/g,'_').slice(0,30)+'.xlsx')}
+const aiDist=(t,a,n)=>a&&a.length?`<p style="margin:6px 0 2px"><b>${t}</b></p>${a.map(x=>`<div style="font-size:12px;margin:2px 0">${esc(x[0])} <span class="mu">${x[1]} · ${pc2(x[1],n)}%</span><div class="ai-bar"><i style="width:${pc2(x[1],a[0][1])}%"></i></div></div>`).join('')}`:'';
+function aiDeep(P){const c=P.c;if(!c.n)return'';const age=['≤30 d','31-90 d','91-180 d','181-365 d','>1 yr'];
+ return`<details open><summary>🕒 Latest ${Math.min(10,c.recent.length)} serial numbers (newest first)</summary><div class="dt"><table><tr><th>Serial</th><th>Date</th><th>Issue</th><th>Days</th></tr>${c.recent.slice(0,10).map(x=>`<tr class="cl" title="${esc(x.fi||'')}" onclick="aiSer('${esc(x.s).replace(/'/g,'')}')"><td>${esc(x.s||'-')}</td><td>${x.ts?aiD(x.ts):'No date'}</td><td>${esc(x.ri||x.fi||'-')}</td><td>${x.dd==null?'-':x.dd}</td></tr>`).join('')}</table></div><span class="mu" style="font-size:11px">Click a serial for all its entries. "Days" = manufacture to failure.</span></details>
+ ${c.reps.length?`<details><summary>🔁 Repeat batteries (${c.rep} of ${c.uniq})</summary><div class="dt"><table><tr><th>Serial</th><th>Times</th><th>Last date</th></tr>${c.reps.map(x=>`<tr class="cl" onclick="aiSer('${esc(x.s).replace(/'/g,'')}')"><td>${esc(x.s)}</td><td>${x.n}</td><td>${x.t?aiD(x.t):'-'}</td></tr>`).join('')}</table></div></details>`:''}
+ <details><summary>📅 Timeline and battery age</summary>${c.months.map(m=>`<div style="font-size:12px">${esc(mLab(m[0]))} <span class="mu">${m[1]}</span><div class="ai-bar"><i style="width:${pc2(m[1],Math.max(...c.months.map(x=>x[1])))}%"></i></div></div>`).join('')}<p style="margin:8px 0 2px"><b>Failure age after manufacture</b></p>${c.ages.map((v,i)=>`<div style="font-size:12px">${age[i]} <span class="mu">${v}</span><div class="ai-bar"><i style="width:${pc2(v,Math.max(1,...c.ages))}%"></i></div></div>`).join('')}</details>
+ <details><summary>🔎 What is behind it</summary>${aiDist('Reported issues',c.dist.ri,c.got)}${aiDist('Findings',c.dist.fi,c.got)}${aiDist('BMS firmware',c.dist.bf,c.got)}${aiDist('Source of data',c.dist.sd,c.got)}</details>
+ <div style="margin:6px 0"><button onclick="aiDx()">Download these ${c.got.toLocaleString()} entries (Excel)</button></div>`}
+(function(){const d0=aiDrawer;aiDrawer=function(keep){d0(keep);try{const k=$('#aib .kv'),b=$('#aib');if(k&&AIP)k.insertAdjacentHTML('afterend',aiDeep(AIP));if(b&&!b.querySelector('.xq'))b.insertAdjacentHTML('beforeend','<div class="xq">'+['Last serials','Timeline'].map(q=>`<button class="q" onclick="aiAsk('${q}')">${q}</button>`).join('')+'</div>')}catch(e){console.error(e)}};
+ const a0=aiAnswer;aiAnswer=function(q){const P=AIP,t=q.toLowerCase(),c=P.c;
+  if(/last|recent|latest|serial|date|newest/.test(t))return c.recent&&c.recent.length?'Latest entries:\n'+c.recent.slice(0,10).map(x=>`• ${x.s||'-'} - ${x.ts?aiD(x.ts):'no date'} - ${x.ri||x.fi||'-'}${x.dd!=null?' ('+x.dd+' days after manufacture)':''}`).join('\n'):'No entry-level data for this point.';
+  if(/timeline|month|kab|when/.test(t))return c.months&&c.months.length?'Entries per month:\n'+c.months.map(m=>`• ${mLab(m[0])}: ${m[1]}`).join('\n'):'No dated entries for this point.';
+  return a0(q)}})();
+/* AI quick read on dashboards (uses the stored monthly totals, so it stays fast with millions of rows) */
+(function(){const r5=render,PG=['dashB','dashS','trend','fail','bat','rep','cmp'];render=async function(){const x=await r5.apply(this,arguments);try{if(!PG.includes(S.v)||!ST)return x;const t=document.querySelector('#main .top');if(!t||document.querySelector('#main .aiq'))return x;
+ const dl=S.v==='dashS'?['BSS']:GB,m=sumStats(dl,'m'),n0=new Date(),cur=n0.getFullYear()+'-'+p2(n0.getMonth()+1),ks=Object.keys(m).filter(k=>/^\d{4}-\d{2}$/.test(k)&&k!==cur).sort();if(ks.length<2)return x;
+ const a=m[ks[ks.length-1]],b=m[ks[ks.length-2]],ch=b?pc2(a-b,b):0,pk=ks.reduce((p,k)=>m[k]>m[p]?k:p,ks[0]),l3=ks.slice(-3).reduce((s,k)=>s+m[k],0),p3=ks.slice(-6,-3).reduce((s,k)=>s+m[k],0),tr=ks.length<6?'not enough history':l3>p3*1.05?'rising':l3<p3*.95?'falling':'stable';
+ t.insertAdjacentHTML('afterend',`<div class="panel aiq"><b>✨ AI quick read</b>${esc(mLab(ks[ks.length-1]))}: ${a.toLocaleString()} entries (${ch>=0?'+':''}${ch}% vs ${esc(mLab(ks[ks.length-2]))}). Peak month: ${esc(mLab(pk))} (${m[pk].toLocaleString()}). Last 3 months are <b>${tr}</b>${p3?' ('+(l3>=p3?'+':'')+pc2(l3-p3,p3)+'% vs the 3 before)':''}. <a style="color:var(--r);cursor:pointer" onclick="go('ai')">Open AI insights →</a> <span class="mu">Click any chart point for a deep analysis.</span></div>`)}catch(e){console.error(e)}return x}})();
+
+/* ================= v6: deeper battery details in the AI panel, sharper charts ================= */
+(function(){try{const D=Chart.defaults;D.font.family="'Segoe UI',system-ui,-apple-system,sans-serif";const L=D.plugins.legend.labels;L.usePointStyle=true;L.boxWidth=8;const T=D.plugins.tooltip;T.padding=10;T.cornerRadius=8;T.boxPadding=4;T.callbacks=T.callbacks||{};
+ T.callbacks.afterLabel=function(c){try{const t=c.chart.config.type;if(!['pie','doughnut','polarArea','bar'].includes(t))return'';const v=+c.raw;if(!isFinite(v))return'';const tot=(c.dataset.data||[]).reduce((a,b)=>a+(+b||0),0);return tot?'Share: '+pc2(v,tot)+'%':''}catch(e){return''}};
+ D.elements.bar.borderRadius=6;D.elements.point.hoverRadius=7;D.elements.line.tension=.3}catch(e){console.error(e)}})();
+const aiTop2=(m,n)=>Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,n);
+const aiCtx6=aiCtx;
+aiCtx=function(P){const o=aiCtx6(P);if(!o.n||!o.list||!o.list.length)return o;
+ const SH=dict(),TY=dict(),WD=[0,0,0,0,0,0,0],MA=dict();let nd=0,nm=0,ns=0,vn=0,vs=0,vmin=Infinity,vmax=-Infinity;
+ o.list.forEach(x=>{const r=(ROWS[x.ds]||new Map()).get(x.id)||{};
+  x.bv=String(r.bv!=null?r.bv:(r.sv!=null?r.sv:'')).trim().slice(0,14);x.sh=String(r.sh||'').trim().slice(0,40);x.js=String(r.js||'').trim().slice(0,30);x.sd=String(r.sd||'').trim().slice(0,40);
+  const v=parseFloat(x.bv.replace(',','.'));if(isFinite(v)&&v>0){vn++;vs+=v;if(v<vmin)vmin=v;if(v>vmax)vmax=v}
+  if(x.sh)SH[x.sh]=(SH[x.sh]||0)+1;TY[x.d]=(TY[x.d]||0)+1;
+  if(x.ts){WD[new Date(x.ts).getDay()]++;const m=ymOf({ts:x.ts});MA[m]=(MA[m]||0)+1}else nd++;
+  if(!x.mt)nm++;if(!x.s)ns++});
+ const ms=Object.entries(MA).sort((a,b)=>b[1]-a[1]),span=o.t1&&o.t0?Math.max(1,Math.round((o.t1-o.t0)/864e5)+1):0;
+ return Object.assign(o,{volt:vn?{n:vn,min:f1(vmin),max:f1(vmax),avg:f1(vs/vn)}:null,shout:aiTop2(SH,6),types:aiTop2(TY,6),wd:WD,peak:ms[0]||null,span,perDay:span?f1(o.got/span):null,noDate:nd,noMfg:nm,noSn:ns})};
+function aiKey(P){const c=P.c,n=c.got||c.n,L=[];
+ L.push(`${P.value.toLocaleString()} entries = ${P.share}% of this chart; rank ${P.rank} of ${P.n}; ${P.mean?pc2(P.value-P.mean,P.mean):0}% ${P.value>=P.mean?'above':'below'} the average of the other points.`);
+ const t=(a,w)=>a&&a[0]?`${w}: "${a[0][0]}" - ${a[0][1]} of ${n} (${pc2(a[0][1],n)}%)`:'';
+ [t(c.ri,'Top issue'),t(c.fi,'Top finding'),t(c.bf,'Top BMS firmware'),t(c.sd,'Top source')].filter(Boolean).forEach(x=>L.push(x));
+ L.push(`${c.uniq.toLocaleString()} unique batteries; ${c.rep} repeated (${pc2(c.rep,c.uniq)}%).`);
+ if(c.tat!=null)L.push(`Average ${c.tat} days from manufacture to failure; ${c.er}% failed within 90 days.`);
+ if(c.volt)L.push(`Battery voltage (${c.volt.n} readings): min ${c.volt.min}, avg ${c.volt.avg}, max ${c.volt.max}.`);
+ if(c.peak)L.push(`Busiest month ${mLab(c.peak[0])} (${c.peak[1]})${c.perDay?'; about '+c.perDay+' entries per day over '+c.span+' days':''}.`);
+ const q=[];if(c.noDate)q.push(c.noDate+' without date');if(c.noMfg)q.push(c.noMfg+' without manufacturing date');if(c.noSn)q.push(c.noSn+' without serial');if(q.length)L.push('Data quality: '+q.join(', ')+'.');
+ return L}
+aiDeep=function(P){const c=P.c;if(!c.n)return'';const age=['≤30 d','31-90 d','91-180 d','181-365 d','>1 yr'],sh=P.nShow||10,rec=c.recent.slice(0,sh),mx=Math.max(1,...c.months.map(x=>x[1]));P.L={r:rec,p:c.reps,f:[]};
+ const hd='<tr><th>Serial</th><th>Date</th><th>Issue</th><th>Finding</th><th>BMS fw</th><th>Volt</th><th>Mfg date</th><th>Days</th></tr>',
+ row=(x,i,k)=>`<tr class="cl" onclick="aiSerI('${k}',${i})"><td>${esc(x.s||'-')}</td><td>${x.ts?aiD(x.ts):'No date'}</td><td>${esc(x.ri||'-')}</td><td>${esc(x.fi||'-')}</td><td>${esc(x.bf||'-')}</td><td>${esc(x.bv||'-')}</td><td>${x.mt?aiD(x.mt):'-'}</td><td>${x.dd==null?'-':x.dd}</td></tr>`;
+ return`<details open><summary>💡 Key points</summary><ul style="margin:4px 0 4px 16px;padding:0;font-size:12.5px">${aiKey(P).map(x=>`<li style="margin:3px 0">${esc(x)}</li>`).join('')}</ul></details>
+ <details open><summary>🕒 Latest ${rec.length} serial numbers (newest first)</summary><div class="dt" style="max-height:300px"><table>${hd}${rec.map((x,i)=>row(x,i,'r')).join('')}</table></div>
+ <div style="display:flex;gap:6px;align-items:center;margin:4px 0">${c.recent.length>sh?`<button onclick="aiMore()">Show 10 more</button>`:''}<input id="aifs" maxlength="40" style="flex:1" placeholder="Find a serial in this point…" oninput="aiFind(this.value)"></div><div id="aifr"></div>
+ <span class="mu" style="font-size:11px">Click a serial for all its entries. "Days" = manufacture to failure. Scroll sideways for more columns.</span></details>
+ ${c.reps.length?`<details><summary>🔁 Repeat batteries (${c.rep} of ${c.uniq})</summary><div class="dt"><table><tr><th>Serial</th><th>Times</th><th>Last date</th></tr>${c.reps.map((x,i)=>`<tr class="cl" onclick="aiSerI('p',${i})"><td>${esc(x.s)}</td><td>${x.n}</td><td>${x.t?aiD(x.t):'-'}</td></tr>`).join('')}</table></div></details>`:''}
+ <details><summary>📅 Timeline, weekday and battery age</summary>${c.months.map(m=>`<div style="font-size:12px">${esc(mLab(m[0]))} <span class="mu">${m[1]}</span><div class="ai-bar"><i style="width:${pc2(m[1],mx)}%"></i></div></div>`).join('')}
+  <p style="margin:8px 0 2px"><b>Entries by weekday</b></p>${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((d,i)=>`<div style="font-size:12px">${d} <span class="mu">${c.wd[i]}</span><div class="ai-bar"><i style="width:${pc2(c.wd[i],Math.max(1,...c.wd))}%"></i></div></div>`).join('')}
+  <p style="margin:8px 0 2px"><b>Failure age after manufacture</b></p>${c.ages.map((v,i)=>`<div style="font-size:12px">${age[i]} <span class="mu">${v}</span><div class="ai-bar"><i style="width:${pc2(v,Math.max(1,...c.ages))}%"></i></div></div>`).join('')}</details>
+ <details><summary>🔎 What is behind it</summary>${aiDist('Reported issues',c.dist.ri,c.got)}${aiDist('Findings',c.dist.fi,c.got)}${aiDist('BMS firmware',c.dist.bf,c.got)}${aiDist('Shout',c.shout,c.got)}${aiDist('Source of data',c.dist.sd,c.got)}${c.types.length>1?aiDist('Battery type',c.types,c.got):''}</details>
+ <div style="margin:6px 0"><button onclick="aiDx()">Download these ${c.got.toLocaleString()} entries (Excel)</button></div>`};
+function aiSerI(k,i){const P=AIP,x=P&&P.L&&P.L[k]&&P.L[k][i];if(x)aiSer(x.s)}
+function aiMore(){if(!AIP)return;AIP.nShow=Math.min(50,(AIP.nShow||10)+10);aiDrawer()}
+function aiFind(v){const P=AIP,e=$('#aifr');if(!P||!e||!P.c.list)return;v=String(v||'').trim().toUpperCase();if(v.length<3){e.innerHTML='';return}
+ const f=P.c.list.filter(x=>x.s&&x.s.includes(v)).sort((a,b)=>b.ts-a.ts).slice(0,15);P.L.f=f;
+ e.innerHTML=f.length?`<div class="dt"><table><tr><th>Serial</th><th>Date</th><th>Issue</th><th>Days</th></tr>${f.map((x,i)=>`<tr class="cl" onclick="aiSerI('f',${i})"><td>${esc(x.s)}</td><td>${x.ts?aiD(x.ts):'No date'}</td><td>${esc(x.ri||x.fi||'-')}</td><td>${x.dd==null?'-':x.dd}</td></tr>`).join('')}</table></div>`:'<span class="mu">No matching serial in this point.</span>'}
+aiDx=function(){const P=AIP;if(!P||!P.c.list.length)return;const wb=XLSX.utils.book_new(),q=v=>typeof v==='string'&&/^[=+\-@]/.test(v)?"'"+v:v;
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Serial','Type','Date','Issue','Finding','Firmware','Voltage','Shout','Source','Job sheet','Mfg date','Days from mfg'],...P.c.list.map(x=>[q(x.s),x.d,x.ts?aiD(x.ts):'',q(x.ri),q(x.fi),q(x.bf),q(x.bv||''),q(x.sh||''),q(x.sd||''),q(x.js||''),x.mt?aiD(x.mt):'',x.dd==null?'':x.dd])]),'Entries');XLSX.writeFile(wb,'AI-point-'+String(P.label).replace(/[^\w]+/g,'_').slice(0,30)+'.xlsx')};
+(function(){const d1=aiDrawer;aiDrawer=function(keep){d1(keep);try{const P=AIP,c=P&&P.c,k=$('#aib .kv'),b=$('#aib');if(!k||!c||!c.n)return;
+ [...k.children].forEach(d=>{const t=d.firstChild&&d.firstChild.textContent||'',v=d.querySelector('b');if(/^Time frame/.test(t)&&v&&v.textContent.trim()==='-'&&c.t0){v.textContent=aiD(c.t0)+' → '+aiD(c.t1);v.style.fontSize='13px'}});
+ const kc=(t,v)=>`<div>${t}<b>${esc(String(v))}</b></div>`;
+ k.insertAdjacentHTML('beforeend',kc('Share of chart',P.share+'%')+kc('Rank',P.rank+' of '+P.n)+kc('Unique batteries',c.uniq.toLocaleString())+kc('Repeat batteries',c.rep+' ('+pc2(c.rep,c.uniq)+'%)')+kc('Avg days to failure',c.tat!=null?c.tat:'-')+kc('Failed ≤90 days',c.er!=null?c.er+'%':'-')+(c.volt?kc('Voltage min / avg / max',c.volt.min+' / '+c.volt.avg+' / '+c.volt.max):'')+(c.perDay?kc('Entries per day',c.perDay):''));
+ if(b&&!b.querySelector('.xq2'))b.insertAdjacentHTML('beforeend','<div class="xq2">'+['Key points','Firmware','Voltage','Early failures'].map(q=>`<button class="q" onclick="aiAsk('${q}')">${q}</button>`).join('')+'</div>')}catch(e){console.error(e)}}})();
+(function(){const a1=aiAnswer;aiAnswer=function(q){const P=AIP,t=q.toLowerCase(),c=P.c;if(!c.n)return a1(q);
+ if(/key|summary|overview|saar|point/.test(t))return aiKey(P).map(x=>'• '+x).join('\n');
+ if(/firmware|bms|fw/.test(t))return c.dist.bf.length?'BMS firmware split:\n'+c.dist.bf.map(x=>`• ${x[0]}: ${x[1]} (${pc2(x[1],c.got)}%)`).join('\n'):'No firmware values on these entries.';
+ if(/volt/.test(t))return c.volt?`Voltage on ${c.volt.n} entries: min ${c.volt.min}, average ${c.volt.avg}, max ${c.volt.max}.`:'No numeric voltage values on these entries.';
+ if(/early|90|age|warranty/.test(t)){const a=['≤30 d','31-90 d','91-180 d','181-365 d','>1 yr'];return c.tat==null?'No manufacturing dates on these entries.':'Failure age after manufacture:\n'+c.ages.map((v,i)=>`• ${a[i]}: ${v}`).join('\n')+`\nAverage ${c.tat} days; ${c.er}% within 90 days.`}
+ return a1(q)}})();
+
+/* ================= v7: resizable AI side panel (drag, presets, font size, collapse all) ================= */
+(function(){const K='crm_aiw',KF='crm_aifs',R=document.documentElement,mx=()=>Math.min(1300,Math.round(innerWidth*.9)),mn=320;
+ const st=document.createElement('style');st.textContent='#aid{width:var(--aiw,600px)!important;max-width:100vw}@media(min-width:1000px){body.aidr:not(.aiov) #main{margin-right:calc(var(--aiw,600px) + 10px)!important}}body.aiov #main{margin-right:0!important}#aid{font-size:var(--aifs,14px)}#aid .kv div,#aid .dt table{font-size:calc(var(--aifs,14px) - 2px)}.aiRz{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:9;touch-action:none}.aiRz:hover,.aiRz.on{background:linear-gradient(90deg,transparent 3px,var(--r) 3px,var(--r) 6px,transparent 6px)}.aiTb{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 14px;border-bottom:1px solid var(--bd);font-size:12px}.aiTb button{font-size:12px;padding:2px 9px;border-radius:20px}.aiTb .mu{margin-right:2px}';document.head.appendChild(st);
+ let W=0,F=14;try{W=+localStorage.getItem(K)||0;F=+localStorage.getItem(KF)||14}catch(e){}
+ const apply=(w,save)=>{w=Math.max(mn,Math.min(mx(),Math.round(w)));W=w;R.style.setProperty('--aiw',w+'px');document.body.classList.toggle('aiov',w>innerWidth*.55);if(save){try{localStorage.setItem(K,w)}catch(e){}}
+  cancelAnimationFrame(apply.t);apply.t=requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))};
+ if(W)apply(W,false);R.style.setProperty('--aifs',F+'px');
+ window.aiW=(w,s)=>apply(w,s!==false);window.aiWd=d=>apply((W||600)+d,true);window.aiWr=()=>{try{localStorage.removeItem(K)}catch(e){}W=0;R.style.removeProperty('--aiw');document.body.classList.remove('aiov');window.dispatchEvent(new Event('resize'))};
+ window.aiFs=d=>{F=d===0?14:Math.max(11,Math.min(20,F+d));R.style.setProperty('--aifs',F+'px');try{localStorage.setItem(KF,F)}catch(e){}};
+ window.aiFold=o=>document.querySelectorAll('#aib details').forEach(x=>x.open=o);
+ const d2=aiDrawer;aiDrawer=function(keep){d2(keep);try{const e=$('#aid');if(!e)return;
+  if(!e.querySelector('.aiRz')){e.insertAdjacentHTML('afterbegin','<div class="aiRz" title="Drag to resize · double-click to reset"></div>');const h=e.querySelector('.aiRz');
+   h.addEventListener('pointerdown',ev=>{ev.preventDefault();h.setPointerCapture(ev.pointerId);h.classList.add('on');e.style.transition='none'});
+   h.addEventListener('pointermove',ev=>{if(h.classList.contains('on'))apply(innerWidth-ev.clientX,false)});
+   const up=ev=>{if(!h.classList.contains('on'))return;h.classList.remove('on');try{h.releasePointerCapture(ev.pointerId)}catch(x){}apply(W,true)};h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);h.addEventListener('dblclick',aiWr)}
+  if(!e.querySelector('.aiTb')){const ah=e.querySelector('.ah');if(ah)ah.insertAdjacentHTML('afterend','<div class="aiTb"><span class="mu">Width</span><button onclick="aiWd(-80)" title="Narrower">−</button><button onclick="aiWd(80)" title="Wider">+</button><button onclick="aiW(380)">S</button><button onclick="aiW(600)">M</button><button onclick="aiW(850)">L</button><button onclick="aiW(innerWidth*.9)">Full</button><button onclick="aiWr()" title="Reset">Reset</button><span class="mu" style="margin-left:8px">Text</span><button onclick="aiFs(-1)">A−</button><button onclick="aiFs(1)">A+</button><button onclick="aiFs(0)">Reset</button><span style="flex:1"></span><button onclick="aiFold(false)">Collapse all</button><button onclick="aiFold(true)">Expand all</button></div>')}}catch(x){console.error(x)}};
+ const c0=aiClose;aiClose=function(){c0();document.body.classList.remove('aiov')};
+ window.addEventListener('resize',()=>{if(W)document.body.classList.toggle('aiov',W>innerWidth*.55&&document.body.classList.contains('aidr')||W>innerWidth*.55)})})();
+
+/* ================= v8: readable pie/doughnut legends, AI report tools, professional polish ================= */
+(function(){const st=document.createElement('style');st.textContent=`.hlg{display:flex;flex-wrap:wrap;gap:5px 6px;max-height:112px;overflow:auto;margin-top:10px;padding:2px}.hl{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:2px 9px;border:1px solid var(--bd);border-radius:14px;background:var(--pn);color:var(--tx);cursor:pointer;max-width:100%}.hl span{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hl i{width:9px;height:9px;border-radius:50%;flex:none}.hl b{font-weight:600;opacity:.75}.hl.off{opacity:.4;text-decoration:line-through}
+.aiTb{gap:3px 4px!important}.aiTb button{padding:1px 8px!important;font-size:11.5px!important;line-height:1.5!important;min-height:0!important}
+table{font-variant-numeric:tabular-nums}tbody tr:hover td,table tr:hover>td{background:color-mix(in srgb,var(--r) 6%,transparent)}
+:focus-visible{outline:2px solid var(--r);outline-offset:2px}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mu) 55%,transparent) transparent}
+.cv h4{letter-spacing:.2px}.cv{box-shadow:0 1px 2px #0000000d}
+@media print{#aid,.aiTb,.hlg button{display:none!important}.hlg{max-height:none}}`;document.head.appendChild(st)})();
+Chart.register({id:'crmHl',afterUpdate(ch){try{const t=ch.config.type;if(!['pie','doughnut','polarArea'].includes(t))return;const lg=ch.options.plugins&&ch.options.plugins.legend;if(!lg||lg.display!==false)return;const cw=ch.canvas.closest('.cw');if(!cw)return;
+ let el=ch._hlEl;if(!el||!el.isConnected){el=document.createElement('div');el.className='hlg';cw.insertAdjacentElement('afterend',el);ch._hlEl=el}
+ const ds=ch.data.datasets[0]||{},lb=ch.data.labels||[],bg=Array.isArray(ds.backgroundColor)?ds.backgroundColor:[];
+ el.innerHTML=lb.map((l,i)=>{const v=+ds.data[i]||0,off=!ch.getDataVisibility(i);return`<button type="button" class="hl${off?' off':''}" data-i="${i}" title="${esc(String(l))} - ${v.toLocaleString()}"><i style="background:${esc(String(bg[i%Math.max(1,bg.length)]||'#999'))}"></i><span>${esc(String(l))}</span><b>${v.toLocaleString()}</b></button>`}).join('');
+ el.onclick=ev=>{const b=ev.target.closest('.hl');if(!b)return;ch.toggleDataVisibility(+b.dataset.i);ch.update()}}catch(e){console.error(e)}},
+ beforeDestroy(ch){try{if(ch._hlEl)ch._hlEl.remove()}catch(e){}}});
+const aiAscii=s=>String(s==null?'':s).replace(/[^\x20-\x7E]/g,'-');
+function aiPdf(){const P=AIP;if(!P||!P.c.n||!(window.jspdf&&jspdf.jsPDF))return;const d=new jspdf.jsPDF({orientation:'landscape'});d.setFontSize(15);d.text(aiAscii('AI analysis: '+P.label).slice(0,110),14,14);d.setFontSize(9);d.text(aiAscii(P.title)+'  |  Generated '+fDT(new Date()),14,20);let y=28;d.setFontSize(10);
+ aiKey(P).forEach(x=>{const ls=d.splitTextToSize('- '+aiAscii(x),265);if(y+ls.length*5>190){d.addPage();y=14}d.text(ls,14,y);y+=ls.length*5+1.5});
+ d.autoTable({head:[['Serial','Date','Issue','Finding','BMS fw','Volt','Mfg date','Days']],body:P.c.recent.slice(0,10).map(x=>[aiAscii(x.s),x.ts?aiD(x.ts):'',aiAscii(x.ri),aiAscii(x.fi),aiAscii(x.bf),aiAscii(x.bv),x.mt?aiD(x.mt):'',x.dd==null?'':x.dd]),startY:y+4,styles:{fontSize:8},headStyles:{fillColor:[159,15,20]}});d.save('AI-point-'+String(P.label).replace(/[^\w]+/g,'_').slice(0,30)+'.pdf')}
+function aiCopy(){const P=AIP;if(!P)return;const t=P.label+' ('+P.title+')\n'+(P.c.n?aiKey(P):[]).map(x=>'- '+x).join('\n');const ok=()=>toast('Summary copied');
+ try{navigator.clipboard.writeText(t).then(ok,()=>{throw 0})}catch(e){try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}catch(x){toast('Copy not allowed in this browser')}}}
+(function(){const d3=aiDrawer;aiDrawer=function(keep){d3(keep);try{const b=document.querySelector('#aib button[onclick="aiDx()"]');if(b&&!document.querySelector('#aib .aipx'))b.insertAdjacentHTML('afterend',' <button class="aipx" onclick="aiPdf()">PDF report</button> <button onclick="aiCopy()">Copy summary</button>')}catch(e){console.error(e)}}})();
 </script></body></html>
