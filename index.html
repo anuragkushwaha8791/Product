@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Battery CRM</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://firebasestorage.googleapis.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-app-compat.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-auth-compat.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-firestore-compat.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-storage-compat.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+</head><body>
+<div id="login"><div class="logo">Battery CRM</div><input id="em" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+<button class="p" style="width:100%" onclick="login()">Sign in</button><p class="mu" style="font-size:12px">Accounts are created by an administrator.</p></div>
+<div id="side" style="display:none"><div class="lrow"><div class="logo"><span class="tx">Battery CRM</span><span class="sm">BC</span></div><button id="sbt" onclick="sbCycle()" title="Sidebar: full / icons only / hidden">☰</button></div><div id="nav"></div><div class="mu foot"><span id="who" class="tx"></span><br><a style="color:var(--r)" onclick="auth.signOut()" title="Sign out"><i class="ic">⎋</i><span class="tx">Sign out</span></a></div></div>
+<button id="sbf" onclick="sbCycle()" title="Show sidebar">☰</button>
+<div id="main" style="display:none"></div><div class="m" id="modal"><div class="mb" id="mb"></div></div><div id="toast"></div>
+<script src="js/firebase-config.js"></script><script src="js/app.js"></script></body></html>
