@@ -1319,4 +1319,29 @@ function aiPdf(){const P=AIP;if(!P||!P.c.n||!(window.jspdf&&jspdf.jsPDF))return;
 function aiCopy(){const P=AIP;if(!P)return;const t=P.label+' ('+P.title+')\n'+(P.c.n?aiKey(P):[]).map(x=>'- '+x).join('\n');const ok=()=>toast('Summary copied');
  try{navigator.clipboard.writeText(t).then(ok,()=>{throw 0})}catch(e){try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}catch(x){toast('Copy not allowed in this browser')}}}
 (function(){const d3=aiDrawer;aiDrawer=function(keep){d3(keep);try{const b=document.querySelector('#aib button[onclick="aiDx()"]');if(b&&!document.querySelector('#aib .aipx'))b.insertAdjacentHTML('afterend',' <button class="aipx" onclick="aiPdf()">PDF report</button> <button onclick="aiCopy()">Copy summary</button>')}catch(e){console.error(e)}}})();
+
+/* ================= v9: 3-pane layout when the AI panel opens, new chart styles, animations ================= */
+(function(){const dl=[0,1,2,3,4,5,6,7].map(i=>`html[data-fx=on] #aid .kv div:nth-child(${i+2}){animation-delay:${(i+1)*.035}s}`).join('');
+ const st=document.createElement('style');st.textContent=`@media(min-width:1000px){body.aidr:not(.aiov) #main{max-width:calc(100vw - 64px - var(--aiw,600px) - 12px)}}
+#main .cw{min-width:0}.grid{grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr))}
+#side{transition:width .25s cubic-bezier(.3,.9,.3,1)}html[data-fx=on] body #main{transition:margin-right .3s cubic-bezier(.3,.9,.3,1)}
+@keyframes kvIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
+html[data-fx=on] #aid .kv div{animation:kvIn .35s cubic-bezier(.2,.8,.2,1) backwards}${dl}
+html[data-fx=on] #aid details[open]>*:not(summary){animation:kvIn .3s ease}html[data-fx=on] .hlg .hl{animation:kvIn .3s ease backwards}
+html[data-fx=on] #aid .ai-bar i{animation:barG .9s cubic-bezier(.2,.8,.2,1) both}`;document.head.appendChild(st);
+ const isD=()=>innerWidth>=1000,fit=()=>[60,280,650].forEach(t=>setTimeout(()=>{try{Object.values(CHS).forEach(c=>c&&c.resize&&c.resize())}catch(e){}window.dispatchEvent(new Event('resize'))},t));
+ const s0=sbApply;sbApply=function(){s0();try{if(document.body.classList.contains('aidr')&&isD()&&S.sb===0)$('#side').classList.add('mini')}catch(e){}};
+ const d4=aiDrawer;aiDrawer=function(keep){d4(keep);try{sbApply();fit()}catch(e){}};
+ const c4=aiClose;aiClose=function(){const was=document.body.classList.contains('aidr');c4();if(was){try{sbApply();fit()}catch(e){}}}})();
+/* new chart styles: Pareto, step line, half doughnut, dot plot */
+CT.push(['pareto','Pareto (bars + cumulative %)'],['step','Step line'],['half','Half doughnut (gauge)'],['dots','Dot plot']);
+(function(){const mk0=mkChart0;mkChart0=function(id,type,e,drill){if(!['pareto','step','half','dots'].includes(type))return mk0(id,type,e,drill);
+ const pal=thPal(),ac=pal[0],cv=$('#cv_'+id);if(!cv)return;const lbl=e.map(x=>x[0]),val=e.map(x=>+x[1]||0),tot=val.reduce((a,b)=>a+b,0),cy=val.map((_,i)=>pal[i%pal.length]),an={duration:noMotion()?0:900,easing:'easeOutQuart'};let cum=0;
+ const ev={onClick:(q,els)=>{if(els.length)aiPoint(id,type,els[0].index,e,drill,(X[id]&&X[id].t)||'')},onHover:(q,els)=>{q.native&&(q.native.target.style.cursor=els.length?'pointer':'default')}},base={maintainAspectRatio:false,animation:an,...ev};let c;
+ if(type==='pareto'){const cu=val.map(v=>{cum+=v;return tot?Math.round(cum/tot*1000)/10:0});
+  c={type:'bar',data:{labels:lbl,datasets:[{type:'bar',label:'Count',data:val,backgroundColor:cy,borderRadius:6,order:2},{type:'line',label:'Cumulative %',data:cu,yAxisID:'y1',borderColor:'#f59e0b',backgroundColor:'#f59e0b',tension:.25,pointRadius:3,order:1}]},options:{...base,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true},y1:{position:'right',min:0,max:100,grid:{drawOnChartArea:false},ticks:{callback:v=>v+'%'}}}}}}
+ else if(type==='step')c={type:'line',data:{labels:lbl,datasets:[{data:val,stepped:true,borderColor:ac,backgroundColor:ac+'22',fill:true,borderWidth:2.5,pointRadius:3,pointHoverRadius:6}]},options:{...base,plugins:{legend:{display:false}}}};
+ else if(type==='half')c={type:'doughnut',data:{labels:lbl,datasets:[{data:val,backgroundColor:cy,borderColor:'transparent',hoverOffset:8}]},options:{...base,rotation:-90,circumference:180,cutout:'58%',plugins:{legend:{display:false}}}};
+ else c={type:'line',data:{labels:lbl,datasets:[{data:val,showLine:false,pointRadius:8,pointHoverRadius:11,backgroundColor:cy,borderColor:'transparent'}]},options:{...base,indexAxis:'y',plugins:{legend:{display:false}}}};
+ CHS[id]=new Chart(cv,c)}})();
 </script></body></html>
